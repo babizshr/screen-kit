@@ -2,6 +2,7 @@
 // Platform modules register themselves with registerApp(). They are pure: render(data) -> HTML string.
 import { esc, rng } from './util.js';
 import * as macos from './platforms/macos.js';
+import * as ios from './platforms/ios.js';
 
 const APPS = {};
 export function registerApp(name, def) { APPS[name] = { name, ...def }; }
@@ -54,8 +55,20 @@ export class Stage {
     if (this.scene.cursor.x != null) this.cur = { x: this.scene.cursor.x, y: this.scene.cursor.y };
     this.cursor.style.display = this.scene.cursor.hidden ? 'none' : '';
     this.host.querySelector('.sk-over').innerHTML = '';
+    this.setupDevice();
     this.renderAll();
     this.placeCursor();
+  }
+  /** os.type "ios": an iPhone in the middle of the canvas; windows become full-screen app screens inside it. */
+  setupDevice() {
+    const os = this.scene.os, desk = this.host.querySelector('.sk-desk'), wins = this.host.querySelector('.sk-wins');
+    this.ios = os.type === 'ios';
+    this.cursor.classList.toggle('touch', (this.scene.cursor.style || (this.ios ? 'touch' : 'arrow')) === 'touch');
+    if (!this.ios) { desk.innerHTML = ''; if (wins.parentElement !== this.cam) this.cam.insertBefore(wins, this.host.querySelector('.sk-os')); return; }
+    const s = os.scale ?? 1.1, B = 13, ow = (ios.SCREEN.w + 2 * B) * s, oh = (ios.SCREEN.h + 2 * B) * s;
+    const x = os.x ?? (os.align === 'left' ? 260 : os.align === 'right' ? W - 260 - ow : (W - ow) / 2), y = os.y ?? (H - oh) / 2;
+    desk.innerHTML = `<div class="sk-phone" style="left:${x}px;top:${y}px;transform:scale(${s})"><div class="sk-phone-screen"><div class="sk-phone-os"></div></div></div>`;
+    const screen = desk.querySelector('.sk-phone-screen'); screen.insertBefore(wins, screen.firstChild);
   }
   renderAll() {
     this.renderBg();
@@ -69,8 +82,14 @@ export class Stage {
   }
   renderOS() {
     const os = this.scene.os || {}; const el = this.host.querySelector('.sk-os');
-    if (os.type === 'none') { el.innerHTML = ''; return; }
     const top = this.topWindow(); const app = top && APPS[top.app];
+    if (this.ios) {
+      el.innerHTML = '';
+      const tone = os.statusBar || (top && app?.statusBar?.(top.data || {})) || 'dark';
+      this.host.querySelector('.sk-phone-os').innerHTML = ios.statusBar({ time: os.time || '9:41', tone }) + ios.island() + ios.homeIndicator(tone);
+      return;
+    }
+    if (os.type === 'none') { el.innerHTML = ''; return; }
     const appName = os.menubar.app || (top && (top.title || app?.title?.(top.data || {}) || app?.label)) || 'Finder';
     el.innerHTML = (os.menubar === false ? '' : macos.menubar({ ...os.menubar, app: appName, menus: os.menubar.menus || app?.menus })) +
       (os.dock === false ? '' : macos.dock({ ...os.dock, running: os.dock.running || this.scene.windows.map((w) => APPS[w.app]?.dockIcon).filter(Boolean) }));
@@ -84,12 +103,13 @@ export class Stage {
   }
   paintWin(w, el = this.winEl(w.id)) {
     const app = APPS[w.app];
+    if (this.ios) { w.x ??= 0; w.y ??= 0; w.w ??= ios.SCREEN.w; w.h ??= ios.SCREEN.h; w.flat ??= true; }
     if (!app) { el.innerHTML = `<div class="sk-missing">Unknown app "${esc(w.app)}"</div>`; return; }
     if (!INIT.has(w)) { w.data = merge(deep(app.defaults || {}), w.data || {}); INIT.add(w); } // once: actions keep a live reference to w.data
     const d = w.data;
     Object.assign(el.style, { left: w.x + 'px', top: w.y + 'px', width: w.w + 'px', height: w.h + 'px', zIndex: w.z, display: w.hidden ? 'none' : '' });
     el.classList.toggle('sk-flat', !!w.flat || !!app.flat);
-    el.innerHTML = app.render(d, { id: w.id, w: w.w, h: w.h, apps: APPS });
+    el.innerHTML = app.render(d, { id: w.id, w: w.w, h: w.h, apps: APPS, ios: this.ios });
     app.mounted?.(el, d);
     el.querySelectorAll('[data-sk-scroll="bottom"]').forEach((s) => { s.scrollTop = s.scrollHeight; });
   }
@@ -100,7 +120,7 @@ export class Stage {
     if (typeof target !== 'string') return null;
     if (target.startsWith('#') || target.startsWith('.')) return this.host.querySelector(target);
     const i = target.indexOf(':'); const scope = target.slice(0, i), name = target.slice(i + 1);
-    const root = scope === 'os' ? this.host.querySelector('.sk-os') : scope === 'over' ? this.host.querySelector('.sk-over') : this.winEl(scope);
+    const root = scope === 'os' ? this.host.querySelector(this.ios ? '.sk-phone-os' : '.sk-os') : scope === 'over' ? this.host.querySelector('.sk-over') : this.winEl(scope);
     if (!root) throw new Error(`No window "${scope}" for target "${target}"`);
     if (!name) return root;
     const el = root.querySelector(`[data-sk="${CSS.escape(name)}"]`);
@@ -135,8 +155,7 @@ export class Stage {
     const r = document.createElement('div'); r.className = 'sk-ripple';
     r.style.left = this.cur.x + 'px'; r.style.top = this.cur.y + 'px';
     this.host.querySelector('.sk-over').appendChild(r);
-    const svg = this.cursor.firstElementChild;
-    if (!this.instant) { svg.animate([{ transform: 'scale(1)' }, { transform: 'scale(.82)' }, { transform: 'scale(1)' }], { duration: 220 / this.speed }); }
+    if (!this.instant) for (const c of this.cursor.children) c.animate([{ transform: 'scale(1)' }, { transform: 'scale(.82)' }, { transform: 'scale(1)' }], { duration: 220 / this.speed });
     setTimeout(() => r.remove(), this.instant ? 0 : 600 / this.speed);
     await this.sleep(160);
   }
@@ -199,11 +218,12 @@ export class Stage {
     await this.anim(el, [{ left: el.style.left, top: el.style.top, width: el.style.width, height: el.style.height }, { left: w.x + 'px', top: w.y + 'px', width: w.w + 'px', height: w.h + 'px' }], ms, 'cubic-bezier(.3,.7,.2,1)');
   }
   async notify(n) {
-    const over = this.host.querySelector('.sk-over');
-    const wrap = document.createElement('div'); wrap.innerHTML = macos.notification(n); const el = wrap.firstElementChild;
-    over.querySelectorAll('.mac-nt').forEach((o) => o.remove());
+    const over = this.ios ? this.host.querySelector('.sk-phone-os') : this.host.querySelector('.sk-over');
+    const wrap = document.createElement('div'); wrap.innerHTML = this.ios ? ios.banner(n) : macos.notification(n); const el = wrap.firstElementChild;
+    over.querySelectorAll('.mac-nt,.ios-nt').forEach((o) => o.remove());
     over.appendChild(el);
-    await this.anim(el, [{ transform: 'translateX(120%)', opacity: 0 }, { transform: 'translateX(0)', opacity: 1 }], 420, 'cubic-bezier(.2,.9,.25,1)');
+    const hidden = this.ios ? 'translateY(-130%)' : 'translateX(120%)', shown = this.ios ? 'translateY(0)' : 'translateX(0)';
+    await this.anim(el, [{ transform: hidden, opacity: 0 }, { transform: shown, opacity: 1 }], 420, 'cubic-bezier(.2,.9,.25,1)');
     if (!n.stay) setTimeout(() => el.isConnected && this.anim(el, [{ opacity: 1 }, { opacity: 0 }], 300).then(() => el.remove()), (n.ms ?? 4000) / this.speed);
   }
   async scroll(target, by, ms = 700) {
@@ -248,4 +268,4 @@ export class Stage {
 }
 
 // macOS-style arrow pointer (own drawing)
-const CURSOR = `<svg width="30" height="36" viewBox="0 0 30 36"><path d="M3 2.5v26.2l6.6-6.3 4.3 10.1 4.4-1.9-4.2-9.9h9.2z" fill="#000" stroke="#fff" stroke-width="2" stroke-linejoin="round"/></svg>`;
+const CURSOR = `<i class="sk-touch"></i><svg width="30" height="36" viewBox="0 0 30 36"><path d="M3 2.5v26.2l6.6-6.3 4.3 10.1 4.4-1.9-4.2-9.9h9.2z" fill="#000" stroke="#fff" stroke-width="2" stroke-linejoin="round"/></svg>`;

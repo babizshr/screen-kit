@@ -32,9 +32,10 @@ for (const [name, app] of Object.entries(apps())) {
     card.innerHTML = `<div class="st"></div><div class="meta"><h2>${app.label} · ${key} <span class="badge ${s.status}">${s.status}</span></h2><p>${s.note || ''}</p>
       <div class="k">app <code>${name}</code> · actions: ${Object.keys(app.actions || {}).map((a) => `<code>${a}</code>`).join(' ')}</div><div class="k targets"></div></div>`;
     grid.appendChild(card);
-    const [w, h] = SIZE[name] || [1600, 900];
+    const [w, h] = app.size || SIZE[name] || [1600, 900];
     const st = new Stage(card.querySelector('.st'));
-    st.load({ background: { preset: 'sonoma' }, windows: [{ id: 'w', app: name, x: (1920 - w) / 2, y: 60 + (1000 - 60 - h) / 2, w, h, data: s.example || {} }] });
+    if (app.device === 'ios') st.load({ background: { preset: 'sonoma' }, os: { type: 'ios' }, windows: [{ id: 'w', app: name, data: s.example || {} }] });
+    else st.load({ background: { preset: 'sonoma' }, windows: [{ id: 'w', app: name, x: (1920 - w) / 2, y: 60 + (1000 - 60 - h) / 2, w, h, data: s.example || {} }] });
     const t = [...new Set([...card.querySelectorAll('.sk-win [data-sk]')].map((e) => e.dataset.sk.replace(/\.\d+(\.|$)/, '.N$1')))];
     card.querySelector('.targets').innerHTML = 'targets: ' + t.map((x) => `<code>${x}</code>`).join(' ');
   }
