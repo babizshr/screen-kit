@@ -4,11 +4,67 @@
     "title": "Claude desktop: create a scheduled task"
   },
   {
+    "file": "flows/chrome-over-claude.json",
+    "title": "Chrome (WhatsApp Web) in front of the Claude desktop app"
+  },
+  {
     "file": "flows/whatsapp-chat.json",
     "title": "WhatsApp desktop: get a message, reply"
   },
   {
-    "file": "flows/chrome-over-claude.json",
-    "title": "Chrome (WhatsApp Web) in front of the Claude desktop app"
+    "file": "flows/signal-chat.json",
+    "title": "Signal Desktop: get a message, reply"
+  },
+  {
+    "file": "flows/signal-chat-light.json",
+    "title": "Signal Desktop (light): typing, then a reply"
+  },
+  {
+    "file": "flows/iterm-commands.json",
+    "title": "iTerm2: run the tests"
+  },
+  {
+    "file": "flows/iterm-claude-code.json",
+    "title": "iTerm2: a Claude Code session"
+  },
+  {
+    "file": "flows/gmail-compose.json",
+    "title": "Gmail in Chrome: new email arrives, reply, then compose and send"
+  },
+  {
+    "file": "flows/calendar-create.json",
+    "title": "Google Calendar in Chrome: check an event, then create a new one"
+  },
+  {
+    "file": "flows/sheets-sum.json",
+    "title": "Google Sheets in Chrome: total a column with =SUM"
+  },
+  {
+    "file": "flows/docs-write.json",
+    "title": "Google Docs in Chrome: finish the timeline of a shared brief"
+  },
+  {
+    "file": "flows/x-post.json",
+    "title": "X web: write a post, publish it, like a post, a new post arrives"
+  },
+  {
+    "file": "flows/x-thread.json",
+    "title": "X web: open a post, reply, scroll the replies, like a reply"
+  },
+  {
+    "file": "flows/ios-whatsapp.json",
+    "title": "iPhone: WhatsApp from the home screen"
+  },
+  {
+    "file": "flows/ios-claude.json",
+    "title": "iPhone: ask Claude"
+  },
+  {
+    "file": "flows/ios-signal.json",
+    "title": "iPhone: Signal chat"
+  },
+  {
+    "file": "flows/ios-imessage.json",
+    "title": "iPhone: iMessage"
   }
 ]

@@ -1,0 +1,253 @@
+{
+ "title": "iTerm2: run the tests",
+ "background": {
+  "preset": "graphite"
+ },
+ "os": {
+  "menubar": {
+   "time": "Tue 2 Dec  9:41"
+  },
+  "dock": {
+   "apps": [
+    "finder",
+    "chrome",
+    "claude",
+    "terminal",
+    "notes",
+    "settings"
+   ]
+  }
+ },
+ "cursor": {
+  "x": 1500,
+  "y": 860
+ },
+ "windows": [
+  {
+   "id": "term",
+   "app": "iterm",
+   "x": 300,
+   "y": 110,
+   "w": 1320,
+   "h": 800,
+   "data": {
+    "tabs": [
+     "demo-app (zsh)",
+     "server (node)"
+    ],
+    "lines": [
+     {
+      "text": "Last login: Tue Dec  2 09:38:12 on ttys001"
+     },
+     {
+      "prompt": true,
+      "cmd": "git pull"
+     },
+     "Already up to date."
+    ]
+   }
+  }
+ ],
+ "flow": [
+  {
+   "wait": 400
+  },
+  {
+   "click": "term:screen",
+   "at": [
+    0.5,
+    0.5
+   ]
+  },
+  {
+   "type": "term:input",
+   "text": "npm test",
+   "cps": 12
+  },
+  {
+   "press": "Enter",
+   "do": "term.run",
+   "args": {
+    "output": [
+     "",
+     {
+      "text": "> demo-app@1.4.0 test"
+     },
+     {
+      "text": "> vitest run"
+     },
+     "",
+     {
+      "spans": [
+       {
+        "text": " "
+       },
+       {
+        "text": " RUN ",
+        "bg": "dcyan",
+        "color": "black",
+        "bold": true
+       },
+       {
+        "text": " v2.1.8 ",
+        "color": "dcyan"
+       },
+       {
+        "text": "/Users/alex/demo-app",
+        "color": "gray"
+       }
+      ]
+     },
+     "",
+     {
+      "spans": [
+       {
+        "text": " ✓ ",
+        "color": "green"
+       },
+       {
+        "text": "src/utils/format.test.ts"
+       },
+       {
+        "text": " (12 tests) ",
+        "color": "gray"
+       },
+       {
+        "text": "8ms",
+        "color": "gray"
+       }
+      ],
+      "wait": 260
+     },
+     {
+      "spans": [
+       {
+        "text": " ✓ ",
+        "color": "green"
+       },
+       {
+        "text": "src/api/client.test.ts"
+       },
+       {
+        "text": " (9 tests) ",
+        "color": "gray"
+       },
+       {
+        "text": "41ms",
+        "color": "gray"
+       }
+      ],
+      "wait": 260
+     },
+     {
+      "spans": [
+       {
+        "text": " ✓ ",
+        "color": "green"
+       },
+       {
+        "text": "src/components/Button.test.tsx"
+       },
+       {
+        "text": " (6 tests) ",
+        "color": "gray"
+       },
+       {
+        "text": "63ms",
+        "color": "gray"
+       }
+      ],
+      "wait": 260
+     },
+     {
+      "spans": [
+       {
+        "text": " ✓ ",
+        "color": "green"
+       },
+       {
+        "text": "src/store/cart.test.ts"
+       },
+       {
+        "text": " (15 tests) ",
+        "color": "gray"
+       },
+       {
+        "text": "22ms",
+        "color": "gray"
+       }
+      ],
+      "wait": 260
+     },
+     "",
+     {
+      "spans": [
+       {
+        "text": " Test Files ",
+        "color": "gray"
+       },
+       {
+        "text": " 4 passed",
+        "color": "green",
+        "bold": true
+       },
+       {
+        "text": " (4)",
+        "color": "gray"
+       }
+      ],
+      "wait": 200
+     },
+     {
+      "spans": [
+       {
+        "text": "      Tests ",
+        "color": "gray"
+       },
+       {
+        "text": " 42 passed",
+        "color": "green",
+        "bold": true
+       },
+       {
+        "text": " (42)",
+        "color": "gray"
+       }
+      ]
+     },
+     {
+      "spans": [
+       {
+        "text": "   Start at ",
+        "color": "gray"
+       },
+       {
+        "text": " 09:41:07"
+       }
+      ]
+     },
+     {
+      "spans": [
+       {
+        "text": "   Duration ",
+        "color": "gray"
+       },
+       {
+        "text": " 1.42s "
+       },
+       {
+        "text": "(transform 212ms, setup 0ms, collect 680ms, tests 134ms, environment 1ms, prepare 402ms)",
+        "color": "gray"
+       }
+      ]
+     },
+     ""
+    ],
+    "delayMs": 70
+   }
+  },
+  {
+   "wait": 1500
+  }
+ ]
+}

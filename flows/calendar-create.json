@@ -1,0 +1,24 @@
+{
+  "title": "Google Calendar in Chrome: check an event, then create a new one",
+  "background": { "preset": "sonoma" },
+  "os": { "type": "macos", "menubar": { "time": "Tue 8 Dec  10:20" }, "dock": { "apps": ["finder", "chrome", "claude", "whatsapp", "notes"] } },
+  "cursor": { "x": 1300, "y": 760 },
+  "windows": [
+    {
+      "id": "web", "app": "chrome", "x": 90, "y": 46, "w": 1740, "h": 930,
+      "data": {
+        "tabs": [{ "title": "Google Calendar - Week of December 6, 2026", "color": "#1a73e8" }, { "title": "Inbox (2) - alex.morgan@example.com - Gmail", "color": "#ea4335" }],
+        "url": "https://calendar.google.com/calendar/u/0/r/week/2026/12/8",
+        "page": { "app": "google-calendar", "data": {} }
+      }
+    }
+  ],
+  "flow": [
+    { "wait": 600 },
+    { "click": "web:event.4", "do": "web.openEvent", "args": { "index": 4 }, "after": 1400 },
+    { "click": "web:popover.close", "do": "web.close", "after": 300 },
+    { "click": "web:slot.4.15", "at": [0.5, 0.3], "do": "web.newEvent", "args": { "day": 4, "start": "15:00", "end": "16:00" }, "after": 300 },
+    { "type": "web:title", "text": "Launch retro", "cps": 14 },
+    { "click": "web:save", "do": "web.save", "after": 1200 }
+  ]
+}

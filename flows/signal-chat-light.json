@@ -1,0 +1,82 @@
+{
+  "title": "Signal Desktop (light): typing, then a reply",
+  "background": {
+    "preset": "studio"
+  },
+  "os": {
+    "menubar": {
+      "time": "Tue 2 Dec  9:41",
+      "theme": "light"
+    },
+    "dock": {
+      "apps": [
+        "finder",
+        "chrome",
+        "signal",
+        "notes",
+        "mail",
+        "terminal",
+        "settings"
+      ]
+    }
+  },
+  "cursor": {
+    "x": 1400,
+    "y": 900
+  },
+  "windows": [
+    {
+      "id": "sg",
+      "app": "signal-desktop",
+      "x": 220,
+      "y": 70,
+      "w": 1480,
+      "h": 860,
+      "data": {
+        "contact": {
+          "name": "Priya Nair"
+        },
+        "clock": "9:41 AM",
+        "messages": [
+          {
+            "from": "them",
+            "text": "Morning! Did the venue confirm for Friday?",
+            "time": "9:28 AM"
+          },
+          {
+            "from": "me",
+            "text": "Yes, 7pm at the rooftop place.",
+            "time": "9:30 AM",
+            "status": "read"
+          },
+          {
+            "from": "me",
+            "text": "I booked a table for six.",
+            "time": "9:30 AM",
+            "status": "read"
+          }
+        ],
+        "theme": "light"
+      }
+    }
+  ],
+  "flow": [
+    {
+      "wait": 300
+    },
+    {
+      "do": "sg.typing",
+      "args": {
+        "on": true
+      }
+    },
+    {
+      "click": "sg:input"
+    },
+    {
+      "type": "sg:input",
+      "text": "On my way",
+      "cps": 14
+    }
+  ]
+}

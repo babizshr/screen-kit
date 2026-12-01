@@ -27,12 +27,14 @@ export function appIcon(kind, s = 64, custom) {
     settings: bg('#b8bcc4', '#7c818b') + `<g transform="translate(${c} ${c})"><circle r="${s * .26}" fill="#5b6069"/><circle r="${s * .17}" fill="#c9ccd2"/><circle r="${s * .07}" fill="#5b6069"/></g>`,
     slack: bg('#ffffff', '#f2f2f2') + `<g stroke-width="${s * .1}" stroke-linecap="round"><path d="M${s * .38} ${s * .22}v${s * .2}" stroke="#36c5f0"/><path d="M${s * .78} ${s * .38}h-${s * .2}" stroke="#2eb67d"/><path d="M${s * .62} ${s * .78}v-${s * .2}" stroke="#ecb22e"/><path d="M${s * .22} ${s * .62}h${s * .2}" stroke="#e01e5a"/></g>`,
     trash: `<rect x="${s * .2}" y="${s * .14}" width="${s * .6}" height="${s * .76}" rx="${s * .08}" fill="rgba(255,255,255,.35)" stroke="rgba(255,255,255,.6)"/><g stroke="rgba(0,0,0,.25)" stroke-width="${s * .02}">${[.34, .5, .66].map((x) => `<path d="M${s * x} ${s * .24}v${s * .58}"/>`).join('')}</g>`,
+    signal: bg('#4a87f5', '#2c6bed') + `<circle cx="${c}" cy="${c}" r="${s * .27}" fill="none" stroke="#fff" stroke-width="${s * .045}" stroke-dasharray="${s * .09} ${s * .05}"/><path d="M${c} ${s * .32}a${s * .18} ${s * .18} 0 1 1-${s * .11} ${s * .33}l-${s * .07} ${s * .02} ${s * .02}-${s * .07}A${s * .18} ${s * .18} 0 0 1 ${c} ${s * .32}z" fill="#fff"/>`,
+    iterm: bg('#2b2b2b', '#0e0e0e') + `<rect x="${s * .12}" y="${s * .16}" width="${s * .76}" height="${s * .62}" rx="${s * .06}" fill="#000" stroke="#4a4a4a" stroke-width="${s * .02}"/><text x="${s * .2}" y="${s * .44}" font-family="JetBrains Mono,monospace" font-size="${s * .2}" fill="#3be36b">$_</text>`,
     generic: bg('#9aa3b2', '#5e6676'),
   };
   return `<svg class="mac-aic" width="${s}" height="${s}" viewBox="0 0 ${s} ${s}">${G[kind] || G.generic}</svg>`;
 }
 
-export const DOCK = ['finder', 'chrome', 'claude', 'whatsapp', 'notes', 'mail', 'terminal', 'settings'];
+export const DOCK = ['finder', 'chrome', 'claude', 'whatsapp', 'signal', 'iterm', 'notes', 'mail', 'settings'];
 export function dock({ apps = DOCK, running = [], size = 64, icons, trash = true } = {}) {
   const item = (k) => `<div class="mac-dk-i" data-sk="dock.${esc(k)}">${appIcon(k, size, icons)}${running.includes(k) ? '<i></i>' : ''}</div>`;
   return `<div class="mac-dk" data-sk="dock"><div class="mac-dk-in">${apps.map(item).join('')}${trash ? `<span class="mac-dk-sep"></span>${item('trash')}` : ''}</div></div>`;

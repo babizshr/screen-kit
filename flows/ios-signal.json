@@ -1,0 +1,63 @@
+{
+  "title": "iPhone: Signal chat",
+  "background": {
+    "preset": "graphite"
+  },
+  "os": {
+    "type": "ios",
+    "time": "9:41",
+    "align": "right",
+    "scale": 1.1
+  },
+  "windows": [
+    {
+      "id": "sig",
+      "app": "signal-ios",
+      "data": {
+        "contact": {
+          "name": "Priya Nair"
+        },
+        "messages": [
+          {
+            "from": "them",
+            "text": "Are we still on for the review at 3?",
+            "time": "9:32"
+          }
+        ]
+      }
+    }
+  ],
+  "flow": [
+    {
+      "wait": 600
+    },
+    {
+      "click": "sig:input",
+      "do": "sig.focus",
+      "after": 300
+    },
+    {
+      "type": "sig:input",
+      "text": "Yes! I'll bring the new draft.",
+      "cps": 15
+    },
+    {
+      "click": "sig:send",
+      "do": "sig.send",
+      "after": 400
+    },
+    {
+      "do": "sig.blur",
+      "after": 200
+    },
+    {
+      "do": "sig.receive",
+      "args": {
+        "text": "Perfect, see you then",
+        "typingMs": 1400,
+        "time": "9:36"
+      },
+      "after": 1500
+    }
+  ]
+}

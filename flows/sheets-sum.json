@@ -1,0 +1,29 @@
+{
+  "title": "Google Sheets in Chrome: total a column with =SUM",
+  "background": { "preset": "sonoma" },
+  "os": { "type": "macos", "menubar": { "time": "Tue 1 Dec  11:05" }, "dock": { "apps": ["finder", "chrome", "claude", "whatsapp", "notes"] } },
+  "cursor": { "x": 1300, "y": 760 },
+  "windows": [
+    {
+      "id": "web", "app": "chrome", "x": 90, "y": 46, "w": 1740, "h": 930,
+      "data": {
+        "tabs": [{ "title": "Q4 Budget - Google Sheets", "color": "#0f9d58" }, { "title": "Inbox (2) - alex.morgan@example.com - Gmail", "color": "#ea4335" }],
+        "url": "https://docs.google.com/spreadsheets/d/1qK8vXbT3mN0pLr7Ys2Wd9Hf4Gc6Ze5Ua1Ji8Bo0Tn/edit#gid=0",
+        "page": { "app": "google-sheets", "data": { "selected": "A6" } }
+      }
+    }
+  ],
+  "flow": [
+    { "wait": 600 },
+    { "click": "web:cell.B6", "do": "web.select", "args": { "cell": "B6" }, "after": 200 },
+    { "do": "web.edit" },
+    { "type": "web:editor", "text": "=SUM(B2:B5)", "cps": 9 },
+    { "wait": 200, "do": "web.range", "args": { "range": null }, "after": 700 },
+    { "press": "Enter", "do": "web.commit", "args": { "move": "right" }, "after": 500 },
+    { "click": "web:formula", "do": "web.edit" },
+    { "type": "web:formula", "text": "=SUM(C2:C5)", "cps": 9 },
+    { "press": "Enter", "do": "web.commit", "args": { "move": "right" }, "after": 400 },
+    { "do": "web.edit", "args": { "text": "=B6-C6" }, "after": 500 },
+    { "press": "Enter", "do": "web.commit", "args": { "move": "none" }, "after": 1200 }
+  ]
+}

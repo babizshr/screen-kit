@@ -109,9 +109,12 @@ export class Stage {
     const d = w.data;
     Object.assign(el.style, { left: w.x + 'px', top: w.y + 'px', width: w.w + 'px', height: w.h + 'px', zIndex: w.z, display: w.hidden ? 'none' : '' });
     el.classList.toggle('sk-flat', !!w.flat || !!app.flat);
+    const keep = {}; el.querySelectorAll('[data-sk]').forEach((s) => { if (s.scrollTop) keep[s.dataset.sk] = s.scrollTop; }); // redraw keeps scroll positions
     el.innerHTML = app.render(d, { id: w.id, w: w.w, h: w.h, apps: APPS, ios: this.ios });
+    for (const [k, v] of Object.entries(keep)) { const s = el.querySelector(`[data-sk="${CSS.escape(k)}"]`); if (s) s.scrollTop = v; }
     app.mounted?.(el, d);
     el.querySelectorAll('[data-sk-scroll="bottom"]').forEach((s) => { s.scrollTop = s.scrollHeight; });
+    if (this.ios && el.isConnected) this.renderOS(); // status bar colour follows the app's theme
   }
   winEl(id) { return this.host.querySelector(`.sk-win[data-id="${CSS.escape(id)}"]`); }
 
@@ -189,8 +192,10 @@ export class Stage {
     return { data: w.data, win: w, stage: this, get instant() { return self.instant; }, sleep: (ms) => this.sleep(ms), rerender: () => this.paintWin(w), find: (n) => this.find(`${w.id}:${n}`), type: (n, t, o) => this.type(`${w.id}:${n}`, t, o) };
   }
   async doAction(spec, args = {}) {
-    const [id, name] = spec.split('.'); const w = this.win(id); const app = APPS[w.app];
-    let fn = app.actions?.[name], ctx = this.ctxFor(w);
+    // "win.action", or "win.page.action" to force the web app inside Chrome (e.g. "web.page.set")
+    const parts = spec.split('.'); const id = parts[0], name = parts[parts.length - 1], forcePage = parts.length === 3 && parts[1] === 'page';
+    const w = this.win(id); const app = APPS[w.app];
+    let fn = forcePage ? null : app.actions?.[name], ctx = this.ctxFor(w);
     if (!fn && app.delegate) { // e.g. Chrome forwards to the web app shown in the active tab
       const sub = app.delegate(w.data); const subApp = sub && APPS[sub.app];
       fn = subApp?.actions?.[name];

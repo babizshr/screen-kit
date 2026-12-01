@@ -1,0 +1,116 @@
+{
+  "background": {
+    "preset": "graphite"
+  },
+  "os": {
+    "type": "macos",
+    "menubar": {
+      "time": "Tue 1 Dec  9:41",
+      "theme": "dark"
+    },
+    "dock": {
+      "apps": [
+        "finder",
+        "chrome",
+        "claude",
+        "whatsapp",
+        "notes"
+      ]
+    }
+  },
+  "cursor": {
+    "x": 1400,
+    "y": 700
+  },
+  "windows": [
+    {
+      "id": "web",
+      "app": "chrome",
+      "x": 100,
+      "y": 44,
+      "w": 1720,
+      "h": 930,
+      "data": {
+        "theme": "dark",
+        "tabs": [
+          {
+            "title": "Home / X",
+            "favicon": "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Crect width='24' height='24' rx='5' fill='%23000'/%3E%3Cpath d='M5 5h3.6l10.4 14h-3.6z' fill='%23fff'/%3E%3Cpath d='M18.4 5l-5.4 6.2M11 13.6L5.6 19' stroke='%23fff' stroke-width='1.8'/%3E%3C/svg%3E"
+          },
+          {
+            "title": "Inbox (3)",
+            "color": "#ea4335"
+          }
+        ],
+        "active": 0,
+        "url": "https://x.com/home",
+        "page": {
+          "app": "x-web",
+          "data": {
+            "theme": "dark"
+          }
+        }
+      }
+    }
+  ],
+  "title": "X web: write a post, publish it, like a post, a new post arrives",
+  "flow": [
+    {
+      "wait": 600
+    },
+    {
+      "click": "web:compose",
+      "at": [
+        0.3,
+        0.5
+      ],
+      "after": 200
+    },
+    {
+      "type": "web:compose",
+      "text": "Spent the weekend turning our flaky deploy script into a real pipeline. 14 manual steps down to 3. Notes soon #devops",
+      "cps": 24
+    },
+    {
+      "move": "web:compose.submit",
+      "ms": 600
+    },
+    {
+      "click": "web:compose.submit",
+      "ms": 200,
+      "do": "web.post",
+      "after": 600
+    },
+    {
+      "click": "web:post.1.like",
+      "ms": 800,
+      "do": "web.like",
+      "args": {
+        "index": 1
+      },
+      "after": 700
+    },
+    {
+      "click": "web:post.1.repost",
+      "ms": 500,
+      "do": "web.repost",
+      "args": {
+        "index": 1
+      },
+      "after": 900
+    },
+    {
+      "do": "web.newPost",
+      "args": {
+        "author": {
+          "name": "Dev Patel",
+          "handle": "devpatel",
+          "color": "#00ba7c"
+        },
+        "text": "@alexmorgan_dev 14 to 3 is huge. Please share the notes, our deploy has the same problem.",
+        "showMs": 1600
+      },
+      "after": 1500
+    }
+  ]
+}

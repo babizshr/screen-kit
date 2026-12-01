@@ -1,0 +1,32 @@
+{
+  "title": "Gmail in Chrome: new email arrives, reply, then compose and send",
+  "background": { "preset": "sonoma" },
+  "os": { "type": "macos", "menubar": { "time": "Tue 1 Dec  10:44" }, "dock": { "apps": ["finder", "chrome", "claude", "whatsapp", "notes"] } },
+  "cursor": { "x": 1300, "y": 760 },
+  "windows": [
+    {
+      "id": "web", "app": "chrome", "x": 90, "y": 46, "w": 1740, "h": 930,
+      "data": {
+        "tabs": [{ "title": "Inbox (2) - alex.morgan@example.com - Gmail", "color": "#ea4335" }, { "title": "Q4 Budget - Google Sheets", "color": "#0f9d58" }],
+        "url": "https://mail.google.com/mail/u/0/#inbox",
+        "page": { "app": "gmail", "data": { "user": { "name": "Alex Morgan", "email": "alex.morgan@example.com" } } }
+      }
+    }
+  ],
+  "flow": [
+    { "wait": 700 },
+    { "do": "web.receive", "args": { "from": "Priya Nair", "email": "priya.nair@example.com", "subject": "Launch timeline: one question", "snippet": "Hi Alex, can we move the press kit review to Thursday morning? The agency needs one more day.", "body": "Hi Alex,\n\nCan we move the press kit review to Thursday morning? The agency needs one more day to finish the product shots.\n\nEverything else on the checklist is on track.\n\nThanks,\nPriya", "date": "10:44 AM" }, "set": { "web": { "tabs": [{ "title": "Inbox (3) - alex.morgan@example.com - Gmail", "color": "#ea4335" }, { "title": "Q4 Budget - Google Sheets", "color": "#0f9d58" }] } }, "after": 600 },
+    { "click": "web:email.0", "at": [0.4, 0.5], "do": "web.openEmail", "args": { "index": 0 }, "set": { "web": { "url": "https://mail.google.com/mail/u/0/#inbox/FMfcgzQXJWdKpLxRbTqvNmzc", "tabs": [{ "title": "Launch timeline: one question - alex.morgan@example.com - Gmail", "color": "#ea4335" }, { "title": "Q4 Budget - Google Sheets", "color": "#0f9d58" }] } }, "after": 700 },
+    { "click": "web:reply", "do": "web.reply", "after": 300 },
+    { "type": "web:reply.body", "text": "Thursday morning works. I'll move the review to 10:00 and update the checklist.\n\nAlex", "cps": 26 },
+    { "click": "web:send", "do": "web.send", "args": { "date": "10:46 AM (0 minutes ago)", "hideAfter": 1800 }, "after": 400 },
+    { "click": "web:back", "do": "web.back", "set": { "web": { "url": "https://mail.google.com/mail/u/0/#inbox", "tabs": [{ "title": "Inbox (2) - alex.morgan@example.com - Gmail", "color": "#ea4335" }, { "title": "Q4 Budget - Google Sheets", "color": "#0f9d58" }] } }, "after": 400 },
+    { "click": "web:compose", "do": "web.compose", "after": 300 },
+    { "type": "web:compose.to", "text": "dev.patel@example.com", "cps": 24 },
+    { "click": "web:compose.subject" },
+    { "type": "web:compose.subject", "text": "Press kit review moved", "cps": 22 },
+    { "click": "web:compose.body" },
+    { "type": "web:compose.body", "text": "Hi Dev,\n\nHeads up: the press kit review is now Thursday at 10:00.\n\nAlex", "cps": 28 },
+    { "click": "web:send", "do": "web.send", "after": 1500 }
+  ]
+}

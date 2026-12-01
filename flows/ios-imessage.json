@@ -1,0 +1,69 @@
+{
+  "title": "iPhone: iMessage",
+  "background": {
+    "preset": "sonoma"
+  },
+  "os": {
+    "type": "ios",
+    "time": "9:41",
+    "align": "left",
+    "scale": 1.1
+  },
+  "windows": [
+    {
+      "id": "msg",
+      "app": "imessage",
+      "data": {
+        "contact": {
+          "name": "Dev Patel"
+        },
+        "receipt": "",
+        "messages": [
+          {
+            "from": "them",
+            "text": "Are you coming to the farmers market tomorrow?"
+          },
+          {
+            "from": "them",
+            "text": "They have the good peaches again"
+          }
+        ]
+      }
+    }
+  ],
+  "flow": [
+    {
+      "wait": 600
+    },
+    {
+      "click": "msg:input",
+      "do": "msg.focus",
+      "after": 300
+    },
+    {
+      "type": "msg:input",
+      "text": "Yes! What time?",
+      "cps": 14
+    },
+    {
+      "click": "msg:send",
+      "do": "msg.send",
+      "args": {
+        "read": true
+      },
+      "after": 400
+    },
+    {
+      "do": "msg.blur",
+      "after": 200
+    },
+    {
+      "do": "msg.receive",
+      "args": {
+        "text": "Around 10? I'll save you a coffee",
+        "typingMs": 1600
+      },
+      "after": 1500
+    }
+  ]
+}

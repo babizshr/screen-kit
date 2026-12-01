@@ -1,0 +1,29 @@
+{
+  "title": "Google Docs in Chrome: finish the timeline of a shared brief",
+  "background": { "preset": "sonoma" },
+  "os": { "type": "macos", "menubar": { "time": "Tue 1 Dec  11:20" }, "dock": { "apps": ["finder", "chrome", "claude", "whatsapp", "notes"] } },
+  "cursor": { "x": 1300, "y": 760 },
+  "windows": [
+    {
+      "id": "web", "app": "chrome", "x": 90, "y": 46, "w": 1740, "h": 930,
+      "data": {
+        "tabs": [{ "title": "Project brief - Google Docs", "color": "#4285f4" }, { "title": "Q4 Budget - Google Sheets", "color": "#0f9d58" }],
+        "url": "https://docs.google.com/document/d/1Hc7wQ2pLm9XvR4tYb8Nz3Kd6Fs0Ge5Aj1Uo7Ti2Wq/edit",
+        "page": { "app": "google-docs", "data": { "caret": false, "cursors": [{ "name": "Priya Nair", "color": "#e8710a", "block": 1 }] } }
+      }
+    }
+  ],
+  "flow": [
+    { "wait": 600 },
+    { "click": "web:body", "at": [0.05, 0.5], "set": { "web": { "page": { "data": { "caret": true } } } }, "do": "web.style", "args": { "type": "li" }, "after": 300 },
+    { "type": "web:body", "text": "Design hand-off: December 9", "cps": 20 },
+    { "press": "Enter", "do": "web.enter" },
+    { "type": "web:body", "text": "Beta for 10% of new sign-ups: December 11", "cps": 20 },
+    { "press": "Enter", "do": "web.enter", "set": { "web": { "page": { "data": { "cursors": [{ "name": "Priya Nair", "color": "#e8710a", "block": 4 }] } } } } },
+    { "type": "web:body", "text": "Full rollout: December 15", "cps": 20 },
+    { "press": "Enter", "do": "web.enter", "args": { "next": "h2" } },
+    { "type": "web:body", "text": "Owners", "cps": 14 },
+    { "press": "Enter", "do": "web.enter", "args": { "next": "p" } },
+    { "type": "web:body", "text": "Priya Nair (design), Dev Patel (engineering), Alex Morgan (launch).", "cps": 24, "after": 1200 }
+  ]
+}

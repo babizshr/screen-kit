@@ -1,0 +1,28 @@
+{
+  "title": "Signal Desktop: get a message, reply",
+  "background": { "preset": "sonoma" },
+  "os": { "menubar": { "time": "Tue 2 Dec  9:41" }, "dock": { "apps": ["finder", "chrome", "signal", "notes", "mail", "terminal", "settings"] } },
+  "cursor": { "x": 1400, "y": 900 },
+  "windows": [
+    {
+      "id": "sg", "app": "signal-desktop", "x": 220, "y": 70, "w": 1480, "h": 860,
+      "data": {
+        "contact": { "name": "Priya Nair" },
+        "clock": "9:41 AM",
+        "messages": [
+          { "from": "them", "text": "Morning! Did the venue confirm for Friday?", "time": "9:28 AM" },
+          { "from": "me", "text": "Yes, 7pm at the rooftop place.", "time": "9:30 AM", "status": "read" },
+          { "from": "me", "text": "I booked a table for six.", "time": "9:30 AM", "status": "read" }
+        ]
+      }
+    }
+  ],
+  "flow": [
+    { "wait": 500 },
+    { "do": "sg.receive", "args": { "text": "Perfect! Can you send me the address?", "typingMs": 1600, "time": "9:41 AM" }, "after": 800 },
+    { "click": "sg:input" },
+    { "type": "sg:input", "text": "Sure: 12 Harbour Street, top floor.", "cps": 16 },
+    { "click": "sg:send", "do": "sg.send", "after": 600 },
+    { "do": "sg.receive", "args": { "text": "Thanks! See you there.", "typingMs": 1200, "time": "9:42 AM" }, "after": 1500 }
+  ]
+}

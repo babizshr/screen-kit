@@ -71,6 +71,22 @@ Steps run one after another. Every step can also carry `do`, `set` and `after` (
 | `claude-desktop` | `send` (draft → your message), `reply {text, wps, done}` (streams), `tool {text, add, del}`, `working {on, label}`, `screen {screen}`, `newTask {..form}`, `saveTask`, `cancelTask`, `set {...}` |
 | `whatsapp-desktop` | `send {read}` (ticks: sent → delivered → read), `receive {text, typingMs, time}`, `typing {on}`, `set {...}` |
 | `chrome` | `navigate {url, title, page, favicon, color, loadMs}`, `newTab {title}`, `tab {index}`, `set {...}` |
+| `signal-desktop` | `send`, `receive {text, typingMs}`, `typing`, `set` |
+| `iterm` | `run {output, delayMs, mode}`, `print {lines}`, `clear`; Claude Code mode: `send`, `think`, `tool {name, arg, result}`, `reply {text, wps}` |
+| `gmail` | `openEmail {index}`, `back`, `compose {to, subject, body}`, `reply {body}`, `send`, `receive {from, subject, snippet}`, `discard`, `toast` |
+| `google-calendar` | `createEvent {title, day, start, end, color}`, `newEvent`, `save`, `openEvent {index}`, `close` |
+| `google-sheets` | `select {cell}`, `edit {cell, text}`, `commit {move}`, `cancel`, `range {range}` |
+| `google-docs` | `addBlock {type, text}`, `write {text, type, wps}`, `enter`, `style {type}` |
+| `x-web` | `post`, `like {index}`, `repost`, `bookmark`, `openPost {index}`, `back`, `newPost {author, text}`, `reply`, `profile`, `follow`, `tab` |
+| `ios-home` | `press {app}`, `badge {app, count}` |
+| `whatsapp-ios`, `signal-ios`, `imessage` | `send`, `receive {text, typingMs}`, `typing`, `focus` (keyboard up), `blur`, `screen` |
+| `claude-ios` | `send`, `reply {text, wps}`, `thinking`, `newChat`, `focus`, `blur` |
+
+All apps also have `set {...}`. For a web app inside Chrome, `"do": "web.send"` reaches the page app automatically; use `"web.page.set"` to call the page app's `set` (plain `"web.set"` changes Chrome itself).
+
+## iPhone
+
+`"os": {"type": "ios", "time": "9:41", "align": "center" | "left" | "right", "scale": 1.1}` draws an iPhone. Each window is a full-screen app (no x/y/w/h needed). The status bar colour follows the app. The pointer becomes a fingertip. `notify` shows an iOS banner (`"icon": "whatsapp"` etc.). Switch apps with `open` / `focus`; show the keyboard with the app's `focus` action.
 
 Chrome `page`: `{"image": "assets/page.png"}` (a real page screenshot, scrollable via `scroll`), `{"html": "..."}`, or `{"app": "whatsapp-desktop", "data": {"theme": "light"}}` (a ScreenKit app as the web version).
 

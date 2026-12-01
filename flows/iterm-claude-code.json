@@ -1,0 +1,131 @@
+{
+ "title": "iTerm2: a Claude Code session",
+ "background": {
+  "preset": "sonoma"
+ },
+ "os": {
+  "menubar": {
+   "time": "Tue 2 Dec  9:41"
+  },
+  "dock": {
+   "apps": [
+    "finder",
+    "chrome",
+    "claude",
+    "terminal",
+    "notes",
+    "settings"
+   ]
+  }
+ },
+ "cursor": {
+  "x": 1500,
+  "y": 860
+ },
+ "windows": [
+  {
+   "id": "term",
+   "app": "iterm",
+   "x": 260,
+   "y": 90,
+   "w": 1400,
+   "h": 840,
+   "data": {
+    "title": "alex@macbook: ~/demo-app (zsh)",
+    "lines": [
+     {
+      "text": "Last login: Tue Dec  2 09:38:12 on ttys001"
+     }
+    ]
+   }
+  }
+ ],
+ "flow": [
+  {
+   "wait": 400
+  },
+  {
+   "click": "term:screen",
+   "at": [
+    0.5,
+    0.4
+   ]
+  },
+  {
+   "type": "term:input",
+   "text": "claude",
+   "cps": 10
+  },
+  {
+   "press": "Enter",
+   "do": "term.run",
+   "args": {
+    "mode": "claude-code",
+    "delayMs": 250
+   },
+   "set": {
+    "term": {
+     "title": "✳ Claude Code"
+    }
+   }
+  },
+  {
+   "wait": 700
+  },
+  {
+   "move": {
+    "x": 1560,
+    "y": 1000
+   },
+   "ms": 500
+  },
+  {
+   "type": "term:input",
+   "text": "add a test for the cart total, then run the tests",
+   "cps": 22
+  },
+  {
+   "press": "Enter",
+   "do": "term.send",
+   "after": 1200
+  },
+  {
+   "do": "term.tool",
+   "args": {
+    "name": "Read",
+    "arg": "src/store/cart.ts",
+    "result": "Read 48 lines",
+    "ms": 700
+   }
+  },
+  {
+   "do": "term.tool",
+   "args": {
+    "name": "Write",
+    "arg": "src/store/cart.total.test.ts",
+    "result": "Wrote 22 lines to src/store/cart.total.test.ts",
+    "ms": 900
+   }
+  },
+  {
+   "do": "term.tool",
+   "args": {
+    "name": "Bash",
+    "arg": "npm test",
+    "result": [
+     "Test Files  5 passed (5)",
+     "     Tests  45 passed (45)"
+    ],
+    "ms": 1400
+   }
+  },
+  {
+   "do": "term.reply",
+   "args": {
+    "text": "Added `cart.total.test.ts` with 3 cases: an empty cart, a cart with a percentage discount, and totals that need rounding to two decimals. All 45 tests pass, so the cart total logic is now covered.",
+    "wps": 14
+   },
+   "after": 1500
+  }
+ ]
+}

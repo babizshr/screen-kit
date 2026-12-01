@@ -1,0 +1,109 @@
+{
+  "title": "iPhone: WhatsApp from the home screen",
+  "background": {
+    "preset": "dawn"
+  },
+  "os": {
+    "type": "ios",
+    "time": "20:20",
+    "align": "left",
+    "scale": 1.1
+  },
+  "windows": [
+    {
+      "id": "home",
+      "app": "ios-home",
+      "data": {
+        "badges": {
+          "whatsapp": 1
+        }
+      }
+    }
+  ],
+  "flow": [
+    {
+      "wait": 600
+    },
+    {
+      "notify": {
+        "app": "WhatsApp",
+        "icon": "whatsapp",
+        "title": "Sherpa",
+        "text": "Script v3 is ready for your approval.",
+        "ms": 2500
+      },
+      "after": 900
+    },
+    {
+      "click": "home:app.whatsapp",
+      "do": "home.press",
+      "args": {
+        "app": "whatsapp"
+      }
+    },
+    {
+      "open": {
+        "id": "wa",
+        "app": "whatsapp-ios",
+        "data": {
+          "clock": "20:20",
+          "contact": {
+            "name": "Sherpa",
+            "status": "online"
+          },
+          "messages": [
+            {
+              "from": "me",
+              "text": "Can you check the script for tomorrow?",
+              "time": "20:12",
+              "ticks": "read"
+            },
+            {
+              "from": "them",
+              "text": "Script v3 is ready for your approval.",
+              "time": "20:15"
+            }
+          ]
+        }
+      },
+      "after": 700
+    },
+    {
+      "do": "wa.receive",
+      "args": {
+        "text": "1. Approve v3, or what should change?\n2. Keep row 8, or cut it?",
+        "typingMs": 1500,
+        "time": "20:16"
+      },
+      "after": 800
+    },
+    {
+      "click": "wa:input",
+      "do": "wa.focus",
+      "after": 300
+    },
+    {
+      "type": "wa:input",
+      "text": "Approve v3. Keep row 8.",
+      "cps": 14
+    },
+    {
+      "click": "wa:send",
+      "do": "wa.send",
+      "after": 400
+    },
+    {
+      "do": "wa.blur",
+      "after": 300
+    },
+    {
+      "do": "wa.receive",
+      "args": {
+        "text": "Got it. Rendering now",
+        "typingMs": 1200,
+        "time": "20:20"
+      },
+      "after": 1500
+    }
+  ]
+}

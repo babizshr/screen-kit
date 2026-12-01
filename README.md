@@ -11,13 +11,40 @@ Use it to screen-record a demo for HeyGen (or any editor), export an MP4 automat
 
 ## Platforms
 
+**Mac desktop** (menu bar, Dock, notifications, your wallpaper)
+
+| App (`app` name) | Screens | Status |
+|---|---|---|
+| Claude desktop (`claude-desktop`) | Code tab chat | matched |
+| | Scheduled, New task sheet | inferred |
+| WhatsApp desktop (`whatsapp-desktop`) | chat, dark/light | partial |
+| Signal desktop (`signal-desktop`) | chat, dark/light | inferred |
+| iTerm2 (`iterm`) | Claude Code session (from real captures) | partial |
+| | zsh shell | inferred |
+| Google Chrome (`chrome`) | tabs + any page: screenshot, HTML or a web app below | inferred |
+
+**Web apps** (shown inside Chrome, or on their own)
+
 | App | Screens | Status |
 |---|---|---|
-| Claude desktop (macOS, dark) | `session` (Code tab chat) | matched |
-| | `scheduled`, `scheduled-new` (New task sheet) | inferred |
-| WhatsApp desktop (macOS, dark/light) | `chat` | partial |
-| Google Chrome (light/dark) | window with tabs; page = screenshot, HTML or another ScreenKit app (e.g. WhatsApp Web) | inferred |
-| macOS | menu bar, Dock, notification banner, wallpaper | inferred |
+| Gmail (`gmail`) | inbox, email, reply, compose | inferred |
+| Google Calendar (`google-calendar`) | week, event popover, create event | inferred |
+| Google Sheets (`google-sheets`) | grid with formulas (SUM, AVERAGE, …) | inferred |
+| Google Docs (`google-docs`) | document, live typing, collaborators | inferred |
+| X / Twitter (`x-web`) | home timeline, post, profile, dark/light | inferred |
+| WhatsApp Web | `whatsapp-desktop` inside Chrome | partial |
+
+**iPhone** (`"os": {"type": "ios"}`: phone in the middle, left or right; touch pointer; keyboard)
+
+| App | Screens | Status |
+|---|---|---|
+| Home screen (`ios-home`) | icons, dock, search | inferred |
+| WhatsApp (`whatsapp-ios`) | chat (dark/light), chats list | partial |
+| Signal (`signal-ios`) | chat, light/dark | inferred |
+| Claude (`claude-ios`) | empty state, chat, light/dark | inferred |
+| iMessage (`imessage`) | chat | inferred |
+
+Every screen's targets and actions are listed in the [gallery](gallery.html).
 
 To add or fix a screen, see [docs/ADD-A-SCREEN.md](docs/ADD-A-SCREEN.md).
 

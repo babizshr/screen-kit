@@ -1,0 +1,52 @@
+{
+  "title": "iPhone: ask Claude",
+  "background": {
+    "preset": "studio"
+  },
+  "os": {
+    "type": "ios",
+    "time": "9:41",
+    "align": "center",
+    "scale": 1.1
+  },
+  "windows": [
+    {
+      "id": "claude",
+      "app": "claude-ios",
+      "data": {
+        "user": {
+          "name": "Alex"
+        }
+      }
+    }
+  ],
+  "flow": [
+    {
+      "wait": 700
+    },
+    {
+      "click": "claude:input",
+      "do": "claude.focus",
+      "after": 300
+    },
+    {
+      "type": "claude:input",
+      "text": "Plan a relaxed weekend in Lisbon for two.",
+      "cps": 18
+    },
+    {
+      "click": "claude:send",
+      "do": "claude.send",
+      "after": 1200
+    },
+    {
+      "do": "claude.reply",
+      "args": {
+        "title": "Weekend trip ideas",
+        "wps": 12,
+        "text": "Here's an easy-going plan:\n\n**Saturday**\n\n- Morning in Alfama, ride tram 28\n- Sunset at a miradouro\n\n**Sunday**\n\n- Belém pastries, then the riverside walk to LX Factory\n\nWant restaurant picks too?"
+      },
+      "after": 1500
+    }
+  ]
+}
