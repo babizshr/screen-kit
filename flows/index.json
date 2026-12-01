@@ -1,0 +1,14 @@
+[
+  {
+    "file": "flows/claude-schedule.json",
+    "title": "Claude desktop: create a scheduled task"
+  },
+  {
+    "file": "flows/whatsapp-chat.json",
+    "title": "WhatsApp desktop: get a message, reply"
+  },
+  {
+    "file": "flows/chrome-over-claude.json",
+    "title": "Chrome (WhatsApp Web) in front of the Claude desktop app"
+  }
+]

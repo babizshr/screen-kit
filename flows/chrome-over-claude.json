@@ -1,0 +1,125 @@
+{
+  "title": "Chrome (WhatsApp Web) in front of the Claude desktop app",
+  "background": {
+    "preset": "sonoma"
+  },
+  "cursor": {
+    "x": 1500,
+    "y": 760
+  },
+  "windows": [
+    {
+      "id": "claude",
+      "app": "claude-desktop",
+      "x": 80,
+      "y": 54,
+      "w": 1380,
+      "h": 820,
+      "data": {
+        "title": "Draft the weekly update",
+        "messages": [
+          {
+            "role": "assistant",
+            "text": "Ready when you are. Paste the notes and I'll draft the update."
+          }
+        ]
+      }
+    },
+    {
+      "id": "web",
+      "app": "chrome",
+      "x": 560,
+      "y": 170,
+      "w": 1280,
+      "h": 780,
+      "data": {
+        "tabs": [
+          {
+            "title": "WhatsApp",
+            "color": "#25d366"
+          },
+          {
+            "title": "Inbox (3)",
+            "color": "#ea4335"
+          }
+        ],
+        "url": "https://web.whatsapp.com",
+        "page": {
+          "app": "whatsapp-desktop",
+          "data": {
+            "theme": "light",
+            "contact": {
+              "name": "Priya Nair",
+              "status": "online"
+            },
+            "clock": "14:05",
+            "messages": [
+              {
+                "from": "them",
+                "text": "Can you send me the weekly update before 3?",
+                "time": "14:02"
+              }
+            ]
+          }
+        }
+      }
+    }
+  ],
+  "flow": [
+    {
+      "wait": 500
+    },
+    {
+      "click": "web:input"
+    },
+    {
+      "type": "web:input",
+      "text": "Sure, drafting it now.",
+      "cps": 15
+    },
+    {
+      "click": "web:send",
+      "do": "web.send",
+      "after": 500
+    },
+    {
+      "click": {
+        "x": 300,
+        "y": 400
+      },
+      "ms": 700
+    },
+    {
+      "focus": "claude",
+      "after": 300
+    },
+    {
+      "click": "claude:prompt"
+    },
+    {
+      "type": "claude:prompt",
+      "text": "Draft this week's update for Priya: shipped retry logic, fixed checkout test, next: dark mode.",
+      "cps": 24
+    },
+    {
+      "press": "Enter",
+      "do": "claude.send",
+      "after": 700
+    },
+    {
+      "do": "claude.tool",
+      "args": {
+        "text": "Read notes/week-48.md"
+      },
+      "after": 400
+    },
+    {
+      "do": "claude.reply",
+      "args": {
+        "text": "**Weekly update**\n\n- Shipped retry logic for the nightly sync (no timeouts since Tuesday)\n- Fixed the flaky checkout test\n- Next week: dark mode for settings\n\nWant me to send it to Priya on WhatsApp?",
+        "wps": 12
+      },
+      "after": 1500
+    }
+  ]
+}

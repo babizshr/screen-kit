@@ -1,0 +1,117 @@
+{
+  "title": "Claude desktop: create a scheduled task",
+  "background": {
+    "preset": "sonoma"
+  },
+  "cursor": {
+    "x": 1300,
+    "y": 820
+  },
+  "windows": [
+    {
+      "id": "claude",
+      "app": "claude-desktop",
+      "x": 140,
+      "y": 62,
+      "w": 1640,
+      "h": 880,
+      "data": {
+        "screen": "session",
+        "title": "Add retry logic to the sync job",
+        "diff": {
+          "add": 25,
+          "del": 7
+        },
+        "messages": [
+          {
+            "role": "user",
+            "text": "The nightly sync job keeps timing out. Can you add a retry?"
+          },
+          {
+            "role": "assistant",
+            "text": "I'll wrap the API call in a retry with **exponential backoff**, then add a test that simulates two failures."
+          },
+          {
+            "role": "tool",
+            "text": "Read and edited retry.ts",
+            "add": 6,
+            "del": 1
+          },
+          {
+            "role": "tool",
+            "text": "Read and edited job.test.ts",
+            "add": 4,
+            "del": 1
+          },
+          {
+            "role": "assistant",
+            "text": "Done. `src/sync/job.ts` now retries up to 3 times (1s, 2s, 4s). The new test passes."
+          }
+        ]
+      }
+    }
+  ],
+  "flow": [
+    {
+      "wait": 600
+    },
+    {
+      "click": "claude:nav.scheduled",
+      "do": "claude.screen",
+      "args": {
+        "screen": "scheduled"
+      },
+      "after": 500
+    },
+    {
+      "click": "claude:task.new",
+      "do": "claude.newTask",
+      "after": 300
+    },
+    {
+      "click": "claude:form.name"
+    },
+    {
+      "type": "claude:form.name",
+      "text": "Morning brief",
+      "cps": 14
+    },
+    {
+      "click": "claude:form.prompt"
+    },
+    {
+      "type": "claude:form.prompt",
+      "text": "Summarise my calendar and unread email, then send me the top 3 things to do today.",
+      "cps": 22
+    },
+    {
+      "wait": 300
+    },
+    {
+      "click": "claude:form.save",
+      "do": "claude.saveTask",
+      "after": 400
+    },
+    {
+      "camera": {
+        "target": "claude:task.2",
+        "scale": 1.7,
+        "ms": 900
+      },
+      "after": 1600
+    },
+    {
+      "camera": "reset",
+      "ms": 800
+    },
+    {
+      "notify": {
+        "app": "Claude",
+        "icon": "claude",
+        "title": "Scheduled task created",
+        "text": "Morning brief runs every weekday at 08:00."
+      },
+      "after": 2000
+    }
+  ]
+}

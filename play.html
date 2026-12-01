@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ScreenKit player</title>
+<link rel="stylesheet" href="styles/screenkit.css">
+<style>
+  html,body{margin:0;height:100%;background:#000;overflow:hidden}
+  #stage{position:fixed;inset:0}
+  body.clean, body.clean *{cursor:none!important}
+  #hint{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);font:500 14px Inter,system-ui;color:#fff;background:rgba(0,0,0,.65);padding:10px 16px;border-radius:10px;transition:opacity .4s;z-index:10}
+  #err{position:fixed;inset:auto 20px 20px 20px;font:13px/1.4 "JetBrains Mono",monospace;color:#fff;background:#b42318;padding:12px 14px;border-radius:8px;white-space:pre-wrap;display:none;z-index:11}
+</style>
+</head>
+<body>
+<div id="stage"></div>
+<div id="hint">Space: play / restart · F: full screen · H: hide this</div>
+<div id="err"></div>
+<script type="module">
+// play.html?flow=flows/claude-schedule.json
+//   &autoplay=1   start after `delay` ms (default 1500, time to start your screen recorder)
+//   &step=N       jump straight to the state after step N and stop (stills, thumbnails, debugging)
+//   &speed=1.5    play faster/slower
+//   &bg=URL       override the background image (or bg=local: the image saved in the studio)
+import { Stage, loadFlow } from './src/screenkit.js';
+const q = new URLSearchParams(location.search);
+const stage = new Stage(document.getElementById('stage'));
+const hint = document.getElementById('hint'), err = document.getElementById('err');
+let flow;
+const fail = (e) => { err.textContent = e.message || e; err.style.display = 'block'; console.error(e); window.__sk = { error: String(e.message || e) }; };
+
+async function getFlow() {
+  if (q.get('flow') === 'local') return JSON.parse(localStorage.getItem('sk-flow') || '{}');
+  return loadFlow(q.get('flow') || 'flows/claude-schedule.json');
+}
+function prepare() {
+  const scene = structuredClone(flow);
+  const bg = q.get('bg');
+  if (bg === 'local' && localStorage.getItem('sk-bg')) scene.background = { image: localStorage.getItem('sk-bg') };
+  else if (bg) scene.background = { image: bg };
+  stage.speed = Number(q.get('speed') || 1);
+  stage.load(scene);
+}
+window.__skRun = () => { hint.remove?.(); document.body.classList.add('clean'); run(); return true; }; // used by tools/record.mjs
+async function run() {
+  prepare(); window.__sk = { state: 'playing' };
+  const ok = await stage.play(flow.flow || []).catch(fail);
+  if (ok) window.__sk = { state: 'done' };
+}
+
+try {
+  flow = await getFlow();
+  document.title = `ScreenKit · ${flow.title || q.get('flow')}`;
+  if (q.has('step')) {
+    hint.remove(); document.body.classList.add('clean');
+    prepare(); const n = Number(q.get('step'));
+    await stage.play(flow.flow || [], { instantUntil: n, stopAt: n });
+    await document.fonts.ready; window.__sk = { state: 'ready' };
+  } else {
+    prepare(); window.__sk = { state: 'ready' };
+    if (q.get('autoplay') !== '0') { setTimeout(() => { hint.style.opacity = 0; document.body.classList.add('clean'); run(); }, Number(q.get('delay') ?? 1500)); }
+  }
+} catch (e) { fail(e); }
+
+addEventListener('keydown', (e) => {
+  if (e.code === 'Space') { e.preventDefault(); hint.style.opacity = 0; document.body.classList.add('clean'); run(); }
+  if (e.key === 'f' || e.key === 'F') document.fullscreenElement ? document.exitFullscreen() : document.documentElement.requestFullscreen();
+  if (e.key === 'h' || e.key === 'H') hint.style.opacity = hint.style.opacity === '0' ? 1 : 0;
+});
+</script>
+</body>
+</html>

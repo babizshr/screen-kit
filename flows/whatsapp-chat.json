@@ -1,0 +1,71 @@
+{
+  "title": "WhatsApp desktop: get a message, reply",
+  "background": {
+    "preset": "dawn"
+  },
+  "cursor": {
+    "x": 1400,
+    "y": 900
+  },
+  "windows": [
+    {
+      "id": "wa",
+      "app": "whatsapp-desktop",
+      "x": 200,
+      "y": 70,
+      "w": 1520,
+      "h": 860,
+      "data": {
+        "contact": {
+          "name": "Sherpa",
+          "status": "online"
+        },
+        "clock": "20:20",
+        "messages": [
+          {
+            "from": "me",
+            "text": "Can you check the script for tomorrow?",
+            "time": "20:12",
+            "ticks": "read"
+          }
+        ]
+      }
+    }
+  ],
+  "flow": [
+    {
+      "wait": 500
+    },
+    {
+      "do": "wa.receive",
+      "args": {
+        "text": "Script v3 is ready for your approval.\n1. Approve v3, or what should change?\n2. Keep row 8, or cut it?",
+        "typingMs": 1600,
+        "time": "20:15"
+      },
+      "after": 900
+    },
+    {
+      "click": "wa:input"
+    },
+    {
+      "type": "wa:input",
+      "text": "Approve v3. Keep row 8.",
+      "cps": 15
+    },
+    {
+      "click": "wa:send",
+      "do": "wa.send",
+      "after": 600
+    },
+    {
+      "do": "wa.receive",
+      "args": {
+        "text": "Got it. Rendering now 🎬",
+        "typingMs": 1200,
+        "time": "20:20"
+      },
+      "after": 1500
+    }
+  ]
+}

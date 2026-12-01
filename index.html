@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ScreenKit Studio</title>
+<link rel="stylesheet" href="styles/screenkit.css">
+<style>
+  :root{--ui:#f6f6f4;--ui2:#fff;--line:#e4e2dc;--tx:#1d1d1b;--mut:#6b6a66;--acc:#d97757}
+  html,body{margin:0;height:100%;font:14px Inter,system-ui,sans-serif;color:var(--tx);background:var(--ui)}
+  .app{display:grid;grid-template-columns:420px 1fr;height:100vh}
+  aside{display:flex;flex-direction:column;gap:10px;padding:14px;border-right:1px solid var(--line);background:var(--ui2);min-height:0}
+  h1{font-size:16px;margin:0;display:flex;align-items:center;gap:8px}h1 small{font-weight:400;color:var(--mut)}
+  .row{display:flex;gap:6px;flex-wrap:wrap;align-items:center}
+  select,button,label.btn{font:inherit;padding:7px 11px;border-radius:8px;border:1px solid var(--line);background:var(--ui2);color:var(--tx);cursor:pointer}
+  button.pri{background:var(--tx);color:#fff;border-color:var(--tx)}
+  select{flex:1;min-width:0}
+  textarea{flex:1;min-height:0;width:100%;box-sizing:border-box;resize:none;font:12.5px/1.5 "JetBrains Mono",monospace;padding:10px;border:1px solid var(--line);border-radius:8px;background:#fbfbfa;color:var(--tx);tab-size:2}
+  #err{display:none;color:#b42318;background:#fee4e2;border-radius:8px;padding:8px 10px;font:12px/1.4 "JetBrains Mono",monospace;white-space:pre-wrap}
+  #steps{max-height:180px;overflow:auto;border:1px solid var(--line);border-radius:8px;font:12px/1.5 "JetBrains Mono",monospace}
+  #steps div{padding:3px 8px;border-bottom:1px solid #f0efeb;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;cursor:pointer}
+  #steps div:hover{background:#f6f6f4}#steps div.on{background:#fde7de}
+  .tip{color:var(--mut);font-size:12px;line-height:1.45}
+  main{position:relative;padding:18px;display:flex;flex-direction:column;gap:10px;min-width:0}
+  #stage{flex:1;border-radius:10px;box-shadow:0 10px 40px rgba(0,0,0,.12)}
+  a{color:var(--acc)}
+</style>
+</head>
+<body>
+<div class="app">
+  <aside>
+    <h1>ScreenKit <small>Studio</small></h1>
+    <div class="row"><select id="flows"></select><a href="gallery.html">Gallery</a></div>
+    <div class="row">
+      <button class="pri" id="play">▶ Play</button>
+      <button id="apply" title="Re-render the scene without playing (Ctrl+Enter)">Apply</button>
+      <button id="player" title="Open the clean full-screen player in a new tab, for screen recording">Open player ↗</button>
+      <label class="btn" title="Use your own wallpaper. It stays in this browser and is never uploaded.">Background…<input id="bgfile" type="file" accept="image/*" hidden></label>
+      <button id="bgclear" title="Back to the flow's background">×</button>
+    </div>
+    <div id="err"></div>
+    <textarea id="json" spellcheck="false"></textarea>
+    <div id="steps"></div>
+    <div class="tip">Click a step to jump to the screen after it. Edit JSON and press Ctrl+Enter to apply. Targets look like <code>window:name</code>; open the Gallery for each app's targets and actions. Docs: <a href="README.md">README</a> · <a href="docs/FLOW.md">flow format</a>.</div>
+  </aside>
+  <main><div id="stage"></div></main>
+</div>
+<script type="module">
+import { Stage, loadFlow } from './src/screenkit.js';
+const $ = (s) => document.querySelector(s);
+const stage = new Stage($('#stage'));
+const ta = $('#json'), err = $('#err'), stepsEl = $('#steps');
+let flow = null, bgOverride = localStorage.getItem('sk-bg') || null;
+
+const showErr = (e) => { err.textContent = e ? (e.message || String(e)) : ''; err.style.display = e ? 'block' : 'none'; };
+function parse() { try { flow = JSON.parse(ta.value); showErr(null); return true; } catch (e) { showErr(`JSON: ${e.message}`); return false; } }
+function scene() { const s = structuredClone(flow); if (bgOverride) s.background = { image: bgOverride }; return s; }
+function listSteps() {
+  stepsEl.innerHTML = (flow.flow || []).map((s, i) => `<div data-i="${i}">${String(i + 1).padStart(2)} ${JSON.stringify(s).replace(/</g, '&lt;')}</div>`).join('');
+}
+const mark = (i) => stepsEl.querySelectorAll('div').forEach((d) => d.classList.toggle('on', Number(d.dataset.i) === i));
+async function apply(upto = 0) {
+  if (!parse()) return; listSteps(); stage.load(scene());
+  if (upto) { try { await stage.play(flow.flow || [], { instantUntil: upto, stopAt: upto }); mark(upto - 1); } catch (e) { showErr(e); } }
+}
+async function play() {
+  if (!parse()) return; listSteps(); stage.load(scene());
+  try { await stage.play(flow.flow || [], { onStep: mark }); } catch (e) { showErr(e); }
+}
+
+const index = await (await fetch('flows/index.json', { cache: 'no-store' })).json();
+$('#flows').innerHTML = index.map((f) => `<option value="${f.file}">${f.title}</option>`).join('');
+async function pick(file) { const f = await loadFlow(file); ta.value = JSON.stringify(f, null, 2); apply(); }
+$('#flows').onchange = (e) => pick(e.target.value);
+await pick(index[0].file);
+
+$('#play').onclick = play;
+$('#apply').onclick = () => apply();
+stepsEl.onclick = (e) => { const d = e.target.closest('[data-i]'); if (d) apply(Number(d.dataset.i) + 1); };
+ta.addEventListener('keydown', (e) => { if (e.key === 'Enter' && (e.ctrlKey || e.metaKey)) { e.preventDefault(); apply(); } if (e.key === 'Tab') { e.preventDefault(); ta.setRangeText('  ', ta.selectionStart, ta.selectionEnd, 'end'); } });
+$('#player').onclick = () => { if (!parse()) return; localStorage.setItem('sk-flow', JSON.stringify(flow)); open(`play.html?flow=local${bgOverride ? '&bg=local' : ''}`, '_blank'); };
+$('#bgfile').onchange = (e) => {
+  const f = e.target.files[0]; if (!f) return;
+  const r = new FileReader(); r.onload = () => { bgOverride = r.result; try { localStorage.setItem('sk-bg', bgOverride); } catch { showErr('Image too large to keep for the player (over ~4 MB). It works here; for the player put it in assets/wallpapers/local/ and use {"background":{"image":"assets/wallpapers/local/<file>"}}.'); } apply(); };
+  r.readAsDataURL(f);
+};
+$('#bgclear').onclick = () => { bgOverride = null; localStorage.removeItem('sk-bg'); apply(); };
+</script>
+</body>
+</html>

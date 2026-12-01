@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ScreenKit gallery</title>
+<link rel="stylesheet" href="styles/screenkit.css">
+<style>
+  html,body{margin:0;font:14px Inter,system-ui,sans-serif;background:#f6f6f4;color:#1d1d1b}
+  header{padding:22px 28px 6px}h1{margin:0 0 4px;font-size:22px}header p{margin:0;color:#6b6a66}
+  .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(560px,1fr));gap:22px;padding:22px 28px 40px}
+  .card{background:#fff;border:1px solid #e4e2dc;border-radius:12px;overflow:hidden}
+  .card .st{aspect-ratio:16/9}
+  .meta{padding:12px 14px;display:flex;flex-direction:column;gap:6px}
+  .meta h2{margin:0;font-size:15px;display:flex;gap:8px;align-items:center}
+  .meta p{margin:0;color:#6b6a66;font-size:13px;line-height:1.45}
+  .meta code{font:11.5px "JetBrains Mono",monospace;color:#444;background:#f3f2ee;border-radius:4px;padding:1px 4px}
+  .k{font-size:12px;color:#6b6a66}
+</style>
+</head>
+<body>
+<header><h1>ScreenKit gallery</h1><p>Every screen, its accuracy status and what a flow can click or call. <span class="badge matched">matched</span> = copied from a real screenshot · <span class="badge partial">partial</span> = colours real, layout from memory · <span class="badge inferred">inferred</span> = needs a screenshot. <a href="index.html">Studio</a></p></header>
+<div class="grid" id="grid"></div>
+<script type="module">
+import { Stage, apps } from './src/screenkit.js';
+import * as macos from './src/platforms/macos.js';
+const grid = document.getElementById('grid');
+const SIZE = { 'claude-desktop': [1640, 900], 'whatsapp-desktop': [1520, 880], chrome: [1600, 900] };
+for (const [name, app] of Object.entries(apps())) {
+  for (const [key, s] of Object.entries(app.screens || {})) {
+    const card = document.createElement('div'); card.className = 'card';
+    card.innerHTML = `<div class="st"></div><div class="meta"><h2>${app.label} · ${key} <span class="badge ${s.status}">${s.status}</span></h2><p>${s.note || ''}</p>
+      <div class="k">app <code>${name}</code> · actions: ${Object.keys(app.actions || {}).map((a) => `<code>${a}</code>`).join(' ')}</div><div class="k targets"></div></div>`;
+    grid.appendChild(card);
+    const [w, h] = SIZE[name] || [1600, 900];
+    const st = new Stage(card.querySelector('.st'));
+    st.load({ background: { preset: 'sonoma' }, windows: [{ id: 'w', app: name, x: (1920 - w) / 2, y: 60 + (1000 - 60 - h) / 2, w, h, data: s.example || {} }] });
+    const t = [...new Set([...card.querySelectorAll('.sk-win [data-sk]')].map((e) => e.dataset.sk.replace(/\.\d+(\.|$)/, '.N$1')))];
+    card.querySelector('.targets').innerHTML = 'targets: ' + t.map((x) => `<code>${x}</code>`).join(' ');
+  }
+}
+const card = document.createElement('div'); card.className = 'card';
+card.innerHTML = `<div class="st"></div><div class="meta"><h2>macOS · desktop <span class="badge ${macos.meta.status}">${macos.meta.status}</span></h2><p>${macos.meta.note} Targets: <code>os:dock.&lt;app&gt;</code>, <code>os:menubar.app</code>, <code>os:menu.file</code>. Steps: <code>notify</code>, <code>open</code>, <code>focus</code>, <code>close</code>, <code>moveWindow</code>.</p></div>`;
+grid.appendChild(card);
+const st = new Stage(card.querySelector('.st')); st.load({ background: { preset: 'sonoma' }, windows: [] });
+st.notify({ app: 'WhatsApp', icon: 'whatsapp', title: 'Sherpa', text: 'Script v3 is ready for your approval.', stay: true });
+</script>
+</body>
+</html>

@@ -1,0 +1,13 @@
+# personal files: never commit
+assets/wallpapers/local/
+reference/_local/
+.claude/
+
+# outputs
+*.mp4
+*.mov
+snapshot*.png
+out/
+
+node_modules/
+.DS_Store
