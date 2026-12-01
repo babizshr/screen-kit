@@ -2,7 +2,7 @@
 
 # ScreenKit
 
-**Accurate, animated app screens for videos.**
+**Open-source mockup generator for animated app screens: fake chats, iPhone and desktop apps, recorded as video.**
 
 [![Release](https://img.shields.io/github/v/release/babizshr/screen-kit?label=release&color=d97757)](https://github.com/babizshr/screen-kit/releases)
 [![License](https://img.shields.io/github/license/babizshr/screen-kit?color=d97757)](LICENSE)
@@ -10,17 +10,17 @@
 [![Dependencies](https://img.shields.io/badge/dependencies-0-d97757)](#)
 [![No build step](https://img.shields.io/badge/build-none-d97757)](#)
 
-[Quick start](#quick-start) · [Screenshots](#screenshots) · [Platforms](#platforms) · [Flow format](docs/FLOW.md) · [Add a screen](docs/ADD-A-SCREEN.md) · [Gallery](gallery.html)
+[Live demo](https://babizshr.github.io/screen-kit/) · [Quick start](#quick-start) · [Screenshots](#screenshots) · [Platforms](#platforms) · [Flow format](docs/FLOW.md) · [Add a screen](docs/ADD-A-SCREEN.md) · [Gallery](https://babizshr.github.io/screen-kit/gallery.html)
 
 </div>
 
 ---
 
-You describe what's on screen and what happens in a JSON file. ScreenKit plays it in the browser like a real person is using a real Mac: the cursor moves, text gets typed, messages arrive, windows come to the front.
+ScreenKit is an open-source screen mockup tool for demo videos, tutorials and AI avatar videos (HeyGen). It draws realistic, animated screens of WhatsApp, iMessage, Signal, Claude, Gmail, Google Calendar, Sheets and Docs, X (Twitter), iTerm2 and the iPhone home screen. You describe what's on screen and what happens in a JSON file. ScreenKit plays it in the browser like a real person is using a real Mac: the cursor moves, text gets typed, messages arrive, windows come to the front.
 
 Use it to screen-record a demo for HeyGen (or any editor), export an MP4 automatically, or grab stills.
 
-- **Accurate, not guessed.** Each screen is rebuilt from a real screenshot. Its status is shown in the [gallery](gallery.html): `matched`, `partial` or `inferred`.
+- **Accurate, not guessed.** Each screen is rebuilt from a real screenshot. Its status is shown in the [gallery](https://babizshr.github.io/screen-kit/gallery.html): `matched`, `partial` or `inferred`.
 - **Data in, screen out.** Names, messages and tasks come from your JSON. The screen layout lives in the repo, and you update it when the app changes.
 - **Your desktop.** Use any background image (your wallpaper). Stack desktop apps and Chrome windows in any layout.
 - **No build step, no server.** Plain HTML + ES modules. Runs from any static file server or GitHub Pages.
@@ -88,7 +88,7 @@ Regenerate them with `tools/snapshot.sh flows/<flow>.json 999 docs/screenshots/<
 | Claude (`claude-ios`) | empty state, chat, light/dark | inferred |
 | iMessage (`imessage`) | chat | inferred |
 
-Every screen's targets and actions are listed in the [gallery](gallery.html).
+Every screen's targets and actions are listed in the [gallery](https://babizshr.github.io/screen-kit/gallery.html).
 
 To add or fix a screen, see [docs/ADD-A-SCREEN.md](docs/ADD-A-SCREEN.md).
 
