@@ -1,8 +1,5 @@
 {
   "title": "Claude desktop: create a scheduled task",
-  "background": {
-    "preset": "sonoma"
-  },
   "cursor": {
     "x": 1300,
     "y": 820

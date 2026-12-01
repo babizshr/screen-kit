@@ -1,8 +1,5 @@
 {
   "title": "WhatsApp desktop: get a message, reply",
-  "background": {
-    "preset": "dawn"
-  },
   "cursor": {
     "x": 1400,
     "y": 900

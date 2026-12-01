@@ -19,7 +19,7 @@ The canvas is always **1920 × 1080**. All positions are in those pixels.
 
 | Key | Values |
 |---|---|
-| `background` | `{"preset":"sonoma"\|"graphite"\|"dawn"\|"studio"}`, `{"image":"path or URL"}`, `{"color":"#123"}` (any CSS background) |
+| `background` | `{"preset":"sonoma"\|"graphite"\|"dawn"\|"studio"}`, `{"image":"path or URL"}`, `{"color":"#123"}` (any CSS background). Leave it out to get the default photo `assets/wallpapers/vernazza.jpg`. |
 | `os.type` | `macos` (default) or `none` (no menu bar/Dock, e.g. a single full-screen app) |
 | `os.menubar` | `{time, app, menus, theme:"dark"\|"light"}` or `false`. `app` defaults to the front window's app name |
 | `os.dock` | `{apps:[...], running:[...], size:64, icons:{name:"path.png"}}` or `false`. Built-in icons: finder, chrome, claude, whatsapp, notes, mail, terminal, settings, slack |

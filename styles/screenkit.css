@@ -223,8 +223,8 @@
 .ios-nt .b{flex:1;min-width:0}.ios-nt .h{display:flex;justify-content:space-between}.ios-nt b{font-size:15px;font-weight:600}.ios-nt small{font-size:13px;color:#8a8a8e}
 .ios-nt .t{font-size:15px;line-height:1.3;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
 .ios-kb{position:absolute;left:0;right:0;bottom:0;padding:8px 3px 0;background:#d1d3d9;font-family:-apple-system,Inter,sans-serif;z-index:20}
-.ios-kb .row{display:flex;justify-content:center;gap:6px;margin-bottom:11px;padding:0 3px}
-.ios-kb .row span{flex:0 0 33px;height:43px;border-radius:5px;background:#fff;box-shadow:0 1px 0 #898a8d;display:flex;align-items:center;justify-content:center;font-size:23px;color:#000}
+.ios-kb .row{display:flex;flex-wrap:nowrap;justify-content:center;gap:6px;margin-bottom:11px}
+.ios-kb .row span{flex:0 1 33px;min-width:0;height:43px;border-radius:5px;background:#fff;box-shadow:0 1px 0 #898a8d;display:flex;align-items:center;justify-content:center;font-size:23px;color:#000}
 .ios-kb .r2{padding:0 19px}
 .ios-kb .row .fn{flex:0 0 43px;background:#abb0ba;font-size:17px}.ios-kb .row .w{flex:0 0 88px;font-size:16px}.ios-kb .row .sp{flex:1;font-size:16px}.ios-kb .row .ret{background:#abb0ba}
 .ios-kb .kb-bot{height:58px}

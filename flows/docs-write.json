@@ -1,6 +1,5 @@
 {
   "title": "Google Docs in Chrome: finish the timeline of a shared brief",
-  "background": { "preset": "sonoma" },
   "os": { "type": "macos", "menubar": { "time": "Tue 1 Dec  11:20" }, "dock": { "apps": ["finder", "chrome", "claude", "whatsapp", "notes"] } },
   "cursor": { "x": 1300, "y": 760 },
   "windows": [

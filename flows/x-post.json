@@ -1,7 +1,4 @@
 {
-  "background": {
-    "preset": "graphite"
-  },
   "os": {
     "type": "macos",
     "menubar": {

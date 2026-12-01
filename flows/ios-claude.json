@@ -1,8 +1,5 @@
 {
   "title": "iPhone: ask Claude",
-  "background": {
-    "preset": "studio"
-  },
   "os": {
     "type": "ios",
     "time": "9:41",

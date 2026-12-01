@@ -1,8 +1,5 @@
 {
  "title": "iTerm2: run the tests",
- "background": {
-  "preset": "graphite"
- },
  "os": {
   "menubar": {
    "time": "Tue 2 Dec  9:41"

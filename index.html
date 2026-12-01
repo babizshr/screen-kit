@@ -9,21 +9,21 @@
   :root{--ui:#f6f6f4;--ui2:#fff;--line:#e4e2dc;--tx:#1d1d1b;--mut:#6b6a66;--acc:#d97757}
   html,body{margin:0;height:100%;font:14px Inter,system-ui,sans-serif;color:var(--tx);background:var(--ui)}
   .app{display:grid;grid-template-columns:420px 1fr;height:100vh}
-  aside{display:flex;flex-direction:column;gap:10px;padding:14px;border-right:1px solid var(--line);background:var(--ui2);min-height:0}
-  h1{font-size:16px;margin:0;display:flex;align-items:center;gap:8px}h1 small{font-weight:400;color:var(--mut)}
-  .row{display:flex;gap:6px;flex-wrap:wrap;align-items:center}
-  select,button,label.btn{font:inherit;padding:7px 11px;border-radius:8px;border:1px solid var(--line);background:var(--ui2);color:var(--tx);cursor:pointer}
-  button.pri{background:var(--tx);color:#fff;border-color:var(--tx)}
-  select{flex:1;min-width:0}
-  textarea{flex:1;min-height:0;width:100%;box-sizing:border-box;resize:none;font:12.5px/1.5 "JetBrains Mono",monospace;padding:10px;border:1px solid var(--line);border-radius:8px;background:#fbfbfa;color:var(--tx);tab-size:2}
+  .app>aside{display:flex;flex-direction:column;gap:10px;padding:14px;border-right:1px solid var(--line);background:var(--ui2);min-height:0}
+  .app>aside h1{font-size:16px;margin:0;display:flex;align-items:center;gap:8px}.app>aside h1 small{font-weight:400;color:var(--mut)}
+  .app>aside .row{display:flex;gap:6px;flex-wrap:wrap;align-items:center}
+  .app>aside :is(select,button,label.btn){font:inherit;padding:7px 11px;border-radius:8px;border:1px solid var(--line);background:var(--ui2);color:var(--tx);cursor:pointer}
+  .app>aside button.pri{background:var(--tx);color:#fff;border-color:var(--tx)}
+  .app>aside select{flex:1;min-width:0}
+  .app>aside textarea{flex:1;min-height:0;width:100%;box-sizing:border-box;resize:none;font:12.5px/1.5 "JetBrains Mono",monospace;padding:10px;border:1px solid var(--line);border-radius:8px;background:#fbfbfa;color:var(--tx);tab-size:2}
   #err{display:none;color:#b42318;background:#fee4e2;border-radius:8px;padding:8px 10px;font:12px/1.4 "JetBrains Mono",monospace;white-space:pre-wrap}
   #steps{max-height:180px;overflow:auto;border:1px solid var(--line);border-radius:8px;font:12px/1.5 "JetBrains Mono",monospace}
   #steps div{padding:3px 8px;border-bottom:1px solid #f0efeb;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;cursor:pointer}
   #steps div:hover{background:#f6f6f4}#steps div.on{background:#fde7de}
-  .tip{color:var(--mut);font-size:12px;line-height:1.45}
-  main{position:relative;padding:18px;display:flex;flex-direction:column;gap:10px;min-width:0}
+  .app>aside .tip{color:var(--mut);font-size:12px;line-height:1.45}
+  .app>main{position:relative;padding:18px;display:flex;flex-direction:column;gap:10px;min-width:0}
   #stage{flex:1;border-radius:10px;box-shadow:0 10px 40px rgba(0,0,0,.12)}
-  a{color:var(--acc)}
+  .app>aside a{color:var(--acc)}
 </style>
 </head>
 <body>

@@ -1,6 +1,5 @@
 {
   "title": "Google Calendar in Chrome: check an event, then create a new one",
-  "background": { "preset": "sonoma" },
   "os": { "type": "macos", "menubar": { "time": "Tue 8 Dec  10:20" }, "dock": { "apps": ["finder", "chrome", "claude", "whatsapp", "notes"] } },
   "cursor": { "x": 1300, "y": 760 },
   "windows": [

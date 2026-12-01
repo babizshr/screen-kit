@@ -212,8 +212,8 @@ export const defaults = {
     { context: 'Business and finance · Trending', name: '#Q4Planning', posts: '3,108' },
   ],
   follow: [
-    { name: 'Mara Okafor', handle: 'maraokafor', verified: 'blue', color: '#ff7a00' },
-    { name: 'Northwind Studio', handle: 'northwind', verified: 'gold', org: true, color: '#1d9bf0' },
+    { name: 'Babish', handle: 'babishshr', color: '#ff7a00' },
+    { name: 'Proshore', handle: 'proshore', verified: 'gold', org: true, color: '#1d9bf0' },
     { name: 'Jonas Weber', handle: 'jonasweber', color: '#7856ff' },
   ],
   profile: null, // {name, handle, bio, location, url, joined, followingCount, followers, banner:[c1,c2]|"path", verified, following}

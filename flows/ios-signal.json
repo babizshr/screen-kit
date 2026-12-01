@@ -1,8 +1,5 @@
 {
   "title": "iPhone: Signal chat",
-  "background": {
-    "preset": "graphite"
-  },
   "os": {
     "type": "ios",
     "time": "9:41",

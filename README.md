@@ -9,6 +9,34 @@ Use it to screen-record a demo for HeyGen (or any editor), export an MP4 automat
 - **Your desktop.** Use any background image (your wallpaper). Stack desktop apps and Chrome windows in any layout.
 - **No build step, no server.** Plain HTML + ES modules. Runs from any static file server or GitHub Pages.
 
+## Screenshots
+
+The last frame of each example flow in `flows/`. Click a tile to open its flow.
+
+**Mac desktop**
+
+<table>
+<tr><td width="33%" valign="top"><a href="flows/claude-schedule.json"><img src="docs/screenshots/claude-schedule.jpg" alt="Claude desktop: create a scheduled task"></a><br><sub>Claude desktop: create a scheduled task</sub></td><td width="33%" valign="top"><a href="flows/chrome-over-claude.json"><img src="docs/screenshots/chrome-over-claude.jpg" alt="Chrome (WhatsApp Web) in front of the Claude desktop app"></a><br><sub>Chrome (WhatsApp Web) in front of the Claude desktop app</sub></td><td width="33%" valign="top"><a href="flows/whatsapp-chat.json"><img src="docs/screenshots/whatsapp-chat.jpg" alt="WhatsApp desktop: get a message, reply"></a><br><sub>WhatsApp desktop: get a message, reply</sub></td></tr>
+<tr><td width="33%" valign="top"><a href="flows/signal-chat.json"><img src="docs/screenshots/signal-chat.jpg" alt="Signal Desktop: get a message, reply"></a><br><sub>Signal Desktop: get a message, reply</sub></td><td width="33%" valign="top"><a href="flows/signal-chat-light.json"><img src="docs/screenshots/signal-chat-light.jpg" alt="Signal Desktop (light): typing, then a reply"></a><br><sub>Signal Desktop (light): typing, then a reply</sub></td><td width="33%" valign="top"><a href="flows/iterm-commands.json"><img src="docs/screenshots/iterm-commands.jpg" alt="iTerm2: run the tests"></a><br><sub>iTerm2: run the tests</sub></td></tr>
+<tr><td width="33%" valign="top"><a href="flows/iterm-claude-code.json"><img src="docs/screenshots/iterm-claude-code.jpg" alt="iTerm2: a Claude Code session"></a><br><sub>iTerm2: a Claude Code session</sub></td></tr>
+</table>
+
+**Web apps (in Chrome)**
+
+<table>
+<tr><td width="33%" valign="top"><a href="flows/gmail-compose.json"><img src="docs/screenshots/gmail-compose.jpg" alt="Gmail in Chrome: new email arrives, reply, then compose and send"></a><br><sub>Gmail in Chrome: new email arrives, reply, then compose and send</sub></td><td width="33%" valign="top"><a href="flows/calendar-create.json"><img src="docs/screenshots/calendar-create.jpg" alt="Google Calendar in Chrome: check an event, then create a new one"></a><br><sub>Google Calendar in Chrome: check an event, then create a new one</sub></td><td width="33%" valign="top"><a href="flows/sheets-sum.json"><img src="docs/screenshots/sheets-sum.jpg" alt="Google Sheets in Chrome: total a column with =SUM"></a><br><sub>Google Sheets in Chrome: total a column with =SUM</sub></td></tr>
+<tr><td width="33%" valign="top"><a href="flows/docs-write.json"><img src="docs/screenshots/docs-write.jpg" alt="Google Docs in Chrome: finish the timeline of a shared brief"></a><br><sub>Google Docs in Chrome: finish the timeline of a shared brief</sub></td><td width="33%" valign="top"><a href="flows/x-post.json"><img src="docs/screenshots/x-post.jpg" alt="X web: write a post, publish it, like a post, a new post arrives"></a><br><sub>X web: write a post, publish it, like a post, a new post arrives</sub></td><td width="33%" valign="top"><a href="flows/x-thread.json"><img src="docs/screenshots/x-thread.jpg" alt="X web: open a post, reply, scroll the replies, like a reply"></a><br><sub>X web: open a post, reply, scroll the replies, like a reply</sub></td></tr>
+</table>
+
+**iPhone**
+
+<table>
+<tr><td width="33%" valign="top"><a href="flows/ios-whatsapp.json"><img src="docs/screenshots/ios-whatsapp.jpg" alt="iPhone: WhatsApp from the home screen"></a><br><sub>iPhone: WhatsApp from the home screen</sub></td><td width="33%" valign="top"><a href="flows/ios-claude.json"><img src="docs/screenshots/ios-claude.jpg" alt="iPhone: ask Claude"></a><br><sub>iPhone: ask Claude</sub></td><td width="33%" valign="top"><a href="flows/ios-signal.json"><img src="docs/screenshots/ios-signal.jpg" alt="iPhone: Signal chat"></a><br><sub>iPhone: Signal chat</sub></td></tr>
+<tr><td width="33%" valign="top"><a href="flows/ios-imessage.json"><img src="docs/screenshots/ios-imessage.jpg" alt="iPhone: iMessage"></a><br><sub>iPhone: iMessage</sub></td></tr>
+</table>
+
+Regenerate them with `tools/snapshot.sh flows/<flow>.json 999 docs/screenshots/<flow>.png`.
+
 ## Platforms
 
 **Mac desktop** (menu bar, Dock, notifications, your wallpaper)
@@ -114,6 +142,7 @@ src/core.js                             stage, cursor, camera, flow player
 src/platforms/<app>.js                  one file per app: defaults, render, actions, screens (+status)
 styles/screenkit.css                    all styles
 flows/                                  example flows (+ index.json for the Studio menu)
+docs/screenshots/                       README tiles (last frame of each flow)
 reference/<app>/                        notes on the real screenshots each screen copies
 assets/                                 fonts, WhatsApp wallpapers; assets/wallpapers/local/ is git-ignored
 tools/record.mjs  tools/snapshot.sh     MP4 export, stills

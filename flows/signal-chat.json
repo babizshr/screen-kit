@@ -1,6 +1,5 @@
 {
   "title": "Signal Desktop: get a message, reply",
-  "background": { "preset": "sonoma" },
   "os": { "menubar": { "time": "Tue 2 Dec  9:41" }, "dock": { "apps": ["finder", "chrome", "signal", "notes", "mail", "terminal", "settings"] } },
   "cursor": { "x": 1400, "y": 900 },
   "windows": [

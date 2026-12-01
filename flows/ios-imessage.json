@@ -1,8 +1,5 @@
 {
   "title": "iPhone: iMessage",
-  "background": {
-    "preset": "sonoma"
-  },
   "os": {
     "type": "ios",
     "time": "9:41",

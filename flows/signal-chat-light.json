@@ -1,8 +1,5 @@
 {
   "title": "Signal Desktop (light): typing, then a reply",
-  "background": {
-    "preset": "studio"
-  },
   "os": {
     "menubar": {
       "time": "Tue 2 Dec  9:41",

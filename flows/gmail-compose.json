@@ -1,6 +1,5 @@
 {
   "title": "Gmail in Chrome: new email arrives, reply, then compose and send",
-  "background": { "preset": "sonoma" },
   "os": { "type": "macos", "menubar": { "time": "Tue 1 Dec  10:44" }, "dock": { "apps": ["finder", "chrome", "claude", "whatsapp", "notes"] } },
   "cursor": { "x": 1300, "y": 760 },
   "windows": [

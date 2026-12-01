@@ -1,8 +1,5 @@
 {
   "title": "iPhone: WhatsApp from the home screen",
-  "background": {
-    "preset": "dawn"
-  },
   "os": {
     "type": "ios",
     "time": "20:20",

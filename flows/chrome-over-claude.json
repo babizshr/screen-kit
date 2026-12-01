@@ -1,8 +1,5 @@
 {
   "title": "Chrome (WhatsApp Web) in front of the Claude desktop app",
-  "background": {
-    "preset": "sonoma"
-  },
   "cursor": {
     "x": 1500,
     "y": 760

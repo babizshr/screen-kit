@@ -22,6 +22,7 @@ function merge(a, b) {
 }
 
 /** Background presets (CSS only, no image files). Use {image:"path or URL"} for your own wallpaper. */
+export const DEFAULT_BG = { image: 'assets/wallpapers/vernazza.jpg' }; // used when a flow sets no background
 export const BACKGROUNDS = {
   sonoma: 'radial-gradient(120% 90% at 20% 10%,#f6b38a 0%,transparent 55%),radial-gradient(110% 90% at 85% 30%,#8a6dd8 0%,transparent 55%),radial-gradient(120% 120% at 50% 100%,#1d3f8f 0%,#0e1a3a 70%)',
   graphite: 'radial-gradient(100% 100% at 50% 0%,#3a3d44 0%,#16171a 70%)',
@@ -48,8 +49,8 @@ export class Stage {
 
   // ---------- scene ----------
   load(scene) {
-    this.abort = true;
-    this.scene = merge({ background: { preset: 'sonoma' }, os: { type: 'macos', menubar: {}, dock: {} }, windows: [], cursor: {} }, deep(scene));
+    this.run = (this.run || 0) + 1; // stops a flow still playing on the old scene
+    this.scene = merge({ os: { type: 'macos', menubar: {}, dock: {} }, windows: [], cursor: {} }, deep(scene));
     this.scene.windows.forEach((w, i) => { w.z ??= i + 1; });
     this.camState = { x: 0, y: 0, s: 1 }; this.applyCamera(0);
     if (this.scene.cursor.x != null) this.cur = { x: this.scene.cursor.x, y: this.scene.cursor.y };
@@ -77,7 +78,7 @@ export class Stage {
     this.renderOS();
   }
   renderBg() {
-    const b = this.scene.background || {}, el = this.host.querySelector('.sk-bg');
+    const b = this.scene.background || DEFAULT_BG, el = this.host.querySelector('.sk-bg');
     el.style.background = b.image ? `#000 url("${b.image}") center/cover no-repeat` : (b.color || BACKGROUNDS[b.preset] || BACKGROUNDS.sonoma);
   }
   renderOS() {
@@ -179,9 +180,9 @@ export class Stage {
     const root = el.closest('[data-sk-root]'); // nested app (e.g. web app inside Chrome) binds relative to its data
     const bind = el.dataset.skBind && (root ? `${root.dataset.skRoot}.${el.dataset.skBind}` : el.dataset.skBind);
     const base = clear ? '' : (bind && w ? getPath(w.data, bind) : el.textContent) || '';
-    const r = rng(seed); el.classList.add('sk-typing');
+    const r = rng(seed), run = this.run; el.classList.add('sk-typing');
     for (let i = 1; i <= text.length; i++) {
-      if (this.abort) return;
+      if (run !== this.run) return;
       if (!this.instant) { el.textContent = base + text.slice(0, i); await this.sleep((1000 / cps) * (0.55 + r() * 0.9) * (text[i - 1] === ' ' ? 1.25 : 1)); }
     }
     el.textContent = base + text; el.classList.remove('sk-typing');
@@ -241,11 +242,11 @@ export class Stage {
   // ---------- flow player ----------
   /** Run steps. `until`: run steps [0,until) instantly (fast-forward) then stop if `stopAt` reached. */
   async play(steps, { instantUntil = 0, stopAt = steps.length, onStep } = {}) {
-    this.abort = false;
+    const run = this.run;
     for (let i = 0; i < Math.min(stopAt, steps.length); i++) {
-      if (this.abort) return false;
+      if (run !== this.run) return false;
       this.instant = i < instantUntil; onStep?.(i, steps[i]);
-      try { await this.step(steps[i]); } catch (e) { this.instant = false; throw new Error(`Step ${i + 1} ${JSON.stringify(steps[i])}: ${e.message}`); }
+      try { await this.step(steps[i]); } catch (e) { this.instant = false; if (run !== this.run) return false; throw new Error(`Step ${i + 1} ${JSON.stringify(steps[i])}: ${e.message}`); }
     }
     this.instant = false; this.placeCursor(); return true;
   }
