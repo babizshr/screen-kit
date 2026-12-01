@@ -113,6 +113,7 @@ python3 -m http.server 8765        # any static server works
 | `step=N` | Jump to the screen after step N and stop (stills, thumbnails) |
 | `speed=1.5` | Faster or slower |
 | `bg=URL` | Background image override (`bg=local` = the image you picked in the Studio) |
+| `t=3.2` | Seek mode: draw the exact frame at 3.2 s and stop |
 
 Keys: Space = play/restart, F = full screen, H = hide hint. The mouse pointer is hidden while it plays.
 
@@ -121,9 +122,20 @@ Keys: Space = play/restart, F = full screen, H = hide hint. The mouse pointer is
 1. **Manual:** open the player full screen (F) and record with QuickTime / OBS / Screen Studio.
 2. **Automatic MP4** (needs Chrome + ffmpeg):
    ```bash
-   node tools/record.mjs flows/claude-schedule.json out.mp4      # 1920x1080, 30 fps
+   node tools/record.mjs flows/claude-schedule.json out.mp4 --exact   # frame-exact, 1920x1080, 30 fps
+   node tools/record.mjs flows/claude-schedule.json out.mp4           # live real-time capture
    ```
 3. Upload the MP4 to HeyGen as the screen/background layer behind your avatar.
+
+### Use with HyperFrames
+
+Either drop the MP4 in as a video clip, or use **seek mode**: HyperFrames drives the flow frame by frame, live in its preview, with exact step times for captions and zooms:
+
+```bash
+node tools/hf-scene.mjs ~/videos/my-film flows/whatsapp-chat.json --id wa
+```
+
+See [docs/HYPERFRAMES.md](docs/HYPERFRAMES.md).
 
 Stills: `tools/snapshot.sh flows/claude-schedule.json 9 still.png` (state after step 9).
 
@@ -161,7 +173,10 @@ flows/                                  example flows (+ index.json for the Stud
 docs/screenshots/                       README tiles (last frame of each flow)
 reference/<app>/                        notes on the real screenshots each screen copies
 assets/                                 fonts, WhatsApp wallpapers; assets/wallpapers/local/ is git-ignored
-tools/record.mjs  tools/snapshot.sh     MP4 export, stills
+tools/record.mjs  tools/snapshot.sh     MP4 export (real time or --exact), stills
+tools/hf-scene.mjs                      HyperFrames scene from a flow (seek mode)
+tools/seek-check.mjs                    seek vs real-time comparison for every flow
+src/hyperframes.js  dist/               HyperFrames adapter; classic-script bundle (tools/build.sh)
 AGENTS.md                               rules for AI agents using or editing this repo
 ```
 

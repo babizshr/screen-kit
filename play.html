@@ -23,6 +23,7 @@
 //   &step=N       jump straight to the state after step N and stop (stills, thumbnails, debugging)
 //   &speed=1.5    play faster/slower
 //   &bg=URL       override the background image (or bg=local: the image saved in the studio)
+//   &t=3.2        seek mode: draw the exact frame at 3.2 s and stop (window.__skSeek(t) seeks again; used by record.mjs --exact)
 import { Stage, loadFlow } from './src/screenkit.js';
 const q = new URLSearchParams(location.search);
 const stage = new Stage(document.getElementById('stage'));
@@ -41,6 +42,7 @@ function prepare() {
   else if (bg) scene.background = { image: bg };
   stage.speed = Number(q.get('speed') || 1);
   stage.load(scene);
+  return scene;
 }
 window.__skRun = () => { hint.remove?.(); document.body.classList.add('clean'); run(); return true; }; // used by tools/record.mjs
 async function run() {
@@ -52,7 +54,15 @@ async function run() {
 try {
   flow = await getFlow();
   document.title = `ScreenKit · ${flow.title || q.get('flow')}`;
-  if (q.has('step')) {
+  if (q.has('t')) {
+    hint.remove(); document.body.classList.add('clean');
+    stage.setFlow(prepare());
+    const { duration, steps } = await stage.timing();
+    window.__skSeek = async (t) => { await stage.seek(t); return true; };
+    await document.fonts.ready;
+    await stage.seek(Number(q.get('t')));
+    window.__sk = { state: 'ready', duration, steps: steps.map(({ i, start, end }) => ({ i, start, end })) };
+  } else if (q.has('step')) {
     hint.remove(); document.body.classList.add('clean');
     prepare(); const n = Number(q.get('step'));
     await stage.play(flow.flow || [], { instantUntil: n, stopAt: n });

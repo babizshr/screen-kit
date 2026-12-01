@@ -90,6 +90,10 @@ All apps also have `set {...}`. For a web app inside Chrome, `"do": "web.send"` 
 
 Chrome `page`: `{"image": "assets/page.png"}` (a real page screenshot, scrollable via `scroll`), `{"html": "..."}`, or `{"app": "whatsapp-desktop", "data": {"theme": "light"}}` (a ScreenKit app as the web version).
 
+## Timing
+
+A flow's length is the sum of its steps: waits, cursor moves (`ms`, default 650), typing (characters ÷ `cps`, with a seeded human rhythm), app actions (their own `typingMs`, `wps`, …) and `after`. It's deterministic, so ScreenKit can compute every step's start time without playing (`stage.timing()`) and draw any moment exactly (`stage.seek(t)`, `play.html?t=3.2`). That's what HyperFrames seek mode and `record.mjs --exact` use.
+
 ## Tips
 
 - Build the scene first (Apply), then add steps. Click a step in the Studio to jump to it.

@@ -8,6 +8,11 @@ jobs:
       - uses: actions/setup-node@v4
         with: { node-version: 22 }
       - name: JS parses
-        run: for f in src/*.js src/platforms/*.js tools/*.mjs; do node --check "$f"; done
+        run: for f in src/*.js src/platforms/*.js tools/*.mjs dist/*.js; do node --check "$f"; done
+      - name: dist bundle is up to date with src
+        run: |
+          cp dist/screenkit.iife.js /tmp/committed.js
+          tools/build.sh
+          cmp -s dist/screenkit.iife.js /tmp/committed.js || { echo "dist/screenkit.iife.js is stale: run tools/build.sh and commit"; exit 1; }
       - name: Flows are valid JSON
         run: for f in flows/*.json; do node -e 'JSON.parse(require("fs").readFileSync(process.argv[1]))' "$f" || exit 1; done

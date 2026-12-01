@@ -28,7 +28,8 @@
 .sk-missing{display:flex;align-items:center;justify-content:center;background:#fee;color:#900;font:600 20px Inter}
 .sk-cursor{position:absolute;left:0;top:0;z-index:9000;pointer-events:none;will-change:transform;filter:drop-shadow(0 2px 3px rgba(0,0,0,.35))}
 .sk-cursor svg{display:block;transform-origin:4px 3px}
-.sk-ripple{position:absolute;width:44px;height:44px;margin:-22px 0 0 -22px;border-radius:50%;background:rgba(255,255,255,.35);border:2px solid rgba(255,255,255,.75);animation:sk-rip .55s ease-out forwards;z-index:8999}
+.sk-ripple{position:absolute;width:44px;height:44px;margin:-22px 0 0 -22px;border-radius:50%;background:rgba(255,255,255,.35);border:2px solid rgba(255,255,255,.75);transform:scale(.3);z-index:8999} /* animated by Stage.background() */
+.sk-seek,.sk-seek *{transition:none!important} /* seek mode: every frame is drawn from time alone */
 @keyframes sk-rip{from{transform:scale(.3);opacity:1}to{transform:scale(1.4);opacity:0}}
 [data-placeholder]:empty::before{content:attr(data-placeholder);opacity:.5}
 .sk-typing::after{content:"";display:inline-block;width:2px;height:1.05em;margin-left:1px;vertical-align:-.15em;background:currentColor;animation:sk-blink 1s steps(1) infinite}

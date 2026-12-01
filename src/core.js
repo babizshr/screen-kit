@@ -10,6 +10,10 @@ export function apps() { return APPS; }
 
 const W = 1920, H = 1080;
 const INIT = new WeakSet();
+/** Thrown inside a seek when virtual time reaches the deadline. Caught by seek(); never escapes. */
+const HALT = Object.freeze({ halt: true });
+const isHalt = (e) => e === HALT;
+const EASE = { outCubic: (k) => 1 - Math.pow(1 - k, 3), linear: (k) => k };
 const deep = (o) => JSON.parse(JSON.stringify(o));
 const getPath = (o, p) => p.split('.').reduce((a, k) => (a == null ? a : a[k]), o);
 const setPath = (o, p, v) => { const ks = p.split('.'); const last = ks.pop(); const t = ks.reduce((a, k) => (a[k] ??= {}), o); t[last] = v; };
@@ -56,6 +60,7 @@ export class Stage {
     if (this.scene.cursor.x != null) this.cur = { x: this.scene.cursor.x, y: this.scene.cursor.y };
     this.cursor.style.display = this.scene.cursor.hidden ? 'none' : '';
     this.host.querySelector('.sk-over').innerHTML = '';
+    this.fit();
     this.setupDevice();
     this.renderAll();
     this.placeCursor();
@@ -143,11 +148,67 @@ export class Stage {
   }
 
   // ---------- primitives ----------
-  sleep(ms) { if (this.instant || !ms) return Promise.resolve(); return new Promise((res) => setTimeout(res, ms / this.speed)); }
+  // Timing goes through these four primitives only. Real clock: timers + Web Animations.
+  // Virtual clock (seek mode, this.vc set): no timers; time jumps, and the step in progress at the deadline is drawn part-way, then HALT.
+  sleep(ms) {
+    if (this.instant || !ms || (this.seekMode && !this.vc)) return Promise.resolve();
+    if (this.vc) { this.advance(ms / this.speed); return Promise.resolve(); }
+    return new Promise((res) => setTimeout(res, ms / this.speed));
+  }
+  /** Virtual clock: move time forward by d ms, or stop at the deadline (throws HALT). */
+  advance(d) {
+    const vc = this.vc;
+    if (vc.now + d > vc.deadline) { vc.now = vc.deadline; throw HALT; }
+    vc.now += d;
+  }
   anim(el, frames, ms, easing = 'cubic-bezier(.25,.1,.25,1)') {
-    if (this.instant || !ms) { const last = frames[frames.length - 1]; Object.assign(el.style, last); return Promise.resolve(); }
-    const a = el.animate(frames, { duration: ms / this.speed, easing, fill: 'forwards' });
-    return a.finished.then(() => { Object.assign(el.style, frames[frames.length - 1]); a.cancel(); });
+    const last = frames[frames.length - 1];
+    // seekMode without a running virtual clock = a stray call from an aborted seek: never wait on real time (hosts like HyperFrames pause WAAPI)
+    if (this.instant || !ms || (this.seekMode && !this.vc)) { Object.assign(el.style, last); return Promise.resolve(); }
+    const dur = ms / this.speed;
+    if (this.vc) {
+      const vc = this.vc;
+      if (vc.now + dur <= vc.deadline) { Object.assign(el.style, last); vc.now += dur; return Promise.resolve(); }
+      this.frameAt(el, frames, dur, easing, vc.deadline - vc.now); vc.now = vc.deadline; throw HALT;
+    }
+    const a = el.animate(frames, { duration: dur, easing, fill: 'forwards' });
+    return a.finished.then(() => { Object.assign(el.style, last); a.cancel(); });
+  }
+  /** Draw `frames` as they look `at` ms into a `dur` ms animation (browser does the interpolation), as inline styles. */
+  frameAt(el, frames, dur, easing, at) {
+    const a = el.animate(frames, { duration: dur, easing, fill: 'both' }); a.pause(); a.currentTime = Math.max(0, Math.min(dur, at));
+    const cs = getComputedStyle(el), props = [...new Set(frames.flatMap((f) => Object.keys(f)))];
+    const vals = Object.fromEntries(props.map((p) => [p, cs[p]]));
+    a.cancel(); Object.assign(el.style, vals);
+  }
+  /** Numeric tween in JS (used for scrollTop). fn(k) gets eased progress 0..1. */
+  tween(ms, fn, ease = EASE.outCubic) {
+    if (this.instant || !ms || (this.seekMode && !this.vc)) { fn(1); return Promise.resolve(); }
+    const dur = ms / this.speed;
+    if (this.vc) {
+      const vc = this.vc;
+      if (vc.now + dur <= vc.deadline) { fn(1); vc.now += dur; return Promise.resolve(); }
+      fn(ease((vc.deadline - vc.now) / dur)); vc.now = vc.deadline; throw HALT;
+    }
+    const t0 = performance.now();
+    return new Promise((res) => { const tick = (t) => { const k = Math.min(1, (t - t0) / dur); fn(ease(k)); k < 1 ? requestAnimationFrame(tick) : res(); }; requestAnimationFrame(tick); });
+  }
+  /** Fire-and-forget animation that may outlive its step (ripple fade, notification auto-hide). Optional delay; onEnd runs when done. */
+  background(el, frames, ms, { delay = 0, easing = 'linear', onEnd } = {}) {
+    const dur = ms / this.speed, wait = delay / this.speed;
+    if (this.instant || (this.seekMode && !this.vc)) { Object.assign(el.style, frames[frames.length - 1]); onEnd?.(); return; }
+    if (this.vc) { this.vc.bg.push({ el, frames, dur, easing, start: this.vc.now + wait, onEnd }); return; }
+    const go = () => { if (!el.isConnected) return; const a = el.animate(frames, { duration: dur, easing, fill: 'forwards' }); a.finished.then(() => { a.cancel(); Object.assign(el.style, frames[frames.length - 1]); onEnd?.(); }); };
+    wait ? setTimeout(go, wait) : go();
+  }
+  /** Virtual clock: draw background animations at the current time. */
+  syncBackground() {
+    const now = this.vc.now;
+    for (const b of this.vc.bg) {
+      if (!b.el.isConnected || now < b.start) continue;
+      if (now >= b.start + b.dur) { Object.assign(b.el.style, b.frames[b.frames.length - 1]); b.onEnd?.(); }
+      else this.frameAt(b.el, b.frames, b.dur, b.easing, now - b.start);
+    }
   }
   placeCursor() { this.cursor.style.transform = `translate(${this.cur.x}px,${this.cur.y}px)`; }
   async moveCursor(target, ms = 650, at) {
@@ -159,8 +220,8 @@ export class Stage {
     const r = document.createElement('div'); r.className = 'sk-ripple';
     r.style.left = this.cur.x + 'px'; r.style.top = this.cur.y + 'px';
     this.host.querySelector('.sk-over').appendChild(r);
-    if (!this.instant) for (const c of this.cursor.children) c.animate([{ transform: 'scale(1)' }, { transform: 'scale(.82)' }, { transform: 'scale(1)' }], { duration: 220 / this.speed });
-    setTimeout(() => r.remove(), this.instant ? 0 : 600 / this.speed);
+    for (const c of this.cursor.children) this.background(c, [{ transform: 'scale(1)' }, { transform: 'scale(.82)' }, { transform: 'scale(1)' }], 220);
+    this.background(r, [{ transform: 'scale(.3)', opacity: 1 }, { transform: 'scale(1.4)', opacity: 0 }], 550, { easing: 'ease-out', onEnd: () => r.remove() });
     await this.sleep(160);
   }
   applyCamera(ms) {
@@ -230,23 +291,68 @@ export class Stage {
     over.appendChild(el);
     const hidden = this.ios ? 'translateY(-130%)' : 'translateX(120%)', shown = this.ios ? 'translateY(0)' : 'translateX(0)';
     await this.anim(el, [{ transform: hidden, opacity: 0 }, { transform: shown, opacity: 1 }], 420, 'cubic-bezier(.2,.9,.25,1)');
-    if (!n.stay) setTimeout(() => el.isConnected && this.anim(el, [{ opacity: 1 }, { opacity: 0 }], 300).then(() => el.remove()), (n.ms ?? 4000) / this.speed);
+    if (!n.stay) this.background(el, [{ opacity: 1 }, { opacity: 0 }], 300, { delay: n.ms ?? 4000, onEnd: () => el.remove() });
   }
   async scroll(target, by, ms = 700) {
     const el = this.find(target); const to = by === 'bottom' ? el.scrollHeight : by === 'top' ? 0 : el.scrollTop + by;
-    if (this.instant || !ms) { el.scrollTop = to; return; }
-    const from = el.scrollTop, t0 = performance.now(), dur = ms / this.speed;
-    await new Promise((res) => { const tick = (t) => { const k = Math.min(1, (t - t0) / dur); el.scrollTop = from + (to - from) * (1 - Math.pow(1 - k, 3)); k < 1 ? requestAnimationFrame(tick) : res(); }; requestAnimationFrame(tick); });
+    const from = el.scrollTop;
+    await this.tween(ms, (k) => { el.scrollTop = from + (to - from) * k; });
+  }
+
+  // ---------- seek mode ----------
+  /** Use a flow for seeking: seek(t) and timing() replay it on a virtual clock. */
+  setFlow(flow) { this.flow = flow; this._timing = null; this._timingP = null; this._done = undefined; this.seekMode = true; return this; }
+  /** Run the whole flow on the virtual clock. Returns {duration (s), steps:[{i, start, end}] (s)}. Cached. */
+  timing() {
+    return (this._timingP ??= this.locked(async () => {
+      const steps = this.flow.flow || [], marks = [];
+      await this.virtual(Infinity, (i) => { if (marks.length) marks[marks.length - 1].end = this.vc.now / 1000; marks.push({ i, start: this.vc.now / 1000 }); });
+      this._done = undefined; // the scene now shows the end state
+      return this.timingResult(steps, marks);
+    }));
+  }
+  /** Run fn after every earlier timing/seek job (one virtual clock at a time). */
+  locked(fn) { const p = (this._lock || Promise.resolve()).then(fn, fn); this._lock = p.catch(() => {}); return p; }
+  timingResult(steps, marks) {
+    const duration = this.lastVirtualNow / 1000;
+    if (marks.length) marks[marks.length - 1].end = duration;
+    return (this._timing = { duration, steps: marks.map((m) => ({ ...m, step: steps[m.i] })) });
+  }
+  /** Draw the exact frame at t seconds. Calls made while a seek runs are coalesced (the last t wins). */
+  seek(t) {
+    this._want = t;
+    if (!this._seeking) {
+      this._seeking = this.locked(async () => {
+        try { while (this._done !== this._want) { const want = this._want; await this.virtual(want * 1000); this._done = want; } }
+        finally { this._seeking = null; }
+      });
+    }
+    return this._seeking;
+  }
+  async virtual(deadline, onStep) {
+    const speed = this.speed; this.speed = 1;
+    this.stage.classList.add('sk-seek');
+    this.load(this.flow);
+    const vc = (this.vc = { now: 0, deadline, bg: [] });
+    try { await this.play(this.flow.flow || [], { onStep }); }
+    catch (e) { if (!isHalt(e)) { this.vc = null; this.speed = speed; throw e; } }
+    if (this.vc !== vc) return; // superseded (should not happen under the lock)
+    this.syncBackground();
+    const t = vc.now; this.lastVirtualNow = t; this.vc = null; this.speed = speed;
+    // CSS loops (caret blink, typing dots, spinners): show their phase at time t
+    for (const a of this.host.getAnimations({ subtree: true })) { a.pause(); a.currentTime = t; }
+    if (Number.isFinite(deadline)) { window.__skSeeked = deadline / 1000; this.host.dispatchEvent(new CustomEvent('sk-seeked', { detail: { time: deadline / 1000 } })); }
   }
 
   // ---------- flow player ----------
   /** Run steps. `until`: run steps [0,until) instantly (fast-forward) then stop if `stopAt` reached. */
   async play(steps, { instantUntil = 0, stopAt = steps.length, onStep } = {}) {
+    if (!this.vc) this.stage.classList.remove('sk-seek');
     const run = this.run;
     for (let i = 0; i < Math.min(stopAt, steps.length); i++) {
       if (run !== this.run) return false;
       this.instant = i < instantUntil; onStep?.(i, steps[i]);
-      try { await this.step(steps[i]); } catch (e) { this.instant = false; if (run !== this.run) return false; throw new Error(`Step ${i + 1} ${JSON.stringify(steps[i])}: ${e.message}`); }
+      try { await this.step(steps[i]); } catch (e) { if (isHalt(e)) throw e; this.instant = false; if (run !== this.run) return false; throw new Error(`Step ${i + 1} ${JSON.stringify(steps[i])}: ${e.message}`); }
     }
     this.instant = false; this.placeCursor(); return true;
   }
