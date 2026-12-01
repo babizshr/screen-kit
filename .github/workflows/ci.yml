@@ -1,0 +1,13 @@
+name: CI
+on: [push, pull_request]
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22 }
+      - name: JS parses
+        run: for f in src/*.js src/platforms/*.js tools/*.mjs; do node --check "$f"; done
+      - name: Flows are valid JSON
+        run: for f in flows/*.json; do node -e 'JSON.parse(require("fs").readFileSync(process.argv[1]))' "$f" || exit 1; done

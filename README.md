@@ -1,6 +1,22 @@
+<div align="center">
+
 # ScreenKit
 
-Accurate, animated app screens for videos. You describe what's on screen and what happens in a JSON file. ScreenKit plays it in the browser like a real person is using a real Mac: the cursor moves, text gets typed, messages arrive, windows come to the front.
+**Accurate, animated app screens for videos.**
+
+[![Release](https://img.shields.io/github/v/release/babizshr/screen-kit?label=release&color=d97757)](https://github.com/babizshr/screen-kit/releases)
+[![License](https://img.shields.io/github/license/babizshr/screen-kit?color=d97757)](LICENSE)
+[![CI](https://github.com/babizshr/screen-kit/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/babizshr/screen-kit/actions/workflows/ci.yml)
+[![Dependencies](https://img.shields.io/badge/dependencies-0-d97757)](#)
+[![No build step](https://img.shields.io/badge/build-none-d97757)](#)
+
+[Quick start](#quick-start) · [Screenshots](#screenshots) · [Platforms](#platforms) · [Flow format](docs/FLOW.md) · [Add a screen](docs/ADD-A-SCREEN.md) · [Gallery](gallery.html)
+
+</div>
+
+---
+
+You describe what's on screen and what happens in a JSON file. ScreenKit plays it in the browser like a real person is using a real Mac: the cursor moves, text gets typed, messages arrive, windows come to the front.
 
 Use it to screen-record a demo for HeyGen (or any editor), export an MP4 automatically, or grab stills.
 
