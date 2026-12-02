@@ -14,6 +14,15 @@ const INIT = new WeakSet();
 const HALT = Object.freeze({ halt: true });
 const isHalt = (e) => e === HALT;
 const EASE = { outCubic: (k) => 1 - Math.pow(1 - k, 3), linear: (k) => k };
+/* The only wall-clock code in ScreenKit (real-time playback). Seek mode never calls it. The HyperFrames bundle is built with
+   SK_REALTIME=false, which removes it entirely (HyperFrames lints for timers). */
+const realtime = (typeof SK_REALTIME === 'undefined' || SK_REALTIME) ? {
+  wait: (ms) => new Promise((res) => setTimeout(res, ms)),
+  loop: (dur, fn) => { const t0 = performance.now(); return new Promise((res) => { const tick = (t) => { const k = Math.min(1, (t - t0) / dur); fn(k); k < 1 ? requestAnimationFrame(tick) : res(); }; requestAnimationFrame(tick); }); },
+} : {
+  wait: () => Promise.reject(new Error('ScreenKit: real-time playback is not in this build (seek mode only)')),
+  loop: () => Promise.reject(new Error('ScreenKit: real-time playback is not in this build (seek mode only)')),
+};
 const deep = (o) => JSON.parse(JSON.stringify(o));
 const getPath = (o, p) => p.split('.').reduce((a, k) => (a == null ? a : a[k]), o);
 const setPath = (o, p, v) => { const ks = p.split('.'); const last = ks.pop(); const t = ks.reduce((a, k) => (a[k] ??= {}), o); t[last] = v; };
@@ -117,12 +126,12 @@ export class Stage {
     el.classList.toggle('sk-flat', !!w.flat || !!app.flat);
     const keep = {}; el.querySelectorAll('[data-sk]').forEach((s) => { if (s.scrollTop) keep[s.dataset.sk] = s.scrollTop; }); // redraw keeps scroll positions
     el.innerHTML = app.render(d, { id: w.id, w: w.w, h: w.h, apps: APPS, ios: this.ios });
-    for (const [k, v] of Object.entries(keep)) { const s = el.querySelector(`[data-sk="${CSS.escape(k)}"]`); if (s) s.scrollTop = v; }
+    for (const [k, v] of Object.entries(keep)) { const s = el.querySelector('[data-sk="' + CSS.escape(k) + '"]'); if (s) s.scrollTop = v; }
     app.mounted?.(el, d);
     el.querySelectorAll('[data-sk-scroll="bottom"]').forEach((s) => { s.scrollTop = s.scrollHeight; });
     if (this.ios && el.isConnected) this.renderOS(); // status bar colour follows the app's theme
   }
-  winEl(id) { return this.host.querySelector(`.sk-win[data-id="${CSS.escape(id)}"]`); }
+  winEl(id) { return this.host.querySelector('.sk-win[data-id="' + CSS.escape(id) + '"]'); }
 
   /** Find an element: "win:name" (data-sk="name" inside window), "os:dock.chrome", "#css" or {x,y}. */
   find(target) {
@@ -132,7 +141,7 @@ export class Stage {
     const root = scope === 'os' ? this.host.querySelector(this.ios ? '.sk-phone-os' : '.sk-os') : scope === 'over' ? this.host.querySelector('.sk-over') : this.winEl(scope);
     if (!root) throw new Error(`No window "${scope}" for target "${target}"`);
     if (!name) return root;
-    const el = root.querySelector(`[data-sk="${CSS.escape(name)}"]`);
+    const el = root.querySelector('[data-sk="' + CSS.escape(name) + '"]');
     if (!el) throw new Error(`Target "${target}" not found. Available: ${[...root.querySelectorAll('[data-sk]')].map((e) => e.dataset.sk).join(', ')}`);
     return el;
   }
@@ -153,7 +162,7 @@ export class Stage {
   sleep(ms) {
     if (this.instant || !ms || (this.seekMode && !this.vc)) return Promise.resolve();
     if (this.vc) { this.advance(ms / this.speed); return Promise.resolve(); }
-    return new Promise((res) => setTimeout(res, ms / this.speed));
+    return realtime.wait(ms / this.speed);
   }
   /** Virtual clock: move time forward by d ms, or stop at the deadline (throws HALT). */
   advance(d) {
@@ -190,8 +199,7 @@ export class Stage {
       if (vc.now + dur <= vc.deadline) { fn(1); vc.now += dur; return Promise.resolve(); }
       fn(ease((vc.deadline - vc.now) / dur)); vc.now = vc.deadline; throw HALT;
     }
-    const t0 = performance.now();
-    return new Promise((res) => { const tick = (t) => { const k = Math.min(1, (t - t0) / dur); fn(ease(k)); k < 1 ? requestAnimationFrame(tick) : res(); }; requestAnimationFrame(tick); });
+    return realtime.loop(dur, (k) => fn(ease(k)));
   }
   /** Fire-and-forget animation that may outlive its step (ripple fade, notification auto-hide). Optional delay; onEnd runs when done. */
   background(el, frames, ms, { delay = 0, easing = 'linear', onEnd } = {}) {
@@ -199,7 +207,7 @@ export class Stage {
     if (this.instant || (this.seekMode && !this.vc)) { Object.assign(el.style, frames[frames.length - 1]); onEnd?.(); return; }
     if (this.vc) { this.vc.bg.push({ el, frames, dur, easing, start: this.vc.now + wait, onEnd }); return; }
     const go = () => { if (!el.isConnected) return; const a = el.animate(frames, { duration: dur, easing, fill: 'forwards' }); a.finished.then(() => { a.cancel(); Object.assign(el.style, frames[frames.length - 1]); onEnd?.(); }); };
-    wait ? setTimeout(go, wait) : go();
+    wait ? realtime.wait(wait).then(go) : go();
   }
   /** Virtual clock: draw background animations at the current time. */
   syncBackground() {

@@ -5,17 +5,14 @@ var ScreenKit = (() => {
   var __hasOwnProp = Object.prototype.hasOwnProperty;
   var __export = (target2, all) => {
     for (var name in all)
-      __defProp(target2, name, { get: all[name], enumerable: true });
-  };
-  var __copyProps = (to, from, except, desc) => {
-    if (from && typeof from === "object" || typeof from === "function") {
+      __defProp(target2, name, { get: all[name], enumerable: !0 });
+  }, __copyProps = (to, from, except, desc) => {
+    if (from && typeof from == "object" || typeof from == "function")
       for (let key of __getOwnPropNames(from))
-        if (!__hasOwnProp.call(to, key) && key !== except)
-          __defProp(to, key, { get: () => from[key], enumerable: !(desc = __getOwnPropDesc(from, key)) || desc.enumerable });
-    }
+        !__hasOwnProp.call(to, key) && key !== except && __defProp(to, key, { get: () => from[key], enumerable: !(desc = __getOwnPropDesc(from, key)) || desc.enumerable });
     return to;
   };
-  var __toCommonJS = (mod) => __copyProps(__defProp({}, "__esModule", { value: true }), mod);
+  var __toCommonJS = (mod) => __copyProps(__defProp({}, "__esModule", { value: !0 }), mod);
 
   // src/bundle.js
   var bundle_exports = {};
@@ -33,25 +30,20 @@ var ScreenKit = (() => {
   });
 
   // src/util.js
-  var esc = (s) => String(s ?? "").replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
-  var rng = (seed) => {
+  var esc = (s) => String(s ?? "").replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;"), rng = (seed) => {
     let a = seed >>> 0;
     return () => {
-      a |= 0;
-      a = a + 1831565813 | 0;
+      a |= 0, a = a + 1831565813 | 0;
       let t = Math.imul(a ^ a >>> 15, 1 | a);
-      t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t;
-      return ((t ^ t >>> 14) >>> 0) / 4294967296;
+      return t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t, ((t ^ t >>> 14) >>> 0) / 4294967296;
     };
   };
   function md(src) {
-    const inline = (t) => esc(t).replace(/`([^`]+)`/g, "<code>$1</code>").replace(/\*\*([^*]+)\*\*/g, "<b>$1</b>").replace(/(^|[^*])\*([^*]+)\*/g, "$1<i>$2</i>").replace(/\[([^\]]+)\]\(([^)]+)\)/g, "<a>$1</a>");
-    const blocks = String(src ?? "").split(/\n{2,}/);
-    return blocks.map((b) => {
-      const lines2 = b.split("\n");
-      if (lines2.every((l) => /^\d+\.\s/.test(l))) return `<ol>${lines2.map((l) => `<li>${inline(l.replace(/^\d+\.\s/, ""))}</li>`).join("")}</ol>`;
-      if (lines2.every((l) => /^[-*]\s/.test(l))) return `<ul>${lines2.map((l) => `<li>${inline(l.slice(2))}</li>`).join("")}</ul>`;
-      return `<p>${lines2.map(inline).join("<br>")}</p>`;
+    let inline = (t) => esc(t).replace(/`([^`]+)`/g, "<code>$1</code>").replace(/\*\*([^*]+)\*\*/g, "<b>$1</b>").replace(/(^|[^*])\*([^*]+)\*/g, "$1<i>$2</i>").replace(/\[([^\]]+)\]\(([^)]+)\)/g, "<a>$1</a>");
+    return String(src ?? "").split(/\n{2,}/).map((b) => {
+      let lines2 = b.split(`
+`);
+      return lines2.every((l) => /^\d+\.\s/.test(l)) ? `<ol>${lines2.map((l) => `<li>${inline(l.replace(/^\d+\.\s/, ""))}</li>`).join("")}</ol>` : lines2.every((l) => /^[-*]\s/.test(l)) ? `<ul>${lines2.map((l) => `<li>${inline(l.slice(2))}</li>`).join("")}</ul>` : `<p>${lines2.map(inline).join("<br>")}</p>`;
     }).join("");
   }
   var P = {
@@ -94,8 +86,7 @@ var ScreenKit = (() => {
   function ic(name, { s = 16, w = 1.5, cls = "" } = {}) {
     return `<svg class="ic ${cls}" width="${s}" height="${s}" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="${w}" stroke-linecap="round" stroke-linejoin="round">${P[name] || ""}</svg>`;
   }
-  var lights = (cls = "") => `<div class="sk-lights ${cls}"><i></i><i></i><i></i></div>`;
-  var initials = (n) => String(n || "?").trim().split(/\s+/).map((x) => x[0]).slice(0, 2).join("").toUpperCase();
+  var lights = (cls = "") => `<div class="sk-lights ${cls}"><i></i><i></i><i></i></div>`, initials = (n) => String(n || "?").trim().split(/\s+/).map((x) => x[0]).slice(0, 2).join("").toUpperCase();
 
   // src/platforms/macos.js
   var macos_exports = {};
@@ -107,25 +98,22 @@ var ScreenKit = (() => {
     meta: () => meta,
     notification: () => notification
   });
-  var meta = { platform: "macos", status: "inferred", note: "Sonoma-style menu bar, Dock and banner. No reference screenshot yet." };
-  var apple = `<svg width="15" height="18" viewBox="0 0 22 26"><path d="M11 7c1.6-2 4-2.2 4-2.2S15 7 12.5 8c3 0 6.5 2.5 6.5 7 0 4.5-3 8-5.5 8-1.3 0-1.8-.8-3-.8s-1.7.8-3 .8C5 23 2 19 2 14.5S5 8 8.5 8C9.8 8 10.3 9 11 7z" fill="currentColor"/></svg>`;
+  var meta = { platform: "macos", status: "inferred", note: "Sonoma-style menu bar, Dock and banner. No reference screenshot yet." }, apple = '<svg width="15" height="18" viewBox="0 0 22 26"><path d="M11 7c1.6-2 4-2.2 4-2.2S15 7 12.5 8c3 0 6.5 2.5 6.5 7 0 4.5-3 8-5.5 8-1.3 0-1.8-.8-3-.8s-1.7.8-3 .8C5 23 2 19 2 14.5S5 8 8.5 8C9.8 8 10.3 9 11 7z" fill="currentColor"/></svg>';
   function menubar({ app = "Finder", menus, time = "Tue 2 Dec  9:41", theme = "dark" } = {}) {
-    const m = menus || ["File", "Edit", "View", "Window", "Help"];
+    let m = menus || ["File", "Edit", "View", "Window", "Help"];
     return `<div class="mac-mb ${theme === "light" ? "light" : ""}" data-sk="menubar"><span class="ap">${apple}</span><b data-sk="menubar.app">${esc(app)}</b>${m.map((x) => `<span data-sk="menu.${esc(x.toLowerCase())}">${esc(x)}</span>`).join("")}<span class="sp"></span>
   <span class="st">${ic("search", { s: 15, w: 1.8 })}<svg width="26" height="13" viewBox="0 0 26 13"><rect x=".8" y=".8" width="21" height="11.4" rx="3.4" fill="none" stroke="currentColor" stroke-width="1.2" opacity=".55"/><rect x="2.6" y="2.6" width="15" height="7.8" rx="1.8" fill="currentColor"/><rect x="23" y="4.3" width="2" height="4.4" rx="1" fill="currentColor" opacity=".55"/></svg><svg width="17" height="13" viewBox="0 0 17 13"><path d="M8.5 12.2l2.2-2.7a3.4 3.4 0 0 0-4.4 0zM3.7 6.8l1.5 1.8a5.2 5.2 0 0 1 6.6 0l1.5-1.8a7.6 7.6 0 0 0-9.6 0zM.9 3.4l1.5 1.8a9.7 9.7 0 0 1 12.2 0l1.5-1.8A12 12 0 0 0 .9 3.4z" fill="currentColor"/></svg><span data-sk="clock">${esc(time)}</span></span></div>`;
   }
   function appIcon(kind, s = 64, custom) {
     if (custom && custom[kind]) return `<img class="mac-aic" src="${esc(custom[kind])}" width="${s}" height="${s}" alt="">`;
-    const r = s * 0.225, c = s / 2;
-    const bg = (a, b) => `<defs><linearGradient id="g${kind}${s}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${a}"/><stop offset="1" stop-color="${b}"/></linearGradient></defs><rect width="${s}" height="${s}" rx="${r}" fill="url(#g${kind}${s})"/>`;
-    const G2 = {
+    let r = s * 0.225, c = s / 2, bg = (a, b) => `<defs><linearGradient id="g${kind}${s}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${a}"/><stop offset="1" stop-color="${b}"/></linearGradient></defs><rect width="${s}" height="${s}" rx="${r}" fill="url(#g${kind}${s})"/>`, G2 = {
       finder: bg("#6ec6ff", "#1f7be0") + `<path d="M${c} 0v${s}" stroke="#0f4fa8" stroke-width="${s * 0.02}"/><rect x="${c}" width="${c}" height="${s}" rx="0" fill="#e9f3ff" opacity=".9" clip-path="inset(0 round ${r}px)"/><path d="M${s * 0.3} ${s * 0.36}v${s * 0.1}M${s * 0.66} ${s * 0.36}v${s * 0.1}" stroke="#0b2a55" stroke-width="${s * 0.05}" stroke-linecap="round"/><path d="M${s * 0.28} ${s * 0.66}q${s * 0.22} ${s * 0.14} ${s * 0.44} 0" stroke="#0b2a55" stroke-width="${s * 0.04}" fill="none" stroke-linecap="round"/>`,
       chrome: bg("#ffffff", "#eceff3") + [[210, 330, "#db4437"], [330, 450, "#f4b400"], [90, 210, "#0f9d58"]].map(([a0, a1, col3]) => {
-        const R = s * 0.34, p = (a) => `${c + R * Math.cos(a * Math.PI / 180)} ${c + R * Math.sin(a * Math.PI / 180)}`;
+        let R = s * 0.34, p = (a) => `${c + R * Math.cos(a * Math.PI / 180)} ${c + R * Math.sin(a * Math.PI / 180)}`;
         return `<path d="M${c} ${c}L${p(a0)}A${R} ${R} 0 0 1 ${p(a1)}z" fill="${col3}"/>`;
       }).join("") + `<circle cx="${c}" cy="${c}" r="${s * 0.16}" fill="#fff"/><circle cx="${c}" cy="${c}" r="${s * 0.12}" fill="#4285f4"/>`,
       claude: bg("#d97757", "#c4603f") + `<g stroke="#fff" stroke-width="${s * 0.055}" stroke-linecap="round">${Array.from({ length: 12 }, (_, i) => {
-        const a = i * Math.PI / 6, l = i % 2 ? 0.3 : 0.36;
+        let a = i * Math.PI / 6, l = i % 2 ? 0.3 : 0.36;
         return `<path d="M${c + s * 0.07 * Math.cos(a)} ${c + s * 0.07 * Math.sin(a)}L${c + s * l * Math.cos(a)} ${c + s * l * Math.sin(a)}"/>`;
       }).join("")}</g>`,
       whatsapp: bg("#5ff27e", "#21b84a") + `<path d="M${c} ${s * 0.2}a${s * 0.3} ${s * 0.3} 0 0 0-${s * 0.26} ${s * 0.45}l-${s * 0.04} ${s * 0.15} ${s * 0.15}-${s * 0.04}A${s * 0.3} ${s * 0.3} 0 1 0 ${c} ${s * 0.2}z" fill="none" stroke="#fff" stroke-width="${s * 0.05}" stroke-linejoin="round"/><path d="M${s * 0.41} ${s * 0.38}c0 ${s * 0.12} ${s * 0.1} ${s * 0.22} ${s * 0.22} ${s * 0.22}" stroke="#fff" stroke-width="${s * 0.06}" stroke-linecap="round" fill="none"/>`,
@@ -142,8 +130,8 @@ var ScreenKit = (() => {
     return `<svg class="mac-aic" width="${s}" height="${s}" viewBox="0 0 ${s} ${s}">${G2[kind] || G2.generic}</svg>`;
   }
   var DOCK = ["finder", "chrome", "claude", "whatsapp", "signal", "iterm", "notes", "mail", "settings"];
-  function dock({ apps: apps2 = DOCK, running = [], size = 64, icons, trash = true } = {}) {
-    const item = (k) => `<div class="mac-dk-i" data-sk="dock.${esc(k)}">${appIcon(k, size, icons)}${running.includes(k) ? "<i></i>" : ""}</div>`;
+  function dock({ apps: apps2 = DOCK, running = [], size = 64, icons, trash = !0 } = {}) {
+    let item = (k) => `<div class="mac-dk-i" data-sk="dock.${esc(k)}">${appIcon(k, size, icons)}${running.includes(k) ? "<i></i>" : ""}</div>`;
     return `<div class="mac-dk" data-sk="dock"><div class="mac-dk-in">${apps2.map(item).join("")}${trash ? `<span class="mac-dk-sep"></span>${item("trash")}` : ""}</div></div>`;
   }
   function notification({ app = "Messages", icon: icon2 = "generic", title = "", text = "", when = "now", icons } = {}) {
@@ -165,35 +153,25 @@ var ScreenKit = (() => {
     sparkPaths: () => spark,
     statusBar: () => statusBar
   });
-  var meta2 = { platform: "ios", status: "inferred", note: "iPhone 15/16 frame, status bar, banner, keyboard and app icons from memory (own drawings, not vendor artwork). Send screenshots to make them exact." };
-  var SCREEN = { w: 393, h: 852 };
-  var SAFE = { top: 59, bottom: 34 };
-  var bars = '<svg width="18" height="12" viewBox="0 0 18 12"><rect x="0" y="8" width="3" height="4" rx="1"/><rect x="5" y="5.5" width="3" height="6.5" rx="1"/><rect x="10" y="3" width="3" height="9" rx="1"/><rect x="15" y="0" width="3" height="12" rx="1"/></svg>';
-  var wifi = '<svg width="17" height="12" viewBox="0 0 17 12"><path d="M8.5 11.6l2.3-2.8a3.6 3.6 0 0 0-4.6 0zM3.5 6l1.6 1.9a5.4 5.4 0 0 1 6.8 0L13.5 6a7.9 7.9 0 0 0-10 0zM.6 2.5l1.6 1.9a10 10 0 0 1 12.6 0l1.6-1.9a12.5 12.5 0 0 0-15.8 0z"/></svg>';
-  var batt = (p = 100) => `<svg width="27" height="13" viewBox="0 0 27 13"><rect x=".5" y=".5" width="23" height="12" rx="3.8" fill="none" stroke="currentColor" opacity=".4"/><rect x="2" y="2" width="${20 * p / 100}" height="9" rx="2.5"/><path d="M25 4.5v4a2 2 0 0 0 0-4z" opacity=".4"/></svg>`;
+  var meta2 = { platform: "ios", status: "inferred", note: "iPhone 15/16 frame, status bar, banner, keyboard and app icons from memory (own drawings, not vendor artwork). Send screenshots to make them exact." }, SCREEN = { w: 393, h: 852 }, SAFE = { top: 59, bottom: 34 }, bars = '<svg width="18" height="12" viewBox="0 0 18 12"><rect x="0" y="8" width="3" height="4" rx="1"/><rect x="5" y="5.5" width="3" height="6.5" rx="1"/><rect x="10" y="3" width="3" height="9" rx="1"/><rect x="15" y="0" width="3" height="12" rx="1"/></svg>', wifi = '<svg width="17" height="12" viewBox="0 0 17 12"><path d="M8.5 11.6l2.3-2.8a3.6 3.6 0 0 0-4.6 0zM3.5 6l1.6 1.9a5.4 5.4 0 0 1 6.8 0L13.5 6a7.9 7.9 0 0 0-10 0zM.6 2.5l1.6 1.9a10 10 0 0 1 12.6 0l1.6-1.9a12.5 12.5 0 0 0-15.8 0z"/></svg>', batt = (p = 100) => `<svg width="27" height="13" viewBox="0 0 27 13"><rect x=".5" y=".5" width="23" height="12" rx="3.8" fill="none" stroke="currentColor" opacity=".4"/><rect x="2" y="2" width="${20 * p / 100}" height="9" rx="2.5"/><path d="M25 4.5v4a2 2 0 0 0 0-4z" opacity=".4"/></svg>`;
   function statusBar({ time = "9:41", tone = "dark", battery = 100 } = {}) {
     return `<div class="ios-sb ${tone}" data-sk="statusbar"><span class="t" data-sk="clock">${esc(time)}</span><span class="r">${bars}${wifi}${batt(battery)}</span></div>`;
   }
-  var island = () => '<div class="ios-island"></div>';
-  var homeIndicator = (tone = "dark") => `<div class="ios-home ${tone}"></div>`;
+  var island = () => '<div class="ios-island"></div>', homeIndicator = (tone = "dark") => `<div class="ios-home ${tone}"></div>`;
   function banner({ app = "Messages", icon: icon2 = "", title = "", text = "", when = "now", color = "#34c759" } = {}) {
-    const named = icon2 && ICONS[icon2];
+    let named = icon2 && ICONS[icon2];
     return `<div class="ios-nt" data-sk="notification"><span class="ic" style="background:${named ? "none" : esc(color)}">${named ? appIcon2(icon2, { size: 38 }) : icon2 || esc(app[0])}</span><div class="b"><div class="h"><b>${esc(title || app)}</b><small>${esc(when)}</small></div><div class="t">${esc(text)}</div></div></div>`;
   }
-  function keyboard({ dark = false, returnKey = "return" } = {}) {
-    const row2 = (keys, cls = "") => `<div class="row ${cls}">${keys.map((k) => `<span data-sk="key.${esc(k)}">${esc(k)}</span>`).join("")}</div>`;
-    const emoji = '<svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><circle cx="12" cy="12" r="9.2"/><path d="M8 14.2a4.8 4.8 0 0 0 8 0"/><circle cx="9" cy="9.6" r=".9" fill="currentColor"/><circle cx="15" cy="9.6" r=".9" fill="currentColor"/></svg>';
-    const mic = '<svg width="24" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><rect x="8.6" y="2.5" width="6.8" height="12" rx="3.4"/><path d="M5.5 11.5a6.5 6.5 0 0 0 13 0M12 18v3.5"/></svg>';
+  function keyboard({ dark = !1, returnKey = "return" } = {}) {
+    let row2 = (keys, cls = "") => `<div class="row ${cls}">${keys.map((k) => `<span data-sk="key.${esc(k)}">${esc(k)}</span>`).join("")}</div>`;
     return `<div class="ios-kb ${dark ? "dark" : ""}" data-sk="keyboard">${row2("qwertyuiop".split(""))}${row2("asdfghjkl".split(""), "r2")}
     <div class="row"><span class="fn">\u21E7</span>${"zxcvbnm".split("").map((k) => `<span data-sk="key.${k}">${k}</span>`).join("")}<span class="fn">\u232B</span></div>
-    <div class="row r4"><span class="fn w">123</span><span class="sp" data-sk="key.space">space</span><span class="fn w ret" data-sk="key.return">${esc(returnKey)}</span></div><div class="kb-bot"><i class="kb-emo">${emoji}</i><i class="kb-mic">${mic}</i></div></div>`;
+    <div class="row r4"><span class="fn w">123</span><span class="sp" data-sk="key.space">space</span><span class="fn w ret" data-sk="key.return">${esc(returnKey)}</span></div><div class="kb-bot"><i class="kb-emo"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><circle cx="12" cy="12" r="9.2"/><path d="M8 14.2a4.8 4.8 0 0 0 8 0"/><circle cx="9" cy="9.6" r=".9" fill="currentColor"/><circle cx="15" cy="9.6" r=".9" fill="currentColor"/></svg></i><i class="kb-mic"><svg width="24" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><rect x="8.6" y="2.5" width="6.8" height="12" rx="3.4"/><path d="M5.5 11.5a6.5 6.5 0 0 0 13 0M12 18v3.5"/></svg></i></div></div>`;
   }
-  var W = "#fff";
-  var spark = (c = W, r = 17, cx = 30, cy = 30, sw = 4.2) => {
-    const L = [1, 0.78, 0.95, 0.7, 1, 0.82, 0.92, 0.74, 1, 0.8, 0.9, 0.72];
+  var W = "#fff", spark = (c = W, r = 17, cx = 30, cy = 30, sw = 4.2) => {
+    let L = [1, 0.78, 0.95, 0.7, 1, 0.82, 0.92, 0.74, 1, 0.8, 0.9, 0.72];
     return `<g stroke="${c}" stroke-width="${sw}" stroke-linecap="round">${L.map((l, i) => {
-      const a = i / L.length * Math.PI * 2 + 0.2;
-      const x = (cx + Math.cos(a) * r * l).toFixed(1), y = (cy + Math.sin(a) * r * l).toFixed(1);
+      let a = i / L.length * Math.PI * 2 + 0.2, x = (cx + Math.cos(a) * r * l).toFixed(1), y = (cy + Math.sin(a) * r * l).toFixed(1);
       return `<path d="M${cx} ${cy}L${x} ${y}"/>`;
     }).join("")}</g>`;
   };
@@ -207,32 +185,28 @@ var ScreenKit = (() => {
     safari: { bg: "linear-gradient(180deg,#ffffff,#e9e9ee)", svg: `<circle cx="30" cy="30" r="22" fill="#1b8cf5"/><circle cx="30" cy="30" r="19" fill="none" stroke="${W}" stroke-width="1.2" stroke-dasharray="1 2.3" opacity=".8"/><path d="M41 19L32.4 32.4 19 41l8.6-13.4z" fill="${W}"/><path d="M41 19L32.4 32.4l-4.8-4.8z" fill="#ff3b30"/>` },
     music: { bg: "linear-gradient(180deg,#ff6b7d,#fa233b)", svg: `<path d="M25 40.5V20l16-3.5v20" fill="none" stroke="${W}" stroke-width="3.2" stroke-linejoin="round"/><ellipse cx="21" cy="40.5" rx="4.6" ry="3.8" fill="${W}"/><ellipse cx="37" cy="37" rx="4.6" ry="3.8" fill="${W}"/>` },
     mail: { bg: "linear-gradient(180deg,#22b9ff,#1a6fe6)", svg: `<rect x="11" y="17" width="38" height="26" rx="3.5" fill="${W}"/><path d="M12 18.5l18 14 18-14" fill="none" stroke="#1d86ee" stroke-width="2.2" stroke-linejoin="round"/>` },
-    gmail: { bg: "#ffffff", svg: `<path d="M12 22v20h7V27z" fill="#4285f4"/><path d="M41 27v15h7V22z" fill="#34a853"/><path d="M12 22l18 13.5L48 22l-4-4.5-14 10.5-14-10.5z" fill="#ea4335"/><path d="M48 22l-7 5v-8.5c1.7-1.3 4.1-1 5.6.6z" fill="#fbbc04"/><path d="M12 22l7 5v-8.5c-1.7-1.3-4.1-1-5.6.6z" fill="#c5221f"/>` },
+    gmail: { bg: "#ffffff", svg: '<path d="M12 22v20h7V27z" fill="#4285f4"/><path d="M41 27v15h7V22z" fill="#34a853"/><path d="M12 22l18 13.5L48 22l-4-4.5-14 10.5-14-10.5z" fill="#ea4335"/><path d="M48 22l-7 5v-8.5c1.7-1.3 4.1-1 5.6.6z" fill="#fbbc04"/><path d="M12 22l7 5v-8.5c-1.7-1.3-4.1-1-5.6.6z" fill="#c5221f"/>' },
     calendar: { bg: "#ffffff", svg: "" },
     // drawn with text, see appIcon
     photos: { bg: "#ffffff", svg: ["#fdbb2f", "#f97e27", "#ee3d43", "#c33f9d", "#7a51c6", "#3a87f2", "#2fbfa0", "#7bcb3a"].map((c, i) => `<ellipse cx="30" cy="19.5" rx="5.6" ry="10" fill="${c}" opacity=".85" transform="rotate(${i * 45} 30 30)" style="mix-blend-mode:multiply"/>`).join("") },
-    camera: { bg: "linear-gradient(180deg,#e9e9ec,#a9a9ae)", svg: `<path d="M13 23a3 3 0 0 1 3-3h5l2.6-3.5h12.8L39 20h5a3 3 0 0 1 3 3v15a3 3 0 0 1-3 3H16a3 3 0 0 1-3-3z" fill="#2c2c2e"/><circle cx="30" cy="30" r="7.2" fill="#d8d8dc"/><circle cx="30" cy="30" r="4.4" fill="#2c2c2e"/>` },
+    camera: { bg: "linear-gradient(180deg,#e9e9ec,#a9a9ae)", svg: '<path d="M13 23a3 3 0 0 1 3-3h5l2.6-3.5h12.8L39 20h5a3 3 0 0 1 3 3v15a3 3 0 0 1-3 3H16a3 3 0 0 1-3-3z" fill="#2c2c2e"/><circle cx="30" cy="30" r="7.2" fill="#d8d8dc"/><circle cx="30" cy="30" r="4.4" fill="#2c2c2e"/>' },
     settings: { bg: "linear-gradient(180deg,#c9c9ce,#8e8e93)", svg: `<g fill="#3a3a3c">${Array.from({ length: 12 }, (_, i) => `<rect x="28" y="9" width="4" height="9" rx="1.5" transform="rotate(${i * 30} 30 30)"/>`).join("")}</g><circle cx="30" cy="30" r="15" fill="#3a3a3c"/><circle cx="30" cy="30" r="11" fill="#c2c2c7"/><circle cx="30" cy="30" r="4" fill="#3a3a3c"/>` },
-    notes: { bg: "linear-gradient(180deg,#ffd84a 0,#ffcc1f 27%,#fbfbf8 27%)", svg: `<g stroke="#d6d6d6" stroke-width="1.2"><path d="M8 28h44M8 36h44M8 44h44M8 52h44"/></g><g fill="#e8b800" opacity=".55"><circle cx="12" cy="20" r="1"/><circle cx="16" cy="20" r="1"/><circle cx="20" cy="20" r="1"/></g>` },
-    maps: { bg: "linear-gradient(135deg,#bfe6a5 0%,#f2eedd 55%,#d9ecc7 100%)", svg: `<path d="M0 44L60 18" stroke="#fff" stroke-width="7"/><path d="M0 44L60 18" stroke="#f5c04a" stroke-width="3"/><path d="M22 0v60" stroke="#fff" stroke-width="5"/><circle cx="38" cy="33" r="8" fill="#0a84ff" stroke="#fff" stroke-width="3"/><path d="M38 28.5l3.5 8-3.5-2-3.5 2z" fill="#fff"/>` },
-    weather: { bg: "linear-gradient(180deg,#2a85ee,#76c3ff)", svg: `<circle cx="23" cy="24" r="9" fill="#ffd60a"/><path d="M19 46h21a8 8 0 0 0 0-16 11 11 0 0 0-21 3 6.6 6.6 0 0 0 0 13z" fill="#fff"/>` },
+    notes: { bg: "linear-gradient(180deg,#ffd84a 0,#ffcc1f 27%,#fbfbf8 27%)", svg: '<g stroke="#d6d6d6" stroke-width="1.2"><path d="M8 28h44M8 36h44M8 44h44M8 52h44"/></g><g fill="#e8b800" opacity=".55"><circle cx="12" cy="20" r="1"/><circle cx="16" cy="20" r="1"/><circle cx="20" cy="20" r="1"/></g>' },
+    maps: { bg: "linear-gradient(135deg,#bfe6a5 0%,#f2eedd 55%,#d9ecc7 100%)", svg: '<path d="M0 44L60 18" stroke="#fff" stroke-width="7"/><path d="M0 44L60 18" stroke="#f5c04a" stroke-width="3"/><path d="M22 0v60" stroke="#fff" stroke-width="5"/><circle cx="38" cy="33" r="8" fill="#0a84ff" stroke="#fff" stroke-width="3"/><path d="M38 28.5l3.5 8-3.5-2-3.5 2z" fill="#fff"/>' },
+    weather: { bg: "linear-gradient(180deg,#2a85ee,#76c3ff)", svg: '<circle cx="23" cy="24" r="9" fill="#ffd60a"/><path d="M19 46h21a8 8 0 0 0 0-16 11 11 0 0 0-21 3 6.6 6.6 0 0 0 0 13z" fill="#fff"/>' },
     clock: { bg: "#1c1c1e", svg: `<circle cx="30" cy="30" r="22" fill="#fff"/><g stroke="#1c1c1e" stroke-width="1.4">${Array.from({ length: 12 }, (_, i) => `<path d="M30 10.5v3" transform="rotate(${i * 30} 30 30)"/>`).join("")}</g><path d="M30 30V18M30 30l8.5 5" stroke="#1c1c1e" stroke-width="2.4" stroke-linecap="round"/><path d="M30 30L19 41" stroke="#ff9500" stroke-width="1.2"/><circle cx="30" cy="30" r="1.8" fill="#ff9500"/>` },
-    appstore: { bg: "linear-gradient(180deg,#1ccaff,#1a6cff)", svg: `<g stroke="#fff" stroke-width="3.6" stroke-linecap="round"><path d="M33.5 14.5L21 36.5M26.5 14.5L39 36.5M15 36.5h30M18 42.5l-1.6 2.7M42 42.5l1.6 2.7"/></g>` },
-    files: { bg: "#ffffff", svg: `<path d="M10 20a3 3 0 0 1 3-3h10l3 3h21a3 3 0 0 1 3 3v19a3 3 0 0 1-3 3H13a3 3 0 0 1-3-3z" fill="#1a8cff"/><path d="M10 25h40v17a3 3 0 0 1-3 3H13a3 3 0 0 1-3-3z" fill="#4fb2ff"/>` },
+    appstore: { bg: "linear-gradient(180deg,#1ccaff,#1a6cff)", svg: '<g stroke="#fff" stroke-width="3.6" stroke-linecap="round"><path d="M33.5 14.5L21 36.5M26.5 14.5L39 36.5M15 36.5h30M18 42.5l-1.6 2.7M42 42.5l1.6 2.7"/></g>' },
+    files: { bg: "#ffffff", svg: '<path d="M10 20a3 3 0 0 1 3-3h10l3 3h21a3 3 0 0 1 3 3v19a3 3 0 0 1-3 3H13a3 3 0 0 1-3-3z" fill="#1a8cff"/><path d="M10 25h40v17a3 3 0 0 1-3 3H13a3 3 0 0 1-3-3z" fill="#4fb2ff"/>' },
     reminders: { bg: "#ffffff", svg: ["#0a84ff", "#ff3b30", "#ff9500"].map((c, i) => `<circle cx="17" cy="${18 + i * 12}" r="4" fill="${c}"/><rect x="25" y="${16.8 + i * 12}" width="22" height="2.4" rx="1.2" fill="#d1d1d6"/>`).join("") },
-    wallet: { bg: "#000000", svg: `<rect x="11" y="14" width="38" height="12" rx="3" fill="#2ea8f5"/><rect x="11" y="19" width="38" height="12" rx="3" fill="#f6b73c"/><rect x="11" y="24" width="38" height="12" rx="3" fill="#43c463"/><rect x="11" y="29" width="38" height="12" rx="3" fill="#f2574f"/><path d="M9 33h16a5 5 0 0 0 10 0h16v12a3 3 0 0 1-3 3H12a3 3 0 0 1-3-3z" fill="#d7d7d7"/>` },
-    slack: { bg: "#ffffff", svg: `<g stroke-linecap="round" stroke-width="6.5"><path d="M25 14v14" stroke="#36c5f0"/><path d="M46 25H32" stroke="#2eb67d"/><path d="M35 46V32" stroke="#ecb22e"/><path d="M14 35h14" stroke="#e01e5a"/></g>` }
-  };
-  var APP_LABELS = { whatsapp: "WhatsApp", signal: "Signal", claude: "Claude", messages: "Messages", phone: "Phone", facetime: "FaceTime", safari: "Safari", music: "Music", mail: "Mail", gmail: "Gmail", calendar: "Calendar", photos: "Photos", camera: "Camera", settings: "Settings", notes: "Notes", maps: "Maps", weather: "Weather", clock: "Clock", appstore: "App Store", files: "Files", reminders: "Reminders", wallet: "Wallet", slack: "Slack" };
+    wallet: { bg: "#000000", svg: '<rect x="11" y="14" width="38" height="12" rx="3" fill="#2ea8f5"/><rect x="11" y="19" width="38" height="12" rx="3" fill="#f6b73c"/><rect x="11" y="24" width="38" height="12" rx="3" fill="#43c463"/><rect x="11" y="29" width="38" height="12" rx="3" fill="#f2574f"/><path d="M9 33h16a5 5 0 0 0 10 0h16v12a3 3 0 0 1-3 3H12a3 3 0 0 1-3-3z" fill="#d7d7d7"/>' },
+    slack: { bg: "#ffffff", svg: '<g stroke-linecap="round" stroke-width="6.5"><path d="M25 14v14" stroke="#36c5f0"/><path d="M46 25H32" stroke="#2eb67d"/><path d="M35 46V32" stroke="#ecb22e"/><path d="M14 35h14" stroke="#e01e5a"/></g>' }
+  }, APP_LABELS = { whatsapp: "WhatsApp", signal: "Signal", claude: "Claude", messages: "Messages", phone: "Phone", facetime: "FaceTime", safari: "Safari", music: "Music", mail: "Mail", gmail: "Gmail", calendar: "Calendar", photos: "Photos", camera: "Camera", settings: "Settings", notes: "Notes", maps: "Maps", weather: "Weather", clock: "Clock", appstore: "App Store", files: "Files", reminders: "Reminders", wallet: "Wallet", slack: "Slack" };
   function appIcon2(name, { size = 62, weekday = "Tuesday", date = "1", image = "" } = {}) {
-    const def = ICONS[name];
-    const r = Math.round(size * 0.225);
-    const box = `width:${size}px;height:${size}px;border-radius:${r}px;flex:none;position:relative;overflow:hidden;display:inline-block;vertical-align:top;box-shadow:inset 0 0 0 .5px rgba(0,0,0,.08)`;
+    let def = ICONS[name], r = Math.round(size * 0.225), box = `width:${size}px;height:${size}px;border-radius:${r}px;flex:none;position:relative;overflow:hidden;display:inline-block;vertical-align:top;box-shadow:inset 0 0 0 .5px rgba(0,0,0,.08)`;
     if (image) return `<span class="ios-icon" style="${box};background:#fff url('${esc(image)}') center/cover"></span>`;
     if (!def) return `<span class="ios-icon" style="${box};background:linear-gradient(180deg,#8e8e93,#636366);color:#fff;font:600 ${Math.round(size * 0.45)}px/${size}px Inter,sans-serif;text-align:center">${esc(String(name || "?")[0].toUpperCase())}</span>`;
     let svg = def.svg;
-    if (name === "calendar") svg = `<text x="30" y="17" text-anchor="middle" font-family="Inter,sans-serif" font-size="8.6" font-weight="600" fill="#ff3b30">${esc(weekday)}</text><text x="30" y="47" text-anchor="middle" font-family="Inter,sans-serif" font-size="30" font-weight="400" fill="#1c1c1e" letter-spacing="-1">${esc(date)}</text>`;
-    return `<span class="ios-icon" style="${box};background:${def.bg}"><svg width="${size}" height="${size}" viewBox="0 0 60 60" style="display:block">${svg}</svg></span>`;
+    return name === "calendar" && (svg = `<text x="30" y="17" text-anchor="middle" font-family="Inter,sans-serif" font-size="8.6" font-weight="600" fill="#ff3b30">${esc(weekday)}</text><text x="30" y="47" text-anchor="middle" font-family="Inter,sans-serif" font-size="30" font-weight="400" fill="#1c1c1e" letter-spacing="-1">${esc(date)}</text>`), `<span class="ios-icon" style="${box};background:${def.bg}"><svg width="${size}" height="${size}" viewBox="0 0 60 60" style="display:block">${svg}</svg></span>`;
   }
 
   // src/core.js
@@ -243,108 +217,65 @@ var ScreenKit = (() => {
   function apps() {
     return APPS;
   }
-  var W2 = 1920;
-  var H = 1080;
-  var INIT = /* @__PURE__ */ new WeakSet();
-  var HALT = Object.freeze({ halt: true });
-  var isHalt = (e) => e === HALT;
-  var EASE = { outCubic: (k) => 1 - Math.pow(1 - k, 3), linear: (k) => k };
-  var deep = (o) => JSON.parse(JSON.stringify(o));
-  var getPath = (o, p) => p.split(".").reduce((a, k) => a == null ? a : a[k], o);
-  var setPath = (o, p, v) => {
-    const ks = p.split(".");
-    const last = ks.pop();
-    const t = ks.reduce((a, k) => a[k] ??= {}, o);
+  var W2 = 1920, H = 1080, INIT = /* @__PURE__ */ new WeakSet(), HALT = Object.freeze({ halt: !0 }), isHalt = (e) => e === HALT, EASE = { outCubic: (k) => 1 - Math.pow(1 - k, 3), linear: (k) => k }, realtime = {
+    wait: () => Promise.reject(new Error("ScreenKit: real-time playback is not in this build (seek mode only)")),
+    loop: () => Promise.reject(new Error("ScreenKit: real-time playback is not in this build (seek mode only)"))
+  }, deep = (o) => JSON.parse(JSON.stringify(o)), getPath = (o, p) => p.split(".").reduce((a, k) => a == null ? a : a[k], o), setPath = (o, p, v) => {
+    let ks = p.split("."), last = ks.pop(), t = ks.reduce((a, k) => a[k] ??= {}, o);
     t[last] = v;
   };
   function merge(a, b) {
-    for (const [k, v] of Object.entries(b || {})) {
-      if (v && typeof v === "object" && !Array.isArray(v) && a[k] && typeof a[k] === "object" && !Array.isArray(a[k])) merge(a[k], v);
-      else a[k] = deep(v);
-    }
+    for (let [k, v] of Object.entries(b || {}))
+      v && typeof v == "object" && !Array.isArray(v) && a[k] && typeof a[k] == "object" && !Array.isArray(a[k]) ? merge(a[k], v) : a[k] = deep(v);
     return a;
   }
-  var DEFAULT_BG = { image: "assets/wallpapers/vernazza.jpg" };
-  var BACKGROUNDS = {
+  var DEFAULT_BG = { image: "assets/wallpapers/vernazza.jpg" }, BACKGROUNDS = {
     sonoma: "radial-gradient(120% 90% at 20% 10%,#f6b38a 0%,transparent 55%),radial-gradient(110% 90% at 85% 30%,#8a6dd8 0%,transparent 55%),radial-gradient(120% 120% at 50% 100%,#1d3f8f 0%,#0e1a3a 70%)",
     graphite: "radial-gradient(100% 100% at 50% 0%,#3a3d44 0%,#16171a 70%)",
     dawn: "linear-gradient(160deg,#ffd8b5 0%,#f19a8e 40%,#6c5b9e 100%)",
     studio: "linear-gradient(180deg,#f3f1ec 0%,#e7e4dc 100%)"
-  };
-  var Stage = class {
-    constructor(host, { interactive = false } = {}) {
-      this.host = host;
-      this.speed = 1;
-      this.instant = false;
-      this.interactive = interactive;
-      host.classList.add("sk-viewport");
-      host.innerHTML = `<div class="sk-stage"><div class="sk-camera"><div class="sk-bg"></div><div class="sk-desk"></div><div class="sk-wins"></div><div class="sk-os"></div><div class="sk-over"></div><div class="sk-cursor">${CURSOR}</div></div></div>`;
-      this.stage = host.querySelector(".sk-stage");
-      this.cam = host.querySelector(".sk-camera");
-      this.cursor = host.querySelector(".sk-cursor");
-      this.cur = { x: W2 * 0.62, y: H * 0.7 };
-      this.camState = { x: 0, y: 0, s: 1 };
-      this.fit();
-      new ResizeObserver(() => this.fit()).observe(host);
+  }, Stage = class {
+    constructor(host, { interactive = !1 } = {}) {
+      this.host = host, this.speed = 1, this.instant = !1, this.interactive = interactive, host.classList.add("sk-viewport"), host.innerHTML = `<div class="sk-stage"><div class="sk-camera"><div class="sk-bg"></div><div class="sk-desk"></div><div class="sk-wins"></div><div class="sk-os"></div><div class="sk-over"></div><div class="sk-cursor">${CURSOR}</div></div></div>`, this.stage = host.querySelector(".sk-stage"), this.cam = host.querySelector(".sk-camera"), this.cursor = host.querySelector(".sk-cursor"), this.cur = { x: W2 * 0.62, y: H * 0.7 }, this.camState = { x: 0, y: 0, s: 1 }, this.fit(), new ResizeObserver(() => this.fit()).observe(host);
     }
     fit() {
-      const r = this.host.getBoundingClientRect();
-      if (!r.width) return;
-      this.scale = Math.min(r.width / W2, r.height / H);
-      this.stage.style.transform = `translate(${(r.width - W2 * this.scale) / 2}px,${(r.height - H * this.scale) / 2}px) scale(${this.scale})`;
+      let r = this.host.getBoundingClientRect();
+      r.width && (this.scale = Math.min(r.width / W2, r.height / H), this.stage.style.transform = `translate(${(r.width - W2 * this.scale) / 2}px,${(r.height - H * this.scale) / 2}px) scale(${this.scale})`);
     }
     // ---------- scene ----------
     load(scene) {
-      this.run = (this.run || 0) + 1;
-      this.scene = merge({ os: { type: "macos", menubar: {}, dock: {} }, windows: [], cursor: {} }, deep(scene));
-      this.scene.windows.forEach((w, i) => {
+      this.run = (this.run || 0) + 1, this.scene = merge({ os: { type: "macos", menubar: {}, dock: {} }, windows: [], cursor: {} }, deep(scene)), this.scene.windows.forEach((w, i) => {
         w.z ??= i + 1;
-      });
-      this.camState = { x: 0, y: 0, s: 1 };
-      this.applyCamera(0);
-      if (this.scene.cursor.x != null) this.cur = { x: this.scene.cursor.x, y: this.scene.cursor.y };
-      this.cursor.style.display = this.scene.cursor.hidden ? "none" : "";
-      this.host.querySelector(".sk-over").innerHTML = "";
-      this.fit();
-      this.setupDevice();
-      this.renderAll();
-      this.placeCursor();
+      }), this.camState = { x: 0, y: 0, s: 1 }, this.applyCamera(0), this.scene.cursor.x != null && (this.cur = { x: this.scene.cursor.x, y: this.scene.cursor.y }), this.cursor.style.display = this.scene.cursor.hidden ? "none" : "", this.host.querySelector(".sk-over").innerHTML = "", this.fit(), this.setupDevice(), this.renderAll(), this.placeCursor();
     }
     /** os.type "ios": an iPhone in the middle of the canvas; windows become full-screen app screens inside it. */
     setupDevice() {
-      const os = this.scene.os, desk = this.host.querySelector(".sk-desk"), wins = this.host.querySelector(".sk-wins");
-      this.ios = os.type === "ios";
-      this.cursor.classList.toggle("touch", (this.scene.cursor.style || (this.ios ? "touch" : "arrow")) === "touch");
-      if (!this.ios) {
-        desk.innerHTML = "";
-        if (wins.parentElement !== this.cam) this.cam.insertBefore(wins, this.host.querySelector(".sk-os"));
+      let os = this.scene.os, desk = this.host.querySelector(".sk-desk"), wins = this.host.querySelector(".sk-wins");
+      if (this.ios = os.type === "ios", this.cursor.classList.toggle("touch", (this.scene.cursor.style || (this.ios ? "touch" : "arrow")) === "touch"), !this.ios) {
+        desk.innerHTML = "", wins.parentElement !== this.cam && this.cam.insertBefore(wins, this.host.querySelector(".sk-os"));
         return;
       }
-      const s = os.scale ?? 1.1, B = 13, ow = (SCREEN.w + 2 * B) * s, oh = (SCREEN.h + 2 * B) * s;
-      const x = os.x ?? (os.align === "left" ? 260 : os.align === "right" ? W2 - 260 - ow : (W2 - ow) / 2), y = os.y ?? (H - oh) / 2;
+      let s = os.scale ?? 1.1, B = 13, ow = (SCREEN.w + 2 * B) * s, oh = (SCREEN.h + 2 * B) * s, x = os.x ?? (os.align === "left" ? 260 : os.align === "right" ? W2 - 260 - ow : (W2 - ow) / 2), y = os.y ?? (H - oh) / 2;
       desk.innerHTML = `<div class="sk-phone" style="left:${x}px;top:${y}px;transform:scale(${s})"><div class="sk-phone-screen"><div class="sk-phone-os"></div></div></div>`;
-      const screen = desk.querySelector(".sk-phone-screen");
+      let screen = desk.querySelector(".sk-phone-screen");
       screen.insertBefore(wins, screen.firstChild);
     }
     renderAll() {
       this.renderBg();
-      const wins = this.host.querySelector(".sk-wins");
+      let wins = this.host.querySelector(".sk-wins");
       wins.innerHTML = "";
-      for (const w of this.scene.windows) wins.appendChild(this.makeWin(w));
+      for (let w of this.scene.windows) wins.appendChild(this.makeWin(w));
       this.renderOS();
     }
     renderBg() {
-      const b = this.scene.background || DEFAULT_BG, el = this.host.querySelector(".sk-bg");
+      let b = this.scene.background || DEFAULT_BG, el = this.host.querySelector(".sk-bg");
       el.style.background = b.image ? `#000 url("${b.image}") center/cover no-repeat` : b.color || BACKGROUNDS[b.preset] || BACKGROUNDS.sonoma;
     }
     renderOS() {
-      const os = this.scene.os || {};
-      const el = this.host.querySelector(".sk-os");
-      const top2 = this.topWindow();
-      const app = top2 && APPS[top2.app];
+      let os = this.scene.os || {}, el = this.host.querySelector(".sk-os"), top2 = this.topWindow(), app = top2 && APPS[top2.app];
       if (this.ios) {
         el.innerHTML = "";
-        const tone = os.statusBar || top2 && app?.statusBar?.(top2.data || {}) || "dark";
+        let tone = os.statusBar || top2 && app?.statusBar?.(top2.data || {}) || "dark";
         this.host.querySelector(".sk-phone-os").innerHTML = statusBar({ time: os.time || "9:41", tone }) + island() + homeIndicator(tone);
         return;
       }
@@ -352,330 +283,222 @@ var ScreenKit = (() => {
         el.innerHTML = "";
         return;
       }
-      const appName = os.menubar.app || top2 && (top2.title || app?.title?.(top2.data || {}) || app?.label) || "Finder";
-      el.innerHTML = (os.menubar === false ? "" : menubar({ ...os.menubar, app: appName, menus: os.menubar.menus || app?.menus })) + (os.dock === false ? "" : dock({ ...os.dock, running: os.dock.running || this.scene.windows.map((w) => APPS[w.app]?.dockIcon).filter(Boolean) }));
+      let appName = os.menubar.app || top2 && (top2.title || app?.title?.(top2.data || {}) || app?.label) || "Finder";
+      el.innerHTML = (os.menubar === !1 ? "" : menubar({ ...os.menubar, app: appName, menus: os.menubar.menus || app?.menus })) + (os.dock === !1 ? "" : dock({ ...os.dock, running: os.dock.running || this.scene.windows.map((w) => APPS[w.app]?.dockIcon).filter(Boolean) }));
     }
     topWindow() {
       return [...this.scene.windows].sort((a, b) => b.z - a.z)[0];
     }
     win(id) {
-      const w = this.scene.windows.find((x) => x.id === id);
+      let w = this.scene.windows.find((x) => x.id === id);
       if (!w) throw new Error(`No window "${id}"`);
       return w;
     }
     makeWin(w) {
-      const el = document.createElement("div");
-      el.className = "sk-win";
-      el.dataset.id = w.id;
-      this.paintWin(w, el);
-      return el;
+      let el = document.createElement("div");
+      return el.className = "sk-win", el.dataset.id = w.id, this.paintWin(w, el), el;
     }
     paintWin(w, el = this.winEl(w.id)) {
-      const app = APPS[w.app];
-      if (this.ios) {
-        w.x ??= 0;
-        w.y ??= 0;
-        w.w ??= SCREEN.w;
-        w.h ??= SCREEN.h;
-        w.flat ??= true;
-      }
-      if (!app) {
+      let app = APPS[w.app];
+      if (this.ios && (w.x ??= 0, w.y ??= 0, w.w ??= SCREEN.w, w.h ??= SCREEN.h, w.flat ??= !0), !app) {
         el.innerHTML = `<div class="sk-missing">Unknown app "${esc(w.app)}"</div>`;
         return;
       }
-      if (!INIT.has(w)) {
-        w.data = merge(deep(app.defaults || {}), w.data || {});
-        INIT.add(w);
-      }
-      const d = w.data;
-      Object.assign(el.style, { left: w.x + "px", top: w.y + "px", width: w.w + "px", height: w.h + "px", zIndex: w.z, display: w.hidden ? "none" : "" });
-      el.classList.toggle("sk-flat", !!w.flat || !!app.flat);
-      const keep = {};
+      INIT.has(w) || (w.data = merge(deep(app.defaults || {}), w.data || {}), INIT.add(w));
+      let d = w.data;
+      Object.assign(el.style, { left: w.x + "px", top: w.y + "px", width: w.w + "px", height: w.h + "px", zIndex: w.z, display: w.hidden ? "none" : "" }), el.classList.toggle("sk-flat", !!w.flat || !!app.flat);
+      let keep = {};
       el.querySelectorAll("[data-sk]").forEach((s) => {
-        if (s.scrollTop) keep[s.dataset.sk] = s.scrollTop;
-      });
-      el.innerHTML = app.render(d, { id: w.id, w: w.w, h: w.h, apps: APPS, ios: this.ios });
-      for (const [k, v] of Object.entries(keep)) {
-        const s = el.querySelector(`[data-sk="${CSS.escape(k)}"]`);
-        if (s) s.scrollTop = v;
+        s.scrollTop && (keep[s.dataset.sk] = s.scrollTop);
+      }), el.innerHTML = app.render(d, { id: w.id, w: w.w, h: w.h, apps: APPS, ios: this.ios });
+      for (let [k, v] of Object.entries(keep)) {
+        let s = el.querySelector('[data-sk="' + CSS.escape(k) + '"]');
+        s && (s.scrollTop = v);
       }
-      app.mounted?.(el, d);
-      el.querySelectorAll('[data-sk-scroll="bottom"]').forEach((s) => {
+      app.mounted?.(el, d), el.querySelectorAll('[data-sk-scroll="bottom"]').forEach((s) => {
         s.scrollTop = s.scrollHeight;
-      });
-      if (this.ios && el.isConnected) this.renderOS();
+      }), this.ios && el.isConnected && this.renderOS();
     }
     winEl(id) {
-      return this.host.querySelector(`.sk-win[data-id="${CSS.escape(id)}"]`);
+      return this.host.querySelector('.sk-win[data-id="' + CSS.escape(id) + '"]');
     }
     /** Find an element: "win:name" (data-sk="name" inside window), "os:dock.chrome", "#css" or {x,y}. */
     find(target2) {
-      if (typeof target2 !== "string") return null;
+      if (typeof target2 != "string") return null;
       if (target2.startsWith("#") || target2.startsWith(".")) return this.host.querySelector(target2);
-      const i = target2.indexOf(":");
-      const scope = target2.slice(0, i), name = target2.slice(i + 1);
-      const root = scope === "os" ? this.host.querySelector(this.ios ? ".sk-phone-os" : ".sk-os") : scope === "over" ? this.host.querySelector(".sk-over") : this.winEl(scope);
+      let i = target2.indexOf(":"), scope = target2.slice(0, i), name = target2.slice(i + 1), root = scope === "os" ? this.host.querySelector(this.ios ? ".sk-phone-os" : ".sk-os") : scope === "over" ? this.host.querySelector(".sk-over") : this.winEl(scope);
       if (!root) throw new Error(`No window "${scope}" for target "${target2}"`);
       if (!name) return root;
-      const el = root.querySelector(`[data-sk="${CSS.escape(name)}"]`);
+      let el = root.querySelector('[data-sk="' + CSS.escape(name) + '"]');
       if (!el) throw new Error(`Target "${target2}" not found. Available: ${[...root.querySelectorAll("[data-sk]")].map((e) => e.dataset.sk).join(", ")}`);
       return el;
     }
     /** Element rect in stage coordinates (independent of camera and viewport scale). */
     rectOf(el) {
-      const r = el.getBoundingClientRect(), c = this.cam.getBoundingClientRect(), k = this.scale * this.camState.s;
+      let r = el.getBoundingClientRect(), c = this.cam.getBoundingClientRect(), k = this.scale * this.camState.s;
       return { x: (r.left - c.left) / k, y: (r.top - c.top) / k, w: r.width / k, h: r.height / k };
     }
     pointOf(target2, at = [0.5, 0.5]) {
-      if (target2 && typeof target2 === "object" && "x" in target2) return target2;
-      const r = this.rectOf(this.find(target2));
+      if (target2 && typeof target2 == "object" && "x" in target2) return target2;
+      let r = this.rectOf(this.find(target2));
       return { x: r.x + r.w * at[0], y: r.y + r.h * at[1] };
     }
     // ---------- primitives ----------
     // Timing goes through these four primitives only. Real clock: timers + Web Animations.
     // Virtual clock (seek mode, this.vc set): no timers; time jumps, and the step in progress at the deadline is drawn part-way, then HALT.
     sleep(ms) {
-      if (this.instant || !ms || this.seekMode && !this.vc) return Promise.resolve();
-      if (this.vc) {
-        this.advance(ms / this.speed);
-        return Promise.resolve();
-      }
-      return new Promise((res) => setTimeout(res, ms / this.speed));
+      return this.instant || !ms || this.seekMode && !this.vc ? Promise.resolve() : this.vc ? (this.advance(ms / this.speed), Promise.resolve()) : realtime.wait(ms / this.speed);
     }
     /** Virtual clock: move time forward by d ms, or stop at the deadline (throws HALT). */
     advance(d) {
-      const vc = this.vc;
-      if (vc.now + d > vc.deadline) {
-        vc.now = vc.deadline;
-        throw HALT;
-      }
+      let vc = this.vc;
+      if (vc.now + d > vc.deadline)
+        throw vc.now = vc.deadline, HALT;
       vc.now += d;
     }
     anim(el, frames, ms, easing = "cubic-bezier(.25,.1,.25,1)") {
-      const last = frames[frames.length - 1];
-      if (this.instant || !ms || this.seekMode && !this.vc) {
-        Object.assign(el.style, last);
-        return Promise.resolve();
-      }
-      const dur = ms / this.speed;
+      let last = frames[frames.length - 1];
+      if (this.instant || !ms || this.seekMode && !this.vc)
+        return Object.assign(el.style, last), Promise.resolve();
+      let dur = ms / this.speed;
       if (this.vc) {
-        const vc = this.vc;
-        if (vc.now + dur <= vc.deadline) {
-          Object.assign(el.style, last);
-          vc.now += dur;
-          return Promise.resolve();
-        }
-        this.frameAt(el, frames, dur, easing, vc.deadline - vc.now);
-        vc.now = vc.deadline;
-        throw HALT;
+        let vc = this.vc;
+        if (vc.now + dur <= vc.deadline)
+          return Object.assign(el.style, last), vc.now += dur, Promise.resolve();
+        throw this.frameAt(el, frames, dur, easing, vc.deadline - vc.now), vc.now = vc.deadline, HALT;
       }
-      const a = el.animate(frames, { duration: dur, easing, fill: "forwards" });
+      let a = el.animate(frames, { duration: dur, easing, fill: "forwards" });
       return a.finished.then(() => {
-        Object.assign(el.style, last);
-        a.cancel();
+        Object.assign(el.style, last), a.cancel();
       });
     }
     /** Draw `frames` as they look `at` ms into a `dur` ms animation (browser does the interpolation), as inline styles. */
     frameAt(el, frames, dur, easing, at) {
-      const a = el.animate(frames, { duration: dur, easing, fill: "both" });
-      a.pause();
-      a.currentTime = Math.max(0, Math.min(dur, at));
-      const cs = getComputedStyle(el), props = [...new Set(frames.flatMap((f) => Object.keys(f)))];
-      const vals = Object.fromEntries(props.map((p) => [p, cs[p]]));
-      a.cancel();
-      Object.assign(el.style, vals);
+      let a = el.animate(frames, { duration: dur, easing, fill: "both" });
+      a.pause(), a.currentTime = Math.max(0, Math.min(dur, at));
+      let cs = getComputedStyle(el), props = [...new Set(frames.flatMap((f) => Object.keys(f)))], vals = Object.fromEntries(props.map((p) => [p, cs[p]]));
+      a.cancel(), Object.assign(el.style, vals);
     }
     /** Numeric tween in JS (used for scrollTop). fn(k) gets eased progress 0..1. */
     tween(ms, fn, ease = EASE.outCubic) {
-      if (this.instant || !ms || this.seekMode && !this.vc) {
-        fn(1);
-        return Promise.resolve();
-      }
-      const dur = ms / this.speed;
+      if (this.instant || !ms || this.seekMode && !this.vc)
+        return fn(1), Promise.resolve();
+      let dur = ms / this.speed;
       if (this.vc) {
-        const vc = this.vc;
-        if (vc.now + dur <= vc.deadline) {
-          fn(1);
-          vc.now += dur;
-          return Promise.resolve();
-        }
-        fn(ease((vc.deadline - vc.now) / dur));
-        vc.now = vc.deadline;
-        throw HALT;
+        let vc = this.vc;
+        if (vc.now + dur <= vc.deadline)
+          return fn(1), vc.now += dur, Promise.resolve();
+        throw fn(ease((vc.deadline - vc.now) / dur)), vc.now = vc.deadline, HALT;
       }
-      const t0 = performance.now();
-      return new Promise((res) => {
-        const tick = (t) => {
-          const k = Math.min(1, (t - t0) / dur);
-          fn(ease(k));
-          k < 1 ? requestAnimationFrame(tick) : res();
-        };
-        requestAnimationFrame(tick);
-      });
+      return realtime.loop(dur, (k) => fn(ease(k)));
     }
     /** Fire-and-forget animation that may outlive its step (ripple fade, notification auto-hide). Optional delay; onEnd runs when done. */
     background(el, frames, ms, { delay = 0, easing = "linear", onEnd } = {}) {
-      const dur = ms / this.speed, wait = delay / this.speed;
+      let dur = ms / this.speed, wait = delay / this.speed;
       if (this.instant || this.seekMode && !this.vc) {
-        Object.assign(el.style, frames[frames.length - 1]);
-        onEnd?.();
+        Object.assign(el.style, frames[frames.length - 1]), onEnd?.();
         return;
       }
       if (this.vc) {
         this.vc.bg.push({ el, frames, dur, easing, start: this.vc.now + wait, onEnd });
         return;
       }
-      const go = () => {
+      let go = () => {
         if (!el.isConnected) return;
-        const a = el.animate(frames, { duration: dur, easing, fill: "forwards" });
+        let a = el.animate(frames, { duration: dur, easing, fill: "forwards" });
         a.finished.then(() => {
-          a.cancel();
-          Object.assign(el.style, frames[frames.length - 1]);
-          onEnd?.();
+          a.cancel(), Object.assign(el.style, frames[frames.length - 1]), onEnd?.();
         });
       };
-      wait ? setTimeout(go, wait) : go();
+      wait ? realtime.wait(wait).then(go) : go();
     }
     /** Virtual clock: draw background animations at the current time. */
     syncBackground() {
-      const now2 = this.vc.now;
-      for (const b of this.vc.bg) {
-        if (!b.el.isConnected || now2 < b.start) continue;
-        if (now2 >= b.start + b.dur) {
-          Object.assign(b.el.style, b.frames[b.frames.length - 1]);
-          b.onEnd?.();
-        } else this.frameAt(b.el, b.frames, b.dur, b.easing, now2 - b.start);
-      }
+      let now2 = this.vc.now;
+      for (let b of this.vc.bg)
+        !b.el.isConnected || now2 < b.start || (now2 >= b.start + b.dur ? (Object.assign(b.el.style, b.frames[b.frames.length - 1]), b.onEnd?.()) : this.frameAt(b.el, b.frames, b.dur, b.easing, now2 - b.start));
     }
     placeCursor() {
       this.cursor.style.transform = `translate(${this.cur.x}px,${this.cur.y}px)`;
     }
     async moveCursor(target2, ms = 650, at) {
-      const p = this.pointOf(target2, at);
-      const from = `translate(${this.cur.x}px,${this.cur.y}px)`;
-      this.cur = { x: p.x, y: p.y };
-      await this.anim(this.cursor, [{ transform: from }, { transform: `translate(${p.x}px,${p.y}px)` }], ms, "cubic-bezier(.45,.05,.25,1)");
+      let p = this.pointOf(target2, at), from = `translate(${this.cur.x}px,${this.cur.y}px)`;
+      this.cur = { x: p.x, y: p.y }, await this.anim(this.cursor, [{ transform: from }, { transform: `translate(${p.x}px,${p.y}px)` }], ms, "cubic-bezier(.45,.05,.25,1)");
     }
     async clickFx() {
-      const r = document.createElement("div");
-      r.className = "sk-ripple";
-      r.style.left = this.cur.x + "px";
-      r.style.top = this.cur.y + "px";
-      this.host.querySelector(".sk-over").appendChild(r);
-      for (const c of this.cursor.children) this.background(c, [{ transform: "scale(1)" }, { transform: "scale(.82)" }, { transform: "scale(1)" }], 220);
-      this.background(r, [{ transform: "scale(.3)", opacity: 1 }, { transform: "scale(1.4)", opacity: 0 }], 550, { easing: "ease-out", onEnd: () => r.remove() });
-      await this.sleep(160);
+      let r = document.createElement("div");
+      r.className = "sk-ripple", r.style.left = this.cur.x + "px", r.style.top = this.cur.y + "px", this.host.querySelector(".sk-over").appendChild(r);
+      for (let c of this.cursor.children) this.background(c, [{ transform: "scale(1)" }, { transform: "scale(.82)" }, { transform: "scale(1)" }], 220);
+      this.background(r, [{ transform: "scale(.3)", opacity: 1 }, { transform: "scale(1.4)", opacity: 0 }], 550, { easing: "ease-out", onEnd: () => r.remove() }), await this.sleep(160);
     }
     applyCamera(ms) {
-      const { x, y, s } = this.camState;
+      let { x, y, s } = this.camState;
       return this.anim(this.cam, [{ transform: getComputedStyle(this.cam).transform === "none" ? "none" : getComputedStyle(this.cam).transform }, { transform: `translate(${x}px,${y}px) scale(${s})` }], ms, "cubic-bezier(.65,0,.35,1)");
     }
     async camera(c) {
-      if (c === "reset" || c.reset) {
-        this.camState = { x: 0, y: 0, s: 1 };
-        return this.applyCamera(c.ms ?? 700);
-      }
-      const s = c.scale || 1.6;
-      let cx = W2 / 2, cy = H / 2;
+      if (c === "reset" || c.reset)
+        return this.camState = { x: 0, y: 0, s: 1 }, this.applyCamera(c.ms ?? 700);
+      let s = c.scale || 1.6, cx = W2 / 2, cy = H / 2;
       if (c.target) {
-        const p = this.pointOf(c.target);
-        cx = p.x;
-        cy = p.y;
+        let p = this.pointOf(c.target);
+        cx = p.x, cy = p.y;
       }
-      if (c.x != null) {
-        cx = c.x;
-        cy = c.y;
-      }
-      const x = Math.min(0, Math.max(W2 - W2 * s, W2 / 2 - cx * s)), y = Math.min(0, Math.max(H - H * s, H / 2 - cy * s));
-      this.camState = { x, y, s };
-      return this.applyCamera(c.ms ?? 800);
+      c.x != null && (cx = c.x, cy = c.y);
+      let x = Math.min(0, Math.max(W2 - W2 * s, W2 / 2 - cx * s)), y = Math.min(0, Math.max(H - H * s, H / 2 - cy * s));
+      return this.camState = { x, y, s }, this.applyCamera(c.ms ?? 800);
     }
-    async type(target2, text, { cps = 18, clear = false, seed = 7 } = {}) {
-      const el = this.find(target2);
-      const scope = target2.split(":")[0];
-      const w = this.scene.windows.find((x) => x.id === scope);
-      const root = el.closest("[data-sk-root]");
-      const bind = el.dataset.skBind && (root ? `${root.dataset.skRoot}.${el.dataset.skBind}` : el.dataset.skBind);
-      const base = clear ? "" : (bind && w ? getPath(w.data, bind) : el.textContent) || "";
-      const r = rng(seed), run = this.run;
+    async type(target2, text, { cps = 18, clear = !1, seed = 7 } = {}) {
+      let el = this.find(target2), scope = target2.split(":")[0], w = this.scene.windows.find((x) => x.id === scope), root = el.closest("[data-sk-root]"), bind = el.dataset.skBind && (root ? `${root.dataset.skRoot}.${el.dataset.skBind}` : el.dataset.skBind), base = clear ? "" : (bind && w ? getPath(w.data, bind) : el.textContent) || "", r = rng(seed), run = this.run;
       el.classList.add("sk-typing");
       for (let i = 1; i <= text.length; i++) {
         if (run !== this.run) return;
-        if (!this.instant) {
-          el.textContent = base + text.slice(0, i);
-          await this.sleep(1e3 / cps * (0.55 + r() * 0.9) * (text[i - 1] === " " ? 1.25 : 1));
-        }
+        this.instant || (el.textContent = base + text.slice(0, i), await this.sleep(1e3 / cps * (0.55 + r() * 0.9) * (text[i - 1] === " " ? 1.25 : 1)));
       }
-      el.textContent = base + text;
-      el.classList.remove("sk-typing");
-      if (bind && w) setPath(w.data, bind, base + text);
+      el.textContent = base + text, el.classList.remove("sk-typing"), bind && w && setPath(w.data, bind, base + text);
     }
     ctxFor(w) {
-      const self = this;
+      let self = this;
       return { data: w.data, win: w, stage: this, get instant() {
         return self.instant;
       }, sleep: (ms) => this.sleep(ms), rerender: () => this.paintWin(w), find: (n) => this.find(`${w.id}:${n}`), type: (n, t, o) => this.type(`${w.id}:${n}`, t, o) };
     }
     async doAction(spec, args = {}) {
-      const parts = spec.split(".");
-      const id = parts[0], name = parts[parts.length - 1], forcePage = parts.length === 3 && parts[1] === "page";
-      const w = this.win(id);
-      const app = APPS[w.app];
-      let fn = forcePage ? null : app.actions?.[name], ctx = this.ctxFor(w);
+      let parts = spec.split("."), id = parts[0], name = parts[parts.length - 1], forcePage = parts.length === 3 && parts[1] === "page", w = this.win(id), app = APPS[w.app], fn = forcePage ? null : app.actions?.[name], ctx = this.ctxFor(w);
       if (!fn && app.delegate) {
-        const sub = app.delegate(w.data);
-        const subApp = sub && APPS[sub.app];
-        fn = subApp?.actions?.[name];
-        if (fn) ctx = { ...ctx, data: sub.data };
+        let sub = app.delegate(w.data);
+        fn = (sub && APPS[sub.app])?.actions?.[name], fn && (ctx = { ...ctx, data: sub.data });
       }
       if (!fn) throw new Error(`App "${w.app}" has no action "${name}"`);
       await fn(ctx, args);
     }
     async open(spec, ms = 380) {
-      const w = deep(spec);
-      w.z = Math.max(0, ...this.scene.windows.map((x) => x.z)) + 1;
-      this.scene.windows.push(w);
-      const el = this.makeWin(w);
-      this.host.querySelector(".sk-wins").appendChild(el);
-      this.renderOS();
-      await this.anim(el, [{ opacity: 0, transform: "scale(.92)" }, { opacity: 1, transform: "scale(1)" }], ms, "cubic-bezier(.2,.8,.2,1)");
+      let w = deep(spec);
+      w.z = Math.max(0, ...this.scene.windows.map((x) => x.z)) + 1, this.scene.windows.push(w);
+      let el = this.makeWin(w);
+      this.host.querySelector(".sk-wins").appendChild(el), this.renderOS(), await this.anim(el, [{ opacity: 0, transform: "scale(.92)" }, { opacity: 1, transform: "scale(1)" }], ms, "cubic-bezier(.2,.8,.2,1)");
     }
     async close(id, ms = 220) {
-      const el = this.winEl(id);
-      await this.anim(el, [{ opacity: 1, transform: "scale(1)" }, { opacity: 0, transform: "scale(.95)" }], ms);
-      el.remove();
-      this.scene.windows = this.scene.windows.filter((w) => w.id !== id);
-      this.renderOS();
+      let el = this.winEl(id);
+      await this.anim(el, [{ opacity: 1, transform: "scale(1)" }, { opacity: 0, transform: "scale(.95)" }], ms), el.remove(), this.scene.windows = this.scene.windows.filter((w) => w.id !== id), this.renderOS();
     }
     focus(id) {
-      const w = this.win(id);
-      w.z = Math.max(...this.scene.windows.map((x) => x.z)) + 1;
-      w.hidden = false;
-      this.winEl(id).style.zIndex = w.z;
-      this.winEl(id).style.display = "";
-      this.renderOS();
+      let w = this.win(id);
+      w.z = Math.max(...this.scene.windows.map((x) => x.z)) + 1, w.hidden = !1, this.winEl(id).style.zIndex = w.z, this.winEl(id).style.display = "", this.renderOS();
     }
     async moveWindow(id, to, ms = 600) {
-      const w = this.win(id);
-      const el = this.winEl(id);
-      Object.assign(w, to);
-      await this.anim(el, [{ left: el.style.left, top: el.style.top, width: el.style.width, height: el.style.height }, { left: w.x + "px", top: w.y + "px", width: w.w + "px", height: w.h + "px" }], ms, "cubic-bezier(.3,.7,.2,1)");
+      let w = this.win(id), el = this.winEl(id);
+      Object.assign(w, to), await this.anim(el, [{ left: el.style.left, top: el.style.top, width: el.style.width, height: el.style.height }, { left: w.x + "px", top: w.y + "px", width: w.w + "px", height: w.h + "px" }], ms, "cubic-bezier(.3,.7,.2,1)");
     }
     async notify(n) {
-      const over = this.ios ? this.host.querySelector(".sk-phone-os") : this.host.querySelector(".sk-over");
-      const wrap = document.createElement("div");
+      let over = this.ios ? this.host.querySelector(".sk-phone-os") : this.host.querySelector(".sk-over"), wrap = document.createElement("div");
       wrap.innerHTML = this.ios ? banner(n) : notification(n);
-      const el = wrap.firstElementChild;
-      over.querySelectorAll(".mac-nt,.ios-nt").forEach((o) => o.remove());
-      over.appendChild(el);
-      const hidden = this.ios ? "translateY(-130%)" : "translateX(120%)", shown = this.ios ? "translateY(0)" : "translateX(0)";
-      await this.anim(el, [{ transform: hidden, opacity: 0 }, { transform: shown, opacity: 1 }], 420, "cubic-bezier(.2,.9,.25,1)");
-      if (!n.stay) this.background(el, [{ opacity: 1 }, { opacity: 0 }], 300, { delay: n.ms ?? 4e3, onEnd: () => el.remove() });
+      let el = wrap.firstElementChild;
+      over.querySelectorAll(".mac-nt,.ios-nt").forEach((o) => o.remove()), over.appendChild(el);
+      let hidden = this.ios ? "translateY(-130%)" : "translateX(120%)", shown = this.ios ? "translateY(0)" : "translateX(0)";
+      await this.anim(el, [{ transform: hidden, opacity: 0 }, { transform: shown, opacity: 1 }], 420, "cubic-bezier(.2,.9,.25,1)"), n.stay || this.background(el, [{ opacity: 1 }, { opacity: 0 }], 300, { delay: n.ms ?? 4e3, onEnd: () => el.remove() });
     }
     async scroll(target2, by, ms = 700) {
-      const el = this.find(target2);
-      const to = by === "bottom" ? el.scrollHeight : by === "top" ? 0 : el.scrollTop + by;
-      const from = el.scrollTop;
+      let el = this.find(target2), to = by === "bottom" ? el.scrollHeight : by === "top" ? 0 : el.scrollTop + by, from = el.scrollTop;
       await this.tween(ms, (k) => {
         el.scrollTop = from + (to - from) * k;
       });
@@ -683,153 +506,98 @@ var ScreenKit = (() => {
     // ---------- seek mode ----------
     /** Use a flow for seeking: seek(t) and timing() replay it on a virtual clock. */
     setFlow(flow) {
-      this.flow = flow;
-      this._timing = null;
-      this._timingP = null;
-      this._done = void 0;
-      this.seekMode = true;
-      return this;
+      return this.flow = flow, this._timing = null, this._timingP = null, this._done = void 0, this.seekMode = !0, this;
     }
     /** Run the whole flow on the virtual clock. Returns {duration (s), steps:[{i, start, end}] (s)}. Cached. */
     timing() {
       return this._timingP ??= this.locked(async () => {
-        const steps = this.flow.flow || [], marks = [];
-        await this.virtual(Infinity, (i) => {
-          if (marks.length) marks[marks.length - 1].end = this.vc.now / 1e3;
-          marks.push({ i, start: this.vc.now / 1e3 });
-        });
-        this._done = void 0;
-        return this.timingResult(steps, marks);
+        let steps = this.flow.flow || [], marks = [];
+        return await this.virtual(1 / 0, (i) => {
+          marks.length && (marks[marks.length - 1].end = this.vc.now / 1e3), marks.push({ i, start: this.vc.now / 1e3 });
+        }), this._done = void 0, this.timingResult(steps, marks);
       });
     }
     /** Run fn after every earlier timing/seek job (one virtual clock at a time). */
     locked(fn) {
-      const p = (this._lock || Promise.resolve()).then(fn, fn);
-      this._lock = p.catch(() => {
-      });
-      return p;
+      let p = (this._lock || Promise.resolve()).then(fn, fn);
+      return this._lock = p.catch(() => {
+      }), p;
     }
     timingResult(steps, marks) {
-      const duration = this.lastVirtualNow / 1e3;
-      if (marks.length) marks[marks.length - 1].end = duration;
-      return this._timing = { duration, steps: marks.map((m) => ({ ...m, step: steps[m.i] })) };
+      let duration = this.lastVirtualNow / 1e3;
+      return marks.length && (marks[marks.length - 1].end = duration), this._timing = { duration, steps: marks.map((m) => ({ ...m, step: steps[m.i] })) };
     }
     /** Draw the exact frame at t seconds. Calls made while a seek runs are coalesced (the last t wins). */
     seek(t) {
-      this._want = t;
-      if (!this._seeking) {
-        this._seeking = this.locked(async () => {
-          try {
-            while (this._done !== this._want) {
-              const want = this._want;
-              await this.virtual(want * 1e3);
-              this._done = want;
-            }
-          } finally {
-            this._seeking = null;
+      return this._want = t, this._seeking || (this._seeking = this.locked(async () => {
+        try {
+          for (; this._done !== this._want; ) {
+            let want = this._want;
+            await this.virtual(want * 1e3), this._done = want;
           }
-        });
-      }
-      return this._seeking;
+        } finally {
+          this._seeking = null;
+        }
+      })), this._seeking;
     }
     async virtual(deadline, onStep) {
-      const speed = this.speed;
-      this.speed = 1;
-      this.stage.classList.add("sk-seek");
-      this.load(this.flow);
-      const vc = this.vc = { now: 0, deadline, bg: [] };
+      let speed = this.speed;
+      this.speed = 1, this.stage.classList.add("sk-seek"), this.load(this.flow);
+      let vc = this.vc = { now: 0, deadline, bg: [] };
       try {
         await this.play(this.flow.flow || [], { onStep });
       } catch (e) {
-        if (!isHalt(e)) {
-          this.vc = null;
-          this.speed = speed;
-          throw e;
-        }
+        if (!isHalt(e))
+          throw this.vc = null, this.speed = speed, e;
       }
       if (this.vc !== vc) return;
       this.syncBackground();
-      const t = vc.now;
-      this.lastVirtualNow = t;
-      this.vc = null;
-      this.speed = speed;
-      for (const a of this.host.getAnimations({ subtree: true })) {
-        a.pause();
-        a.currentTime = t;
-      }
-      if (Number.isFinite(deadline)) {
-        window.__skSeeked = deadline / 1e3;
-        this.host.dispatchEvent(new CustomEvent("sk-seeked", { detail: { time: deadline / 1e3 } }));
-      }
+      let t = vc.now;
+      this.lastVirtualNow = t, this.vc = null, this.speed = speed;
+      for (let a of this.host.getAnimations({ subtree: !0 }))
+        a.pause(), a.currentTime = t;
+      Number.isFinite(deadline) && (window.__skSeeked = deadline / 1e3, this.host.dispatchEvent(new CustomEvent("sk-seeked", { detail: { time: deadline / 1e3 } })));
     }
     // ---------- flow player ----------
     /** Run steps. `until`: run steps [0,until) instantly (fast-forward) then stop if `stopAt` reached. */
     async play(steps, { instantUntil = 0, stopAt = steps.length, onStep } = {}) {
-      if (!this.vc) this.stage.classList.remove("sk-seek");
-      const run = this.run;
+      this.vc || this.stage.classList.remove("sk-seek");
+      let run = this.run;
       for (let i = 0; i < Math.min(stopAt, steps.length); i++) {
-        if (run !== this.run) return false;
-        this.instant = i < instantUntil;
-        onStep?.(i, steps[i]);
+        if (run !== this.run) return !1;
+        this.instant = i < instantUntil, onStep?.(i, steps[i]);
         try {
           await this.step(steps[i]);
         } catch (e) {
           if (isHalt(e)) throw e;
-          this.instant = false;
-          if (run !== this.run) return false;
+          if (this.instant = !1, run !== this.run) return !1;
           throw new Error(`Step ${i + 1} ${JSON.stringify(steps[i])}: ${e.message}`);
         }
       }
-      this.instant = false;
-      this.placeCursor();
-      return true;
+      return this.instant = !1, this.placeCursor(), !0;
     }
     async step(s) {
-      if (typeof s === "number") return this.sleep(s);
-      if ("wait" in s) await this.sleep(s.wait);
-      else if ("move" in s) await this.moveCursor(s.move, s.ms ?? 650, s.at);
-      else if ("click" in s) {
-        await this.moveCursor(s.click, s.ms ?? 650, s.at);
-        await this.clickFx();
-      } else if ("type" in s) await this.type(s.type, s.text, s);
-      else if ("press" in s) await this.sleep(s.ms ?? 180);
-      else if ("scroll" in s) await this.scroll(s.scroll, s.by ?? "bottom", s.ms);
-      else if ("focus" in s) this.focus(s.focus);
-      else if ("open" in s) await this.open(s.open, s.ms);
-      else if ("close" in s) await this.close(s.close, s.ms);
-      else if ("moveWindow" in s) await this.moveWindow(s.moveWindow, s.to, s.ms);
-      else if ("notify" in s) await this.notify(s.notify);
-      else if ("camera" in s) await this.camera(s.camera === "reset" ? { reset: true, ms: s.ms } : { ...s.camera });
-      else if ("cursor" in s) {
-        this.cursor.style.display = s.cursor === "hide" ? "none" : "";
-      } else if ("background" in s) {
-        this.scene.background = s.background;
-        this.renderBg();
-      }
-      if (s.set) {
-        for (const [id, data] of Object.entries(s.set)) {
-          const w = this.win(id);
-          merge(w.data, data);
-          this.paintWin(w);
+      if (typeof s == "number") return this.sleep(s);
+      if ("wait" in s ? await this.sleep(s.wait) : "move" in s ? await this.moveCursor(s.move, s.ms ?? 650, s.at) : "click" in s ? (await this.moveCursor(s.click, s.ms ?? 650, s.at), await this.clickFx()) : "type" in s ? await this.type(s.type, s.text, s) : "press" in s ? await this.sleep(s.ms ?? 180) : "scroll" in s ? await this.scroll(s.scroll, s.by ?? "bottom", s.ms) : "focus" in s ? this.focus(s.focus) : "open" in s ? await this.open(s.open, s.ms) : "close" in s ? await this.close(s.close, s.ms) : "moveWindow" in s ? await this.moveWindow(s.moveWindow, s.to, s.ms) : "notify" in s ? await this.notify(s.notify) : "camera" in s ? await this.camera(s.camera === "reset" ? { reset: !0, ms: s.ms } : { ...s.camera }) : "cursor" in s ? this.cursor.style.display = s.cursor === "hide" ? "none" : "" : "background" in s && (this.scene.background = s.background, this.renderBg()), s.set) {
+        for (let [id, data] of Object.entries(s.set)) {
+          let w = this.win(id);
+          merge(w.data, data), this.paintWin(w);
         }
         this.renderOS();
       }
-      if (s.do) await this.doAction(s.do, s.args || {});
-      if (s.after) await this.sleep(s.after);
+      s.do && await this.doAction(s.do, s.args || {}), s.after && await this.sleep(s.after);
     }
-  };
-  var CURSOR = `<i class="sk-touch"></i><svg width="30" height="36" viewBox="0 0 30 36"><path d="M3 2.5v26.2l6.6-6.3 4.3 10.1 4.4-1.9-4.2-9.9h9.2z" fill="#000" stroke="#fff" stroke-width="2" stroke-linejoin="round"/></svg>`;
+  }, CURSOR = '<i class="sk-touch"></i><svg width="30" height="36" viewBox="0 0 30 36"><path d="M3 2.5v26.2l6.6-6.3 4.3 10.1 4.4-1.9-4.2-9.9h9.2z" fill="#000" stroke="#fff" stroke-width="2" stroke-linejoin="round"/></svg>';
 
   // src/platforms/claude-desktop.js
-  var NAV = [["new", "plus", "New"], ["search", "search", "Search"], ["projects", "folder", "Projects", "Beta"], ["artifacts", "box", "Artifacts"], ["scheduled", "clock", "Scheduled"], ["customize", "sliders", "Customize"], ["more", "chevd", "More"]];
-  var defaults = {
+  var NAV = [["new", "plus", "New"], ["search", "search", "Search"], ["projects", "folder", "Projects", "Beta"], ["artifacts", "box", "Artifacts"], ["scheduled", "clock", "Scheduled"], ["customize", "sliders", "Customize"], ["more", "chevd", "More"]], defaults = {
     screen: "session",
     // session | scheduled
     tab: "code",
     // code | chat (top-left switch)
     title: "Add retry logic to the sync job",
     folders: [
-      { name: "demo-app", sessions: [{ title: "Add retry logic to the sync job", active: true }, { title: "Refactor invoice export", status: "unread" }, { title: "Dark mode for settings" }] },
+      { name: "demo-app", sessions: [{ title: "Add retry logic to the sync job", active: !0 }, { title: "Refactor invoice export", status: "unread" }, { title: "Dark mode for settings" }] },
       { name: "studio-pipeline", sessions: [{ title: "Weekly changelog draft" }, { title: "Investigate slow search" }] }
     ],
     messages: [],
@@ -838,26 +606,23 @@ var ScreenKit = (() => {
     model: "Opus 5.5",
     effort: "Medium",
     mode: "Auto",
-    working: false,
+    working: !1,
     workingLabel: "Working\u2026",
-    needsInput: false,
+    needsInput: !1,
     diff: null,
     tasks: [
-      { name: "Morning inbox triage", prompt: "Summarise new issues and label them", when: "Weekdays at 08:00", on: true },
-      { name: "Weekly dependency check", prompt: "Open a PR for safe upgrades", when: "Mondays at 09:30", on: true }
+      { name: "Morning inbox triage", prompt: "Summarise new issues and label them", when: "Weekdays at 08:00", on: !0 },
+      { name: "Weekly dependency check", prompt: "Open a PR for safe upgrades", when: "Mondays at 09:30", on: !0 }
     ],
     form: null,
     // {name, prompt, freq, time, folder} shows the New task sheet
     user: { name: "Alex Morgan", plan: "Max plan" },
-    updateAvailable: false
+    updateAvailable: !1
   };
   function sidebar(d) {
-    const nav2 = NAV.map(([k, i, label, badge2]) => `<div class="cd-nav${d.screen === k ? " on" : ""}" data-sk="nav.${k}">${ic(i, { s: 15 })}<span>${label}</span>${badge2 ? `<em>${badge2}</em>` : ""}</div>`).join("");
-    let n = 0;
-    const folders = d.folders.map((f) => `<div class="cd-fold" data-sk="folder.${esc(f.name)}">${esc(f.name)} ${ic("chevd", { s: 12 })}</div>` + f.sessions.map((s) => {
-      const i = n++;
-      const on = s.active && d.screen === "session";
-      return `<div class="cd-sess${on ? " on" : ""}" data-sk="session.${i}"><span>${esc(s.title)}</span>${s.status === "unread" ? '<i class="dot"></i>' : s.status === "running" ? '<i class="spin"></i>' : s.status === "input" ? '<i class="dot amber"></i>' : ""}</div>`;
+    let nav2 = NAV.map(([k, i, label, badge2]) => `<div class="cd-nav${d.screen === k ? " on" : ""}" data-sk="nav.${k}">${ic(i, { s: 15 })}<span>${label}</span>${badge2 ? `<em>${badge2}</em>` : ""}</div>`).join(""), n = 0, folders = d.folders.map((f) => `<div class="cd-fold" data-sk="folder.${esc(f.name)}">${esc(f.name)} ${ic("chevd", { s: 12 })}</div>` + f.sessions.map((s) => {
+      let i = n++;
+      return `<div class="cd-sess${s.active && d.screen === "session" ? " on" : ""}" data-sk="session.${i}"><span>${esc(s.title)}</span>${s.status === "unread" ? '<i class="dot"></i>' : s.status === "running" ? '<i class="spin"></i>' : s.status === "input" ? '<i class="dot amber"></i>' : ""}</div>`;
     }).join("")).join("");
     return `<aside class="cd-side">
     <div class="cd-tb">${lights()}<span class="cd-tbi">${ic("menu", { s: 15 })}${ic("side", { s: 15 })}${ic("back", { s: 15 })}<span class="dim">${ic("fwd", { s: 15 })}</span></span>
@@ -869,10 +634,7 @@ var ScreenKit = (() => {
   </aside>`;
   }
   function message(m, i) {
-    if (m.role === "user") return `<div class="cd-user-msg" data-sk="msg.${i}">${esc(m.text)}</div>`;
-    if (m.role === "tool") return `<div class="cd-tool" data-sk="msg.${i}">${esc(m.text)}${m.add != null ? ` <b class="g">+${m.add}</b>` : ""}${m.del != null ? ` <b class="r">\u2212${m.del}</b>` : ""} ${ic("chevr", { s: 12 })}</div>`;
-    if (m.role === "question") return `<div class="cd-q" data-sk="msg.${i}"><div class="qt">${esc(m.text)}</div>${(m.options || []).map((o, j) => `<div class="qo${m.selected === j ? " on" : ""}" data-sk="option.${j}"><i></i><div><b>${esc(o.label)}</b>${o.sub ? `<small>${esc(o.sub)}</small>` : ""}</div></div>`).join("")}<div class="qf"><span>Skip</span><span class="sub" data-sk="submit">Submit</span></div></div>`;
-    return `<div class="cd-ai" data-sk="msg.${i}">${md(m.text)}</div>`;
+    return m.role === "user" ? `<div class="cd-user-msg" data-sk="msg.${i}">${esc(m.text)}</div>` : m.role === "tool" ? `<div class="cd-tool" data-sk="msg.${i}">${esc(m.text)}${m.add != null ? ` <b class="g">+${m.add}</b>` : ""}${m.del != null ? ` <b class="r">\u2212${m.del}</b>` : ""} ${ic("chevr", { s: 12 })}</div>` : m.role === "question" ? `<div class="cd-q" data-sk="msg.${i}"><div class="qt">${esc(m.text)}</div>${(m.options || []).map((o, j) => `<div class="qo${m.selected === j ? " on" : ""}" data-sk="option.${j}"><i></i><div><b>${esc(o.label)}</b>${o.sub ? `<small>${esc(o.sub)}</small>` : ""}</div></div>`).join("")}<div class="qf"><span>Skip</span><span class="sub" data-sk="submit">Submit</span></div></div>` : `<div class="cd-ai" data-sk="msg.${i}">${md(m.text)}</div>`;
   }
   function session(d) {
     return `<div class="cd-chat" data-sk="chat" data-sk-scroll="bottom"><div class="cd-col">${d.messages.map(message).join("")}
@@ -886,9 +648,7 @@ var ScreenKit = (() => {
     </div>`;
   }
   function scheduled(d) {
-    const tasks = d.tasks.map((t, i) => `<div class="cd-task" data-sk="task.${i}"><div class="n"><b>${esc(t.name)}</b><small>${esc(t.prompt)}</small></div><div class="nx">${ic("clock", { s: 13 })}${esc(t.when)}</div><div class="cd-tog${t.on ? "" : " off"}" data-sk="task.${i}.toggle"></div></div>`).join("");
-    const f = d.form;
-    const sheet = f ? `<div class="cd-sheet-bg"><div class="cd-sheet" data-sk="form"><h2>New scheduled task</h2>
+    let tasks = d.tasks.map((t, i) => `<div class="cd-task" data-sk="task.${i}"><div class="n"><b>${esc(t.name)}</b><small>${esc(t.prompt)}</small></div><div class="nx">${ic("clock", { s: 13 })}${esc(t.when)}</div><div class="cd-tog${t.on ? "" : " off"}" data-sk="task.${i}.toggle"></div></div>`).join(""), f = d.form, sheet = f ? `<div class="cd-sheet-bg"><div class="cd-sheet" data-sk="form"><h2>New scheduled task</h2>
       <label>Name</label><div class="cd-field" data-sk="form.name" data-sk-bind="form.name" data-placeholder="e.g. Morning inbox triage">${esc(f.name || "")}</div>
       <label>Prompt</label><div class="cd-field tall" data-sk="form.prompt" data-sk-bind="form.prompt" data-placeholder="What should Claude do each time?">${esc(f.prompt || "")}</div>
       <div class="cd-two"><div><label>Repeats</label><div class="cd-field sel" data-sk="form.freq">${esc(f.freq || "Every weekday")} ${ic("chevd", { s: 12 })}</div></div><div><label>Time</label><div class="cd-field sel" data-sk="form.time">${esc(f.time || "08:00")} ${ic("chevd", { s: 12 })}</div></div></div>
@@ -897,71 +657,50 @@ var ScreenKit = (() => {
     return `<div class="cd-sched"><div class="cd-sched-h"><div><h1>Scheduled</h1><p>Run a prompt on a schedule while the app is open.</p></div><span class="cd-sbtn" data-sk="task.new">${ic("plus", { s: 14 })}New task</span></div>${tasks || '<div class="cd-empty">No scheduled tasks yet.</div>'}</div>${sheet}`;
   }
   function render(d) {
-    const top2 = d.screen === "session" ? `<div class="cd-top"><span class="cd-ttl" data-sk="title">${esc(d.title)} ${ic("chevd", { s: 12 })}</span><span class="cd-topi">${ic("terminal", { s: 15 })}${ic("globe", { s: 15 })}${ic("folder", { s: 15 })}${ic("dots", { s: 15 })}</span></div>` : '<div class="cd-top"></div>';
+    let top2 = d.screen === "session" ? `<div class="cd-top"><span class="cd-ttl" data-sk="title">${esc(d.title)} ${ic("chevd", { s: 12 })}</span><span class="cd-topi">${ic("terminal", { s: 15 })}${ic("globe", { s: 15 })}${ic("folder", { s: 15 })}${ic("dots", { s: 15 })}</span></div>` : '<div class="cd-top"></div>';
     return `<div class="cd">${sidebar(d)}<main class="cd-main">${top2}${d.screen === "scheduled" ? scheduled(d) : session(d)}</main></div>`;
   }
   var actions = {
     /** Move the typed draft into the chat as your message. */
     async send(ctx) {
-      const d = ctx.data;
-      if (!d.draft) return;
-      d.messages.push({ role: "user", text: d.draft });
-      d.draft = "";
-      d.working = true;
-      ctx.rerender();
+      let d = ctx.data;
+      d.draft && (d.messages.push({ role: "user", text: d.draft }), d.draft = "", d.working = !0, ctx.rerender());
     },
     /** Stream an assistant reply word by word. args: {text, wps (words/sec, default 14), done (stop working state, default true)} */
-    async reply(ctx, { text = "", wps = 14, done = true }) {
-      const d = ctx.data;
-      d.working = true;
-      const msg = { role: "assistant", text: "" };
+    async reply(ctx, { text = "", wps = 14, done = !0 }) {
+      let d = ctx.data;
+      d.working = !0;
+      let msg = { role: "assistant", text: "" };
       d.messages.push(msg);
-      const words = text.split(/(\s+)/);
-      for (let i = 0; i < words.length; i++) {
-        msg.text += words[i];
-        if (!ctx.instant && i % 2 === 0) {
-          ctx.rerender();
-          await ctx.sleep(1e3 / wps);
-        }
-      }
-      if (done) d.working = false;
-      ctx.rerender();
+      let words = text.split(/(\s+)/);
+      for (let i = 0; i < words.length; i++)
+        msg.text += words[i], !ctx.instant && i % 2 === 0 && (ctx.rerender(), await ctx.sleep(1e3 / wps));
+      done && (d.working = !1), ctx.rerender();
     },
     /** Add a tool row like "Read and edited job.ts +6 −1". args: {text, add, del} */
     async tool(ctx, { text, add, del }) {
-      ctx.data.messages.push({ role: "tool", text, add, del });
-      ctx.rerender();
+      ctx.data.messages.push({ role: "tool", text, add, del }), ctx.rerender();
     },
-    async working(ctx, { on = true, label }) {
-      ctx.data.working = on;
-      if (label) ctx.data.workingLabel = label;
-      ctx.rerender();
+    async working(ctx, { on = !0, label }) {
+      ctx.data.working = on, label && (ctx.data.workingLabel = label), ctx.rerender();
     },
     async screen(ctx, { screen }) {
-      ctx.data.screen = screen;
-      ctx.rerender();
+      ctx.data.screen = screen, ctx.rerender();
     },
     async newTask(ctx, form = {}) {
-      ctx.data.form = { name: "", prompt: "", freq: "Every weekday", time: "08:00", ...form };
-      ctx.rerender();
+      ctx.data.form = { name: "", prompt: "", freq: "Every weekday", time: "08:00", ...form }, ctx.rerender();
     },
     async saveTask(ctx) {
-      const f = ctx.data.form;
-      if (!f) return;
-      ctx.data.tasks.push({ name: f.name || "Untitled task", prompt: f.prompt, when: `${f.freq} at ${f.time}`, on: true });
-      ctx.data.form = null;
-      ctx.rerender();
+      let f = ctx.data.form;
+      f && (ctx.data.tasks.push({ name: f.name || "Untitled task", prompt: f.prompt, when: `${f.freq} at ${f.time}`, on: !0 }), ctx.data.form = null, ctx.rerender());
     },
     async cancelTask(ctx) {
-      ctx.data.form = null;
-      ctx.rerender();
+      ctx.data.form = null, ctx.rerender();
     },
     async set(ctx, args) {
-      Object.assign(ctx.data, args);
-      ctx.rerender();
+      Object.assign(ctx.data, args), ctx.rerender();
     }
-  };
-  var screens = {
+  }, screens = {
     session: {
       status: "matched",
       reference: "reference/claude-desktop/README.md",
@@ -982,13 +721,10 @@ var ScreenKit = (() => {
     },
     "scheduled-new": { status: "inferred", reference: null, note: "New task sheet, inferred.", example: { screen: "scheduled", form: { name: "Morning brief", prompt: "Summarise my calendar and unread email", freq: "Every weekday", time: "08:00" } } }
   };
-  registerApp("claude-desktop", { label: "Claude", dockIcon: "claude", menus: ["File", "Edit", "View", "Window", "Help"], defaults, render, actions, screens, flat: false });
+  registerApp("claude-desktop", { label: "Claude", dockIcon: "claude", menus: ["File", "Edit", "View", "Window", "Help"], defaults, render, actions, screens, flat: !1 });
 
   // src/platforms/whatsapp-desktop.js
-  var COLORS = ["#25d366", "#53bdeb", "#ffb02e", "#ff6f61", "#a78bfa", "#06cf9c", "#f472b6"];
-  var avatar = (name, color, size = 48) => `<span class="wa-av" style="width:${size}px;height:${size}px;font-size:${Math.round(size * 0.4)}px;background:${color || COLORS[[...String(name)].reduce((a, c) => a + c.charCodeAt(0), 0) % COLORS.length]}">${esc(initials(name))}</span>`;
-  var TICK = (state) => `<svg class="wa-tick ${state}" viewBox="0 0 16 11" width="16" height="11">${state === "sent" ? '<path d="M11.1.7L4.9 7.1 2.8 5.4l-.9 1 3 2.4 7.1-7.2z"/>' : '<path d="M11.1.7L4.9 7.1 2.8 5.4l-.9 1 3 2.4 7.1-7.2zM15.1.7L8.9 7.1l-.6-.5-.8.9 1.4 1.2 7.1-7.2z"/>'}</svg>`;
-  var defaults2 = {
+  var COLORS = ["#25d366", "#53bdeb", "#ffb02e", "#ff6f61", "#a78bfa", "#06cf9c", "#f472b6"], avatar = (name, color, size = 48) => `<span class="wa-av" style="width:${size}px;height:${size}px;font-size:${Math.round(size * 0.4)}px;background:${color || COLORS[[...String(name)].reduce((a, c) => a + c.charCodeAt(0), 0) % COLORS.length]}">${esc(initials(name))}</span>`, TICK = (state) => `<svg class="wa-tick ${state}" viewBox="0 0 16 11" width="16" height="11">${state === "sent" ? '<path d="M11.1.7L4.9 7.1 2.8 5.4l-.9 1 3 2.4 7.1-7.2z"/>' : '<path d="M11.1.7L4.9 7.1 2.8 5.4l-.9 1 3 2.4 7.1-7.2zM15.1.7L8.9 7.1l-.6-.5-.8.9 1.4 1.2 7.1-7.2z"/>'}</svg>`, defaults2 = {
     theme: "dark",
     contact: { name: "Sherpa", status: "online" },
     chats: [
@@ -998,7 +734,7 @@ var ScreenKit = (() => {
     ],
     messages: [],
     draft: "",
-    typing: false,
+    typing: !1,
     day: "TODAY",
     clock: "09:41"
   };
@@ -1006,62 +742,38 @@ var ScreenKit = (() => {
     return `<div class="wa-row${active ? " on" : ""}" data-sk="chat.${esc(c.name)}">${avatar(c.name, c.color)}<div class="wa-rt"><div class="r1"><b>${esc(c.name)}</b><span class="${c.unread ? "g" : ""}">${esc(c.time || "")}</span></div><div class="r2"><span>${c.ticks ? TICK(c.ticks) : ""}${esc(c.last || "")}</span>${c.unread ? `<em>${c.unread}</em>` : ""}</div></div></div>`;
   }
   function bubble(m, i) {
-    const me = m.from === "me";
+    let me = m.from === "me";
     return `<div class="wa-b ${me ? "out" : "in"}" data-sk="msg.${i}"><span class="tx">${esc(m.text).replace(/\n/g, "<br>")}</span><span class="mt">${esc(m.time || "")}${me ? TICK(m.ticks || "read") : ""}</span></div>`;
   }
   function render2(d) {
-    const c = d.contact;
-    const last = d.messages[d.messages.length - 1];
-    const current = { name: c.name, color: c.color, last: d.typing ? "typing\u2026" : last ? last.text : "", time: last?.time || d.clock, ticks: !d.typing && last?.from === "me" ? last.ticks || "read" : null };
-    const rail2 = `<div class="wa-rail">${lights()}<span class="ri on" data-sk="rail.chats">${ic("chat", { s: 20 })}</span><span class="ri" data-sk="rail.calls">${ic("phone", { s: 19 })}</span><span class="ri" data-sk="rail.status">${ic("globe", { s: 19 })}</span><span class="sp"></span><span class="ri" data-sk="rail.settings">${ic("gear", { s: 19 })}</span>${avatar("You", "#6b7c85", 30)}</div>`;
-    const list = `<div class="wa-list"><div class="wa-lh"><b>Chats</b><span>${ic("edit", { s: 17 })}${ic("filter", { s: 17 })}</span></div>
+    let c = d.contact, last = d.messages[d.messages.length - 1], current = { name: c.name, color: c.color, last: d.typing ? "typing\u2026" : last ? last.text : "", time: last?.time || d.clock, ticks: !d.typing && last?.from === "me" ? last.ticks || "read" : null }, rail2 = `<div class="wa-rail">${lights()}<span class="ri on" data-sk="rail.chats">${ic("chat", { s: 20 })}</span><span class="ri" data-sk="rail.calls">${ic("phone", { s: 19 })}</span><span class="ri" data-sk="rail.status">${ic("globe", { s: 19 })}</span><span class="sp"></span><span class="ri" data-sk="rail.settings">${ic("gear", { s: 19 })}</span>${avatar("You", "#6b7c85", 30)}</div>`, list = `<div class="wa-list"><div class="wa-lh"><b>Chats</b><span>${ic("edit", { s: 17 })}${ic("filter", { s: 17 })}</span></div>
     <div class="wa-search" data-sk="search">${ic("search", { s: 15 })}<span>Search or start a new chat</span></div>
     <div class="wa-chips"><span class="on">All</span><span>Unread</span><span>Favourites</span><span>Groups</span></div>
-    <div class="wa-rows">${chatRow(current, true)}${d.chats.map((x) => chatRow(x)).join("")}</div></div>`;
-    const conv = `<div class="wa-conv"><div class="wa-ch" data-sk="header">${avatar(c.name, c.color, 40)}<div class="nm"><b>${esc(c.name)}</b><small data-sk="status">${d.typing ? "typing\u2026" : esc(c.status || "")}</small></div><span class="ic3">${ic("video", { s: 19 })}${ic("phone", { s: 17 })}${ic("search", { s: 17 })}</span></div>
+    <div class="wa-rows">${chatRow(current, !0)}${d.chats.map((x) => chatRow(x)).join("")}</div></div>`, conv = `<div class="wa-conv"><div class="wa-ch" data-sk="header">${avatar(c.name, c.color, 40)}<div class="nm"><b>${esc(c.name)}</b><small data-sk="status">${d.typing ? "typing\u2026" : esc(c.status || "")}</small></div><span class="ic3">${ic("video", { s: 19 })}${ic("phone", { s: 17 })}${ic("search", { s: 17 })}</span></div>
     <div class="wa-msgs" data-sk="messages" data-sk-scroll="bottom">${d.day ? `<div class="wa-day">${esc(d.day)}</div>` : ""}${d.messages.map(bubble).join("")}${d.typing ? '<div class="wa-b in wa-typing"><i></i><i></i><i></i></div>' : ""}</div>
     <div class="wa-in"><span class="ri" data-sk="attach">${ic("plus", { s: 20 })}</span><div class="wa-box"><span class="em">${ic("smile", { s: 19 })}</span><div class="wa-input" data-sk="input" data-sk-bind="draft" data-placeholder="Type a message">${esc(d.draft)}</div></div><span class="ri send" data-sk="send">${d.draft ? ic("send", { s: 18 }) : ic("mic", { s: 19 })}</span></div></div>`;
     return `<div class="wa ${d.theme === "light" ? "light" : ""}">${rail2}${list}${conv}</div>`;
   }
-  var now = (d) => d.clock;
-  var actions2 = {
+  var now = (d) => d.clock, actions2 = {
     /** Send the typed draft. Ticks go sent → delivered → read. */
-    async send(ctx, { read = true } = {}) {
-      const d = ctx.data;
+    async send(ctx, { read = !0 } = {}) {
+      let d = ctx.data;
       if (!d.draft) return;
-      const m = { from: "me", text: d.draft, time: now(d), ticks: "sent" };
-      d.messages.push(m);
-      d.draft = "";
-      ctx.rerender();
-      await ctx.sleep(500);
-      m.ticks = "delivered";
-      ctx.rerender();
-      if (read) {
-        await ctx.sleep(700);
-        m.ticks = "read";
-        ctx.rerender();
-      }
+      let m = { from: "me", text: d.draft, time: now(d), ticks: "sent" };
+      d.messages.push(m), d.draft = "", ctx.rerender(), await ctx.sleep(500), m.ticks = "delivered", ctx.rerender(), read && (await ctx.sleep(700), m.ticks = "read", ctx.rerender());
     },
     /** Incoming message, with "typing…" first. args: {text, typingMs=1200, time} */
     async receive(ctx, { text, typingMs = 1200, time }) {
-      const d = ctx.data;
-      d.typing = true;
-      ctx.rerender();
-      await ctx.sleep(typingMs);
-      d.typing = false;
-      d.messages.push({ from: "them", text, time: time || now(d) });
-      ctx.rerender();
+      let d = ctx.data;
+      d.typing = !0, ctx.rerender(), await ctx.sleep(typingMs), d.typing = !1, d.messages.push({ from: "them", text, time: time || now(d) }), ctx.rerender();
     },
-    async typing(ctx, { on = true }) {
-      ctx.data.typing = on;
-      ctx.rerender();
+    async typing(ctx, { on = !0 }) {
+      ctx.data.typing = on, ctx.rerender();
     },
     async set(ctx, args) {
-      Object.assign(ctx.data, args);
-      ctx.rerender();
+      Object.assign(ctx.data, args), ctx.rerender();
     }
-  };
-  var screens2 = {
+  }, screens2 = {
     chat: {
       status: "partial",
       reference: null,
@@ -1075,82 +787,61 @@ var ScreenKit = (() => {
   registerApp("whatsapp-desktop", { label: "WhatsApp", dockIcon: "whatsapp", menus: ["File", "Edit", "View", "Chat", "Window", "Help"], defaults: defaults2, render: render2, actions: actions2, screens: screens2 });
 
   // src/platforms/chrome.js
-  var INIT2 = /* @__PURE__ */ new WeakSet();
-  var defaults3 = {
+  var INIT2 = /* @__PURE__ */ new WeakSet(), defaults3 = {
     theme: "light",
     // light | dark
     tabs: [{ title: "New Tab" }],
     active: 0,
     url: "",
-    bookmarks: false,
+    bookmarks: !1,
     page: { color: "#ffffff" },
     // {image:"assets/..png", scrollY} | {html:"..."} | {app:"whatsapp-desktop", data:{...}} | {color}
     profile: "A"
   };
   function favicon(t) {
     if (t.favicon) return `<img src="${esc(t.favicon)}" width="16" height="16" alt="">`;
-    const ch = (t.title || "?").trim()[0] || "?";
+    let ch = (t.title || "?").trim()[0] || "?";
     return `<span class="cr-fav" style="background:${esc(t.color || "#8ab4f8")}">${esc(ch.toUpperCase())}</span>`;
   }
   function page(p, ctx) {
     if (!p) return "";
     if (p.app && ctx.apps[p.app]) {
-      const a = ctx.apps[p.app];
-      if (!INIT2.has(p)) {
-        p.data = { ...JSON.parse(JSON.stringify(a.defaults || {})), ...p.data || {} };
-        INIT2.add(p);
-      }
-      const data = p.data;
-      return `<div class="cr-app" data-sk-root="page.data">${a.render(data, { ...ctx, embedded: true })}</div>`;
+      let a = ctx.apps[p.app];
+      INIT2.has(p) || (p.data = { ...JSON.parse(JSON.stringify(a.defaults || {})), ...p.data || {} }, INIT2.add(p));
+      let data = p.data;
+      return `<div class="cr-app" data-sk-root="page.data">${a.render(data, { ...ctx, embedded: !0 })}</div>`;
     }
-    if (p.image) return `<div class="cr-scroll" data-sk="page"><img src="${esc(p.image)}" alt="" style="width:100%;display:block"></div>`;
-    if (p.html) return `<div class="cr-scroll cr-html" data-sk="page">${p.html}</div>`;
-    return `<div class="cr-scroll" data-sk="page" style="background:${esc(p.color || "#fff")}"></div>`;
+    return p.image ? `<div class="cr-scroll" data-sk="page"><img src="${esc(p.image)}" alt="" style="width:100%;display:block"></div>` : p.html ? `<div class="cr-scroll cr-html" data-sk="page">${p.html}</div>` : `<div class="cr-scroll" data-sk="page" style="background:${esc(p.color || "#fff")}"></div>`;
   }
   function render3(d, ctx) {
-    const tabs = d.tabs.map((t, i) => `<div class="cr-tab${i === d.active ? " on" : ""}" data-sk="tab.${i}">${favicon(t)}<span class="cr-tt">${esc(t.title)}</span>${ic("x", { s: 12, w: 1.6 })}</div>`).join("");
-    const url = d.url.replace(/^https?:\/\//, "");
+    let tabs = d.tabs.map((t, i) => `<div class="cr-tab${i === d.active ? " on" : ""}" data-sk="tab.${i}">${favicon(t)}<span class="cr-tt">${esc(t.title)}</span>${ic("x", { s: 12, w: 1.6 })}</div>`).join(""), url = d.url.replace(/^https?:\/\//, "");
     return `<div class="cr ${d.theme === "dark" ? "dark" : ""}">
     <div class="cr-strip">${lights()}<div class="cr-tabs">${tabs}<span class="cr-new" data-sk="newtab">${ic("plus", { s: 15 })}</span></div><span class="cr-chev">${ic("chevd", { s: 14 })}</span></div>
     <div class="cr-bar"><span class="cr-nav">${ic("back", { s: 16 })}<span class="dim">${ic("fwd", { s: 16 })}</span>${ic("reload", { s: 16 })}</span>
       <div class="cr-omni" data-sk="omnibox">${url ? ic("sliders", { s: 14 }) : ic("search", { s: 14 })}<span class="cr-url" data-sk="url" data-sk-bind="url" data-placeholder="Search Google or type a URL">${esc(url)}</span>${ic("star", { s: 15 })}</div>
       <span class="cr-ext">${ic("ext", { s: 15 })}</span><span class="cr-prof">${esc(d.profile)}</span>${ic("vdots", { s: 16 })}</div>
-    ${d.bookmarks ? `<div class="cr-bm">${(d.bookmarks === true ? [] : d.bookmarks).map((b) => `<span>${esc(b)}</span>`).join("")}</div>` : ""}
+    ${d.bookmarks ? `<div class="cr-bm">${(d.bookmarks === !0 ? [] : d.bookmarks).map((b) => `<span>${esc(b)}</span>`).join("")}</div>` : ""}
     <div class="cr-page">${page(d.page, ctx)}</div></div>`;
   }
   var actions3 = {
     /** Go to a page. args: {url, title, page, favicon, color} */
     async navigate(ctx, { url, title, page: p, favicon: favicon2, color, loadMs = 500 }) {
-      const d = ctx.data;
+      let d = ctx.data;
       d.url = url ?? d.url;
-      const t = d.tabs[d.active];
-      if (title) t.title = title;
-      if (favicon2) t.favicon = favicon2;
-      if (color) t.color = color;
-      d.page = { color: "#fff" };
-      ctx.rerender();
-      await ctx.sleep(loadMs);
-      if (p) d.page = p;
-      ctx.rerender();
+      let t = d.tabs[d.active];
+      title && (t.title = title), favicon2 && (t.favicon = favicon2), color && (t.color = color), d.page = { color: "#fff" }, ctx.rerender(), await ctx.sleep(loadMs), p && (d.page = p), ctx.rerender();
     },
     async newTab(ctx, { title = "New Tab", ...rest } = {}) {
-      const d = ctx.data;
-      d.tabs.push({ title, ...rest });
-      d.active = d.tabs.length - 1;
-      d.url = "";
-      d.page = { color: "#fff" };
-      ctx.rerender();
+      let d = ctx.data;
+      d.tabs.push({ title, ...rest }), d.active = d.tabs.length - 1, d.url = "", d.page = { color: "#fff" }, ctx.rerender();
     },
     async tab(ctx, { index }) {
-      ctx.data.active = index;
-      ctx.rerender();
+      ctx.data.active = index, ctx.rerender();
     },
     async set(ctx, args) {
-      Object.assign(ctx.data, args);
-      ctx.rerender();
+      Object.assign(ctx.data, args), ctx.rerender();
     }
-  };
-  var screens3 = {
+  }, screens3 = {
     window: { status: "inferred", reference: null, note: 'Chrome 2024+ "refresh" look from memory. Send a screenshot of your Chrome (light and dark) to make it exact.', example: { tabs: [{ title: "Claude", color: "#d97757" }, { title: "Inbox (3)", color: "#ea4335" }], url: "https://claude.ai/new", page: { html: '<div style="padding:80px;font:600 40px Inter;color:#222">Any page: image, HTML or a ScreenKit app</div>' } } }
   };
   registerApp("chrome", {
@@ -1165,13 +856,10 @@ var ScreenKit = (() => {
   });
 
   // src/platforms/signal-desktop.js
-  var AV = [["#e3e3fe", "#3838f5"], ["#dde7fc", "#1251d3"], ["#d8e8f0", "#086da0"], ["#cde4cd", "#067906"], ["#eae0f8", "#661aff"], ["#f5e3fe", "#9f00f0"], ["#f6d8ec", "#b8057c"], ["#f5d7d7", "#be0404"], ["#fef5d0", "#836b01"], ["#eae6d5", "#7d6f40"]];
-  var hash = (s) => [...String(s)].reduce((a, c) => a * 31 + c.charCodeAt(0) >>> 0, 7);
-  var avatar2 = (name, size = 48) => {
-    const [bg, fg] = AV[hash(name) % AV.length];
+  var AV = [["#e3e3fe", "#3838f5"], ["#dde7fc", "#1251d3"], ["#d8e8f0", "#086da0"], ["#cde4cd", "#067906"], ["#eae0f8", "#661aff"], ["#f5e3fe", "#9f00f0"], ["#f6d8ec", "#b8057c"], ["#f5d7d7", "#be0404"], ["#fef5d0", "#836b01"], ["#eae6d5", "#7d6f40"]], hash = (s) => [...String(s)].reduce((a, c) => a * 31 + c.charCodeAt(0) >>> 0, 7), avatar2 = (name, size = 48) => {
+    let [bg, fg] = AV[hash(name) % AV.length];
     return `<span class="sg-av" style="width:${size}px;height:${size}px;font-size:${Math.round(size * 0.38)}px;background:${bg};color:${fg}">${esc(initials(name))}</span>`;
-  };
-  var S = {
+  }, S = {
     chats: '<path d="M12 3.5c-4.9 0-8.5 3.3-8.5 7.6 0 2.2 1 4.2 2.6 5.6l-.6 3.6 3.6-1.7c.9.3 1.9.4 2.9.4 4.9 0 8.5-3.3 8.5-7.6S16.9 3.5 12 3.5z"/>',
     phone: '<path d="M7.3 3.8l2 .1 1.3 4-1.9 1.4a10 10 0 0 0 5.9 5.9l1.4-1.9 4 1.3.1 2c0 1.2-1 2.2-2.2 2.2C10.6 18.8 5.2 13.4 5.2 6c0-1.2 1-2.2 2.1-2.2z"/>',
     stories: '<circle cx="12" cy="12" r="8.2" stroke-dasharray="3.4 2.1"/><circle cx="12" cy="12" r="4.2"/>',
@@ -1185,14 +873,10 @@ var ScreenKit = (() => {
     mic: '<rect x="9" y="3.5" width="6" height="10.5" rx="3"/><path d="M5.8 11.5a6.2 6.2 0 0 0 12.4 0M12 17.8v2.7"/>',
     send: '<path d="M12 18V6.5M6.8 11.5L12 6.3l5.2 5.2" stroke-width="2.2"/>',
     gear: '<circle cx="12" cy="12" r="3"/><path d="M12 3.2l1.6 2.3 2.7-.6.6 2.7 2.4 1.4-1.2 2.5 1.2 2.5-2.4 1.4-.6 2.7-2.7-.6L12 20.8l-1.6-2.3-2.7.6-.6-2.7-2.4-1.4L5.9 12 4.7 9.5l2.4-1.4.6-2.7 2.7.6z"/>'
-  };
-  var si = (n, s = 20, w = 1.6) => `<svg class="ic" width="${s}" height="${s}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="${w}" stroke-linecap="round" stroke-linejoin="round">${S[n] || ""}</svg>`;
+  }, si = (n, s = 20, w = 1.6) => `<svg class="ic" width="${s}" height="${s}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="${w}" stroke-linecap="round" stroke-linejoin="round">${S[n] || ""}</svg>`;
   function status(st) {
-    const ck = (cx) => `<path d="M${cx - 2.2} 6.1l1.5 1.5 2.9-3" fill="none" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/>`;
-    if (st === "sending") return '<svg class="sg-st" width="12" height="12" viewBox="0 0 12 12"><circle cx="6" cy="6" r="4.8" fill="none" stroke="currentColor" stroke-width="1.2" stroke-dasharray="2 1.6"/></svg>';
-    if (st === "sent") return `<svg class="sg-st" width="12" height="12" viewBox="0 0 12 12" stroke="currentColor"><circle cx="6" cy="6" r="4.8" fill="none" stroke-width="1.2"/>${ck(6)}</svg>`;
-    if (st === "delivered") return `<svg class="sg-st" width="19" height="12" viewBox="0 0 19 12" stroke="currentColor"><circle cx="6" cy="6" r="4.8" fill="none" stroke-width="1.2"/>${ck(6)}<path d="M11.4 1.7a4.8 4.8 0 1 1 0 8.6" fill="none" stroke-width="1.2"/>${ck(12.6)}</svg>`;
-    return `<svg class="sg-st read" width="19" height="12" viewBox="0 0 19 12"><circle cx="12.8" cy="6" r="5.2" fill="currentColor"/><circle cx="6" cy="6" r="6" fill="var(--knock)"/><circle cx="6" cy="6" r="5.2" fill="currentColor"/><path d="M3.8 6.1l1.5 1.5 2.9-3" fill="none" stroke="var(--knock)" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/><path d="M15.4 4.6l-2.6 2.8" fill="none" stroke="var(--knock)" stroke-width="1.3" stroke-linecap="round"/></svg>`;
+    let ck = (cx) => `<path d="M${cx - 2.2} 6.1l1.5 1.5 2.9-3" fill="none" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/>`;
+    return st === "sending" ? '<svg class="sg-st" width="12" height="12" viewBox="0 0 12 12"><circle cx="6" cy="6" r="4.8" fill="none" stroke="currentColor" stroke-width="1.2" stroke-dasharray="2 1.6"/></svg>' : st === "sent" ? `<svg class="sg-st" width="12" height="12" viewBox="0 0 12 12" stroke="currentColor"><circle cx="6" cy="6" r="4.8" fill="none" stroke-width="1.2"/>${ck(6)}</svg>` : st === "delivered" ? `<svg class="sg-st" width="19" height="12" viewBox="0 0 19 12" stroke="currentColor"><circle cx="6" cy="6" r="4.8" fill="none" stroke-width="1.2"/>${ck(6)}<path d="M11.4 1.7a4.8 4.8 0 1 1 0 8.6" fill="none" stroke-width="1.2"/>${ck(12.6)}</svg>` : '<svg class="sg-st read" width="19" height="12" viewBox="0 0 19 12"><circle cx="12.8" cy="6" r="5.2" fill="currentColor"/><circle cx="6" cy="6" r="6" fill="var(--knock)"/><circle cx="6" cy="6" r="5.2" fill="currentColor"/><path d="M3.8 6.1l1.5 1.5 2.9-3" fill="none" stroke="var(--knock)" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/><path d="M15.4 4.6l-2.6 2.8" fill="none" stroke="var(--knock)" stroke-width="1.3" stroke-linecap="round"/></svg>';
   }
   var defaults4 = {
     theme: "dark",
@@ -1210,7 +894,7 @@ var ScreenKit = (() => {
     ],
     messages: [],
     draft: "",
-    typing: false,
+    typing: !1,
     day: "Today",
     clock: "9:41 AM"
   };
@@ -1218,22 +902,14 @@ var ScreenKit = (() => {
     return `<div class="sg-row${active ? " on" : ""}" data-sk="chat.${esc(c.name)}">${avatar2(c.name, 48)}<div class="sg-rt"><div class="r1"><b>${esc(c.name)}</b><span>${esc(c.time || "")}</span></div><div class="r2"><span class="sn">${c.typing ? '<span class="sg-tdots"><i></i><i></i><i></i></span>' : esc(c.last || "")}</span>${c.unread ? `<em>${c.unread}</em>` : ""}</div></div></div>`;
   }
   function bubble2(m, i, arr) {
-    const me = m.from === "me";
-    const next = arr[i + 1], prev = arr[i - 1];
-    const cls = `${me ? "out" : "in"}${!next || next.from !== m.from ? " last" : ""}${!prev || prev.from !== m.from ? " first" : ""}`;
-    return `<div class="sg-m ${cls}" data-sk="msg.${i}"><div class="sg-b"><span class="tx">${esc(m.text).replace(/\n/g, "<br>")}</span><span class="mt">${esc(m.time || "")}${me ? status(m.status || "read") : ""}</span></div></div>`;
+    let me = m.from === "me", next = arr[i + 1], prev = arr[i - 1];
+    return `<div class="sg-m ${`${me ? "out" : "in"}${!next || next.from !== m.from ? " last" : ""}${!prev || prev.from !== m.from ? " first" : ""}`}" data-sk="msg.${i}"><div class="sg-b"><span class="tx">${esc(m.text).replace(/\n/g, "<br>")}</span><span class="mt">${esc(m.time || "")}${me ? status(m.status || "read") : ""}</span></div></div>`;
   }
   function render4(d) {
-    const c = d.contact;
-    const last = d.messages[d.messages.length - 1];
-    const current = { name: c.name, last: last ? last.from === "me" ? `You: ${last.text}` : last.text : "", time: last ? last.time || d.clock : "", typing: d.typing };
-    const tab = (k, icon2) => `<span class="ri${d.tab === k ? " on" : ""}" data-sk="nav.${k}">${si(icon2, 22)}</span>`;
-    const rail2 = `<nav class="sg-rail">${lights()}${tab("chats", "chats")}${tab("calls", "phone")}${tab("stories", "stories")}<span class="sp"></span>
-    <span class="ri" data-sk="nav.settings">${si("gear", 22)}</span><span class="me" data-sk="nav.profile">${avatar2(d.me.name, 28)}</span></nav>`;
-    const list = `<section class="sg-list"><header class="sg-lh"><b>Chats</b><span class="ib" data-sk="compose">${si("compose", 20)}</span><span class="ib" data-sk="list.more">${si("more", 20)}</span></header>
+    let c = d.contact, last = d.messages[d.messages.length - 1], current = { name: c.name, last: last ? last.from === "me" ? `You: ${last.text}` : last.text : "", time: last ? last.time || d.clock : "", typing: d.typing }, tab = (k, icon2) => `<span class="ri${d.tab === k ? " on" : ""}" data-sk="nav.${k}">${si(icon2, 22)}</span>`, rail2 = `<nav class="sg-rail">${lights()}${tab("chats", "chats")}${tab("calls", "phone")}${tab("stories", "stories")}<span class="sp"></span>
+    <span class="ri" data-sk="nav.settings">${si("gear", 22)}</span><span class="me" data-sk="nav.profile">${avatar2(d.me.name, 28)}</span></nav>`, list = `<section class="sg-list"><header class="sg-lh"><b>Chats</b><span class="ib" data-sk="compose">${si("compose", 20)}</span><span class="ib" data-sk="list.more">${si("more", 20)}</span></header>
     <div class="sg-search" data-sk="search">${si("search", 16)}<span>Search</span></div>
-    <div class="sg-rows">${chatRow2(current, true)}${d.chats.map((x) => chatRow2(x)).join("")}</div></section>`;
-    const conv = `<section class="sg-conv"><header class="sg-ch" data-sk="header">${avatar2(c.name, 32)}<b data-sk="contact">${esc(c.name)}</b><span class="sp"></span>
+    <div class="sg-rows">${chatRow2(current, !0)}${d.chats.map((x) => chatRow2(x)).join("")}</div></section>`, conv = `<section class="sg-conv"><header class="sg-ch" data-sk="header">${avatar2(c.name, 32)}<b data-sk="contact">${esc(c.name)}</b><span class="sp"></span>
       <span class="ib" data-sk="video">${si("video", 22)}</span><span class="ib" data-sk="call">${si("phone", 20)}</span><span class="ib" data-sk="find">${si("search", 20)}</span><span class="ib" data-sk="more">${si("more", 20)}</span></header>
     <div class="sg-msgs" data-sk="messages" data-sk-scroll="bottom"><div class="sg-mi">${d.day ? `<div class="sg-day">${esc(d.day)}</div>` : ""}${d.messages.map(bubble2).join("")}${d.typing ? '<div class="sg-m in first last"><div class="sg-b sg-typing"><i></i><i></i><i></i></div></div>' : ""}</div></div>
     <footer class="sg-comp"><span class="ib" data-sk="emoji">${si("smile", 22)}</span>
@@ -1243,48 +919,25 @@ var ScreenKit = (() => {
   }
   var actions4 = {
     /** Send the draft. Status goes sending → sent → delivered → read. args: {read=true, time} */
-    async send(ctx, { read = true, time } = {}) {
-      const d = ctx.data;
+    async send(ctx, { read = !0, time } = {}) {
+      let d = ctx.data;
       if (!d.draft) return;
-      const m = { from: "me", text: d.draft, time: time || d.clock, status: "sending" };
-      d.messages.push(m);
-      d.draft = "";
-      ctx.rerender();
-      await ctx.sleep(300);
-      m.status = "sent";
-      ctx.rerender();
-      await ctx.sleep(500);
-      m.status = "delivered";
-      ctx.rerender();
-      if (read) {
-        await ctx.sleep(800);
-        m.status = "read";
-        ctx.rerender();
-      }
+      let m = { from: "me", text: d.draft, time: time || d.clock, status: "sending" };
+      d.messages.push(m), d.draft = "", ctx.rerender(), await ctx.sleep(300), m.status = "sent", ctx.rerender(), await ctx.sleep(500), m.status = "delivered", ctx.rerender(), read && (await ctx.sleep(800), m.status = "read", ctx.rerender());
     },
     /** Incoming message with a typing bubble first. args: {text, typingMs=1200, time} */
     async receive(ctx, { text, typingMs = 1200, time }) {
-      const d = ctx.data;
-      if (typingMs) {
-        d.typing = true;
-        ctx.rerender();
-        await ctx.sleep(typingMs);
-      }
-      d.typing = false;
-      d.messages.push({ from: "them", text, time: time || d.clock });
-      ctx.rerender();
+      let d = ctx.data;
+      typingMs && (d.typing = !0, ctx.rerender(), await ctx.sleep(typingMs)), d.typing = !1, d.messages.push({ from: "them", text, time: time || d.clock }), ctx.rerender();
     },
     /** Show / hide the typing bubble. args: {on=true} */
-    async typing(ctx, { on = true } = {}) {
-      ctx.data.typing = on;
-      ctx.rerender();
+    async typing(ctx, { on = !0 } = {}) {
+      ctx.data.typing = on, ctx.rerender();
     },
     async set(ctx, args) {
-      Object.assign(ctx.data, args);
-      ctx.rerender();
+      Object.assign(ctx.data, args), ctx.rerender();
     }
-  };
-  var screens4 = {
+  }, screens4 = {
     chat: {
       status: "inferred",
       reference: null,
@@ -1328,19 +981,14 @@ var ScreenKit = (() => {
     "cc-ok": "#4eba65",
     "cc-orange": "#d77757",
     "cc-userbg": "#3a3a3a"
-  };
-  var col = (c) => c ? COLORS2[c] || c : "";
-  var GL = {
+  }, col = (c) => c ? COLORS2[c] || c : "", GL = {
     "\u23F5": '<path d="M1.8 5.6L8.8 10.4l-7 4.8z" fill="currentColor"/>',
     "\u23F8": '<path d="M2.4 6.2h1.9v7.6H2.4zM5.7 6.2h1.9v7.6H5.7z" fill="currentColor"/>',
     "\u23BF": '<path d="M3 0v11.4h7" fill="none" stroke="currentColor" stroke-width="1.1"/>',
     "\u23FA": '<circle cx="5" cy="10.6" r="4.5" fill="currentColor"/>',
     "\u25D0": '<circle cx="5" cy="10.2" r="3.6" fill="none" stroke="currentColor" stroke-width="1"/><path d="M5 6.6a3.6 3.6 0 0 0 0 7.2z" fill="currentColor"/>',
     "\u276F": '<path d="M2.6 5.8L7.2 10.4 2.6 15" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>'
-  };
-  var GLRE = new RegExp(`[${Object.keys(GL).join("")}]`, "g");
-  var glyphs = (html) => html.replace(/>([^<]*)</g, (m, t) => `>${t.replace(GLRE, (c) => `<svg class="it-gl" viewBox="0 0 10 20" preserveAspectRatio="none">${GL[c]}</svg>`)}<`);
-  var defaults5 = {
+  }, GLRE = new RegExp(`[${Object.keys(GL).join("")}]`, "g"), glyphs = (html) => html.replace(/>([^<]*)</g, (m, t) => `>${t.replace(GLRE, (c) => `<svg class="it-gl" viewBox="0 0 10 20" preserveAspectRatio="none">${GL[c]}</svg>`)}<`), defaults5 = {
     mode: "shell",
     // shell | claude-code
     title: "alex@macbook: ~/demo-app (zsh)",
@@ -1350,13 +998,13 @@ var ScreenKit = (() => {
     fontSize: 15,
     bg: "#000000",
     fg: "#c7c7c7",
-    prompt: { style: "robbyrussell", user: "alex", host: "macbook", dir: "demo-app", branch: "main", dirty: false },
+    prompt: { style: "robbyrussell", user: "alex", host: "macbook", dir: "demo-app", branch: "main", dirty: !1 },
     lines: [{ text: "Last login: Tue Dec  2 09:38:12 on ttys001" }],
     draft: "",
-    busy: false,
+    busy: !1,
     lastExit: 0,
-    cursor: true,
-    blink: false,
+    cursor: !0,
+    blink: !1,
     // iTerm2's default cursor does not blink
     // Claude Code TUI (mode: 'claude-code')
     cc: {
@@ -1374,36 +1022,32 @@ var ScreenKit = (() => {
     }
   };
   function span(s) {
-    if (typeof s === "string") return esc(s);
-    const st = [];
-    if (s.color) st.push(`color:${col(s.color)}`);
-    if (s.bg) st.push(`background:${col(s.bg)}`);
-    const cls = [s.bold && "b", s.dim && "d", s.italic && "i", s.underline && "u"].filter(Boolean).join(" ");
+    if (typeof s == "string") return esc(s);
+    let st = [];
+    s.color && st.push(`color:${col(s.color)}`), s.bg && st.push(`background:${col(s.bg)}`);
+    let cls = [s.bold && "b", s.dim && "d", s.italic && "i", s.underline && "u"].filter(Boolean).join(" ");
     return `<span${cls ? ` class="${cls}"` : ""}${st.length ? ` style="${st.join(";")}"` : ""}>${esc(s.text)}</span>`;
   }
-  function promptHtml(p, ok = true) {
-    if (p.style === "simple") return `<span>${esc(p.user)}@${esc(p.host)} ${esc(p.dir)} % </span>`;
-    if (p.style === "custom") return (p.spans || []).map(span).join("");
-    return `<span class="b" style="color:${ok ? COLORS2.green : COLORS2.red}">\u279C  </span><span class="b" style="color:${COLORS2.cyan}">${esc(p.dir)}</span> ${p.branch ? `<span class="b" style="color:${COLORS2.blue}">git:(</span><span class="b" style="color:${COLORS2.red}">${esc(p.branch)}</span><span class="b" style="color:${COLORS2.blue}">)</span> ${p.dirty ? `<span class="b" style="color:${COLORS2.yellow}">\u2717</span> ` : ""}` : ""}`;
+  function promptHtml(p, ok = !0) {
+    return p.style === "simple" ? `<span>${esc(p.user)}@${esc(p.host)} ${esc(p.dir)} % </span>` : p.style === "custom" ? (p.spans || []).map(span).join("") : `<span class="b" style="color:${ok ? COLORS2.green : COLORS2.red}">\u279C  </span><span class="b" style="color:${COLORS2.cyan}">${esc(p.dir)}</span> ${p.branch ? `<span class="b" style="color:${COLORS2.blue}">git:(</span><span class="b" style="color:${COLORS2.red}">${esc(p.branch)}</span><span class="b" style="color:${COLORS2.blue}">)</span> ${p.dirty ? `<span class="b" style="color:${COLORS2.yellow}">\u2717</span> ` : ""}` : ""}`;
   }
   var CCX = {
     user: (l) => `<div class="ln cc-user"><span style="color:${COLORS2["cc-gray"]}">\u276F</span> <span style="color:#fff">${esc(l.user)}</span></div>`,
     tool: (l) => `<div class="ln"><span style="color:${col(l.state === "err" ? "cc-err" : l.state === "run" ? "cc-gray" : "cc-ok")}">\u23FA</span> <span class="b">${esc(l.tool)}</span>${l.arg != null ? `(${esc(l.arg)})` : ""}</div>`,
-    result: (l) => [].concat(l.result).map((t, i) => `<div class="ln h5"><span style="color:${COLORS2["cc-gray"]}">${i ? "     " : "  \u23BF  "}</span>${typeof t === "string" ? `<span style="color:${col(l.color || "cc-gray")}">${esc(t)}</span>` : span(t)}</div>`).join(""),
-    ai: (l) => String(l.ai).split("\n").map((t, i) => `<div class="ln h2">${i ? "  " : '<span style="color:#fff">\u23FA</span> '}${esc(t).replace(/`([^`]+)`/g, `<span style="color:${COLORS2["cc-accept"]}">$1</span>`).replace(/\*\*([^*]+)\*\*/g, '<span class="b">$1</span>')}</div>`).join(""),
+    result: (l) => [].concat(l.result).map((t, i) => `<div class="ln h5"><span style="color:${COLORS2["cc-gray"]}">${i ? "     " : "  \u23BF  "}</span>${typeof t == "string" ? `<span style="color:${col(l.color || "cc-gray")}">${esc(t)}</span>` : span(t)}</div>`).join(""),
+    ai: (l) => String(l.ai).split(`
+`).map((t, i) => `<div class="ln h2">${i ? "  " : '<span style="color:#fff">\u23FA</span> '}${esc(t).replace(/`([^`]+)`/g, `<span style="color:${COLORS2["cc-accept"]}">$1</span>`).replace(/\*\*([^*]+)\*\*/g, '<span class="b">$1</span>')}</div>`).join(""),
     spin: (l) => `<div class="ln"><span class="cc-star" style="color:${COLORS2["cc-orange"]}">\u273B</span> <span style="color:${COLORS2["cc-orange"]}">${esc(l.spin)}</span> <span style="color:${COLORS2["cc-gray"]}">(${esc(l.hint || "esc to interrupt")})</span></div>`
   };
   function line(l, d) {
     if (l == null || l === "") return '<div class="ln"> </div>';
-    if (typeof l === "string") return `<div class="ln">${esc(l)}</div>`;
-    if (l.prompt) return `<div class="ln">${promptHtml({ ...d.prompt, ...l.at || {} }, l.ok !== false)}<span>${esc(l.cmd || "")}</span></div>`;
-    for (const k of Object.keys(CCX)) if (k in l) return CCX[k](l);
-    if (l.html) return `<div class="ln">${l.html}</div>`;
-    if (l.spans) return `<div class="ln">${l.spans.map(span).join("") || " "}</div>`;
-    return `<div class="ln">${span({ ...l, text: l.text || " " })}</div>`;
+    if (typeof l == "string") return `<div class="ln">${esc(l)}</div>`;
+    if (l.prompt) return `<div class="ln">${promptHtml({ ...d.prompt, ...l.at || {} }, l.ok !== !1)}<span>${esc(l.cmd || "")}</span></div>`;
+    for (let k of Object.keys(CCX)) if (k in l) return CCX[k](l);
+    return l.html ? `<div class="ln">${l.html}</div>` : l.spans ? `<div class="ln">${l.spans.map(span).join("") || " "}</div>` : `<div class="ln">${span({ ...l, text: l.text || " " })}</div>`;
   }
   function shell(d) {
-    const live = d.busy ? `<div class="ln">${d.cursor ? '<span class="it-cur"></span>' : ""}</div>` : `<div class="ln">${promptHtml(d.prompt, d.lastExit === 0)}<span class="it-in" data-sk="input" data-sk-bind="draft" data-placeholder="">${esc(d.draft)}</span>${d.cursor ? '<span class="it-cur"></span>' : ""}</div>`;
+    let live = d.busy ? `<div class="ln">${d.cursor ? '<span class="it-cur"></span>' : ""}</div>` : `<div class="ln">${promptHtml(d.prompt, d.lastExit === 0)}<span class="it-in" data-sk="input" data-sk-bind="draft" data-placeholder="">${esc(d.draft)}</span>${d.cursor ? '<span class="it-cur"></span>' : ""}</div>`;
     return `<div class="it-scr" data-sk="screen" data-sk-scroll="bottom"><div class="it-lines">${d.lines.map((l) => line(l, d)).join("")}${live}</div></div>`;
   }
   var PERM = {
@@ -1413,14 +1057,7 @@ var ScreenKit = (() => {
     manual: ["cc-gray", "\u23F8 manual mode on", " \xB7 ? for shortcuts \xB7 \u2190 for agents"]
   };
   function claudeCode(d) {
-    const c = d.cc;
-    const L = (h) => `<div class="ln">${h}</div>`;
-    const g = (t) => `<span style="color:${COLORS2["cc-gray"]}">${esc(t)}</span>`;
-    const lg = (t) => `<span style="color:${COLORS2["cc-logo"]}">${t}</span>`, blk = (t) => `<span style="background:#000">${t}</span>`;
-    const head = L(`${lg(" \u2590" + blk("\u259B\u2588\u2588\u2588\u259B\u2588"))}   <span class="b">Claude Code</span> ${g("v" + c.version)}`) + L(`${lg("\u259D\u259C" + blk("\u2588\u2588\u2588\u2588\u2588") + "\u2588\u2580")}  ${g(`${c.model} with ${c.effort} effort \xB7 ${c.billing}`)}`) + L(`${lg(" \u259D\u259D   \u259D\u259D ")}  ${g(c.cwd)}`);
-    const body = c.lines.map((l) => line(l, d)).join("") + (c.spinner ? `${CCX.spin({ spin: c.spinner.text || "Thinking\u2026", hint: c.spinner.hint })}` : "");
-    const [pc, pl, rest] = PERM[c.permMode] || PERM.auto;
-    const rule = `<div class="ln cc-rule">${"\u2500".repeat(400)}</div>`;
+    let c = d.cc, L = (h) => `<div class="ln">${h}</div>`, g = (t) => `<span style="color:${COLORS2["cc-gray"]}">${esc(t)}</span>`, lg = (t) => `<span style="color:${COLORS2["cc-logo"]}">${t}</span>`, blk = (t) => `<span style="background:#000">${t}</span>`, head = L(`${lg(" \u2590" + blk("\u259B\u2588\u2588\u2588\u259B\u2588"))}   <span class="b">Claude Code</span> ${g("v" + c.version)}`) + L(`${lg("\u259D\u259C" + blk("\u2588\u2588\u2588\u2588\u2588") + "\u2588\u2580")}  ${g(`${c.model} with ${c.effort} effort \xB7 ${c.billing}`)}`) + L(`${lg(" \u259D\u259D   \u259D\u259D ")}  ${g(c.cwd)}`), body = c.lines.map((l) => line(l, d)).join("") + (c.spinner ? `${CCX.spin({ spin: c.spinner.text || "Thinking\u2026", hint: c.spinner.hint })}` : ""), [pc, pl, rest] = PERM[c.permMode] || PERM.auto, rule = `<div class="ln cc-rule">${"\u2500".repeat(400)}</div>`;
     return `<div class="it-cc">
     <div class="it-scr" data-sk="screen" data-sk-scroll="bottom"><div class="it-lines">${L(" ")}${head}${L(" ")}${body}</div></div>
     <div class="cc-bot">${L(" ")}<div class="ln cc-eff">${g(`\u25D0 ${c.effort} \xB7 /effort`)}</div>${rule}
@@ -1428,103 +1065,68 @@ var ScreenKit = (() => {
       ${rule}${L(`  <span style="color:${col(pc)}">${esc(pl)}</span>${g(rest)}`)}</div></div>`;
   }
   function render5(d) {
-    const tabs = d.tabs && d.tabs.length ? `<div class="it-tabs">${d.tabs.map((t, i) => `<div class="it-tab${i === d.activeTab ? " on" : ""}" data-sk="tab.${i}"><span class="x">\xD7</span><span class="t">${esc(t)}</span><span class="k">\u2318${i + 1}</span></div>`).join("")}</div>` : "";
+    let tabs = d.tabs && d.tabs.length ? `<div class="it-tabs">${d.tabs.map((t, i) => `<div class="it-tab${i === d.activeTab ? " on" : ""}" data-sk="tab.${i}"><span class="x">\xD7</span><span class="t">${esc(t)}</span><span class="k">\u2318${i + 1}</span></div>`).join("")}</div>` : "";
     return glyphs(`<div class="it${d.blink ? " blink" : ""}" style="--it-bg:${col(d.bg)};--it-fg:${col(d.fg)};--it-fs:${d.fontSize}px"><div class="it-tb">${lights()}<span class="it-title" data-sk="title">${esc(d.title)}</span></div>${tabs}
     <div class="it-body ${d.mode === "claude-code" ? "cc" : ""}">${d.mode === "claude-code" ? claudeCode(d) : shell(d)}</div></div>`);
   }
-  var toLines = (o) => o == null ? [] : typeof o === "string" ? o.split("\n") : [].concat(o);
-  var target = (d) => d.mode === "claude-code" ? d.cc.lines : d.lines;
+  var toLines = (o) => o == null ? [] : typeof o == "string" ? o.split(`
+`) : [].concat(o), target = (d) => d.mode === "claude-code" ? d.cc.lines : d.lines;
   async function printLines(ctx, lines2, delayMs) {
-    const d = ctx.data;
-    for (const l of toLines(lines2)) {
-      const wait = l && typeof l === "object" && l.wait != null ? l.wait : delayMs;
-      if (wait) await ctx.sleep(wait);
-      target(d).push(l);
-      ctx.rerender();
+    let d = ctx.data;
+    for (let l of toLines(lines2)) {
+      let wait = l && typeof l == "object" && l.wait != null ? l.wait : delayMs;
+      wait && await ctx.sleep(wait), target(d).push(l), ctx.rerender();
     }
   }
   var actions5 = {
     /** Run the typed command: draft → prompt line, print output (string or line objects) with delayMs per line, then a new prompt.
      *  args: {output, delayMs=40, exit=0, cmd, mode} — mode:"claude-code" launches the Claude Code screen instead of a new prompt. */
     async run(ctx, { output, delayMs = 40, exit = 0, cmd, mode } = {}) {
-      const d = ctx.data;
-      d.lines.push({ prompt: true, cmd: cmd ?? d.draft, ok: d.lastExit === 0, at: { dir: d.prompt.dir, branch: d.prompt.branch, dirty: d.prompt.dirty } });
-      d.draft = "";
-      d.busy = true;
-      ctx.rerender();
-      await printLines(ctx, output, delayMs);
-      if (mode) {
-        await ctx.sleep(delayMs);
-        d.mode = mode;
-      }
-      d.lastExit = exit;
-      d.busy = false;
-      ctx.rerender();
+      let d = ctx.data;
+      d.lines.push({ prompt: !0, cmd: cmd ?? d.draft, ok: d.lastExit === 0, at: { dir: d.prompt.dir, branch: d.prompt.branch, dirty: d.prompt.dirty } }), d.draft = "", d.busy = !0, ctx.rerender(), await printLines(ctx, output, delayMs), mode && (await ctx.sleep(delayMs), d.mode = mode), d.lastExit = exit, d.busy = !1, ctx.rerender();
     },
     /** Append lines (to the shell, or to the Claude Code transcript in claude-code mode). args: {lines, delayMs=0} */
     async print(ctx, { lines: lines2, delayMs = 0 } = {}) {
       await printLines(ctx, lines2, delayMs);
     },
     async clear(ctx) {
-      target(ctx.data).length = 0;
-      ctx.rerender();
+      target(ctx.data).length = 0, ctx.rerender();
     },
     /** Claude Code: submit the draft as a user message (grey bar), optionally start the spinner. args: {think=true, text} */
-    async send(ctx, { think = true, text } = {}) {
-      const d = ctx.data;
-      const msg = text ?? d.draft;
-      if (!msg) return;
-      d.cc.lines.push({ user: msg }, "");
-      d.draft = "";
-      if (think) d.cc.spinner = { text: typeof think === "string" ? think : "Thinking\u2026" };
-      ctx.rerender();
+    async send(ctx, { think = !0, text } = {}) {
+      let d = ctx.data, msg = text ?? d.draft;
+      msg && (d.cc.lines.push({ user: msg }, ""), d.draft = "", think && (d.cc.spinner = { text: typeof think == "string" ? think : "Thinking\u2026" }), ctx.rerender());
     },
     /** Claude Code: spinner on/off. args: {on=true, text, hint} */
-    async think(ctx, { on = true, text, hint } = {}) {
-      ctx.data.cc.spinner = on ? { text: text || "Thinking\u2026", hint } : null;
-      ctx.rerender();
+    async think(ctx, { on = !0, text, hint } = {}) {
+      ctx.data.cc.spinner = on ? { text: text || "Thinking\u2026", hint } : null, ctx.rerender();
     },
     /** Claude Code: tool call. Shows a running row, then the result. args: {name, arg, result, ms=800, state="ok"|"err"} */
     async tool(ctx, { name, arg, result, ms = 800, state = "ok" } = {}) {
-      const d = ctx.data;
-      const row2 = { tool: name, arg, state: "run" };
-      d.cc.lines.push(row2);
-      ctx.rerender();
-      await ctx.sleep(ms);
-      row2.state = state;
-      if (result != null) d.cc.lines.push({ result, color: state === "err" ? "cc-err" : void 0 });
-      d.cc.lines.push("");
-      ctx.rerender();
+      let d = ctx.data, row2 = { tool: name, arg, state: "run" };
+      d.cc.lines.push(row2), ctx.rerender(), await ctx.sleep(ms), row2.state = state, result != null && d.cc.lines.push({ result, color: state === "err" ? "cc-err" : void 0 }), d.cc.lines.push(""), ctx.rerender();
     },
     /** Claude Code: assistant reply, streamed word by word; stops the spinner. args: {text, wps=14} */
     async reply(ctx, { text = "", wps = 14 } = {}) {
-      const d = ctx.data;
+      let d = ctx.data;
       d.cc.spinner = null;
-      const row2 = { ai: "" };
+      let row2 = { ai: "" };
       d.cc.lines.push(row2);
-      const words = String(text).split(/(\s+)/);
-      for (let i = 0; i < words.length; i += 2) {
-        row2.ai += words[i] + (words[i + 1] || "");
-        ctx.rerender();
-        await ctx.sleep(1e3 / wps);
-      }
-      d.cc.lines.push("");
-      ctx.rerender();
+      let words = String(text).split(/(\s+)/);
+      for (let i = 0; i < words.length; i += 2)
+        row2.ai += words[i] + (words[i + 1] || ""), ctx.rerender(), await ctx.sleep(1e3 / wps);
+      d.cc.lines.push(""), ctx.rerender();
     },
     async set(ctx, args) {
-      const d = ctx.data;
-      const { cc, ...rest } = args;
-      Object.assign(d, rest);
-      if (cc) Object.assign(d.cc, cc);
-      ctx.rerender();
+      let d = ctx.data, { cc, ...rest } = args;
+      Object.assign(d, rest), cc && Object.assign(d.cc, cc), ctx.rerender();
     }
-  };
-  var screens5 = {
+  }, screens5 = {
     shell: {
       status: "inferred",
       reference: null,
       note: 'iTerm2 3.5 window from memory (Regular theme title bar, tab bar, "Dark Background" colours, oh-my-zsh robbyrussell prompt). Needs a screenshot of the real app.',
-      example: { lines: [{ prompt: true, cmd: "git status" }, "On branch main", "Your branch is up to date with 'origin/main'.", "", "nothing to commit, working tree clean"] }
+      example: { lines: [{ prompt: !0, cmd: "git status" }, "On branch main", "Your branch is up to date with 'origin/main'.", "", "nothing to commit, working tree clean"] }
     },
     "claude-code": {
       status: "partial",
@@ -1582,13 +1184,7 @@ var ScreenKit = (() => {
     print: "M19 8H5c-1.66 0-3 1.34-3 3v6h4v4h12v-4h4v-6c0-1.66-1.34-3-3-3zm-3 11H8v-5h8v5zm3-7c-.55 0-1-.45-1-1s.45-1 1-1 1 .45 1 1-.45 1-1 1zm-1-9H6v4h12V3z",
     ext: "M19 19H5V5h7V3H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14c1.1 0 2-.9 2-2v-7h-2v7zM14 3v2h3.59l-9.83 9.830 1.41 1.41L19 6.41V10h2V3h-7z",
     spark: "M12 2c.4 5.4 4.6 9.6 10 10-5.4.4-9.6 4.6-10 10-.4-5.4-4.6-9.6-10-10 5.4-.4 9.6-4.6 10-10z"
-  };
-  var mi = (n, s = 20, cls = "") => `<svg class="gm-i ${cls}" width="${s}" height="${s}" viewBox="0 0 24 24" fill="currentColor"><path d="${I[n]}"/></svg>`;
-  var COLORS3 = ["#1a73e8", "#e8710a", "#188038", "#a142f4", "#d93025", "#12b5cb", "#e52592", "#5f6368"];
-  var colorOf = (n) => COLORS3[[...String(n)].reduce((a, c) => a + c.charCodeAt(0), 0) % COLORS3.length];
-  var avatar3 = (name, size = 40, color) => `<span class="gm-av" style="width:${size}px;height:${size}px;font-size:${Math.round(size * 0.42)}px;background:${color || colorOf(name)}">${esc(initials(name).slice(0, 1))}</span>`;
-  var LOGO = `<svg width="30" height="23" viewBox="0 -1 30 24"><path fill="#4285f4" d="M2 23h5V10L0 4.8V21a2 2 0 0 0 2 2z"/><path fill="#34a853" d="M23 23h5a2 2 0 0 0 2-2V4.8L23 10z"/><path fill="#fbbc04" d="M23 1.5V10l7-5.2V3.2C30 .9 27.4-.4 25.6 1z"/><path fill="#ea4335" d="M7 10V1.5l8 6 8-6V10l-8 6z"/><path fill="#c5221f" d="M0 3.2v1.6L7 10V1.5L4.4-.4C2.6-1.7 0-.4 0 3.2z"/></svg>`;
-  var defaults6 = {
+  }, mi = (n, s = 20, cls = "") => `<svg class="gm-i ${cls}" width="${s}" height="${s}" viewBox="0 0 24 24" fill="currentColor"><path d="${I[n]}"/></svg>`, COLORS3 = ["#1a73e8", "#e8710a", "#188038", "#a142f4", "#d93025", "#12b5cb", "#e52592", "#5f6368"], colorOf = (n) => COLORS3[[...String(n)].reduce((a, c) => a + c.charCodeAt(0), 0) % COLORS3.length], avatar3 = (name, size = 40, color) => `<span class="gm-av" style="width:${size}px;height:${size}px;font-size:${Math.round(size * 0.42)}px;background:${color || colorOf(name)}">${esc(initials(name).slice(0, 1))}</span>`, LOGO = '<svg width="30" height="23" viewBox="0 -1 30 24"><path fill="#4285f4" d="M2 23h5V10L0 4.8V21a2 2 0 0 0 2 2z"/><path fill="#34a853" d="M23 23h5a2 2 0 0 0 2-2V4.8L23 10z"/><path fill="#fbbc04" d="M23 1.5V10l7-5.2V3.2C30 .9 27.4-.4 25.6 1z"/><path fill="#ea4335" d="M7 10V1.5l8 6 8-6V10l-8 6z"/><path fill="#c5221f" d="M0 3.2v1.6L7 10V1.5L4.4-.4C2.6-1.7 0-.4 0 3.2z"/></svg>', defaults6 = {
     view: "inbox",
     // inbox | email
     tab: "primary",
@@ -1598,9 +1194,16 @@ var ScreenKit = (() => {
     user: { name: "Alex Morgan", email: "alex.morgan@example.com" },
     total: "1,284",
     emails: [
-      { from: "Priya Nair", email: "priya.nair@example.com", subject: "Q4 launch checklist", snippet: "Hi Alex, attached is the final checklist for the launch. Could you review the timeline section before Friday?", date: "10:42 AM", unread: true, body: "Hi Alex,\n\nAttached is the final checklist for the Q4 launch. Could you review the timeline section before Friday? The only open item is the press kit.\n\nThanks,\nPriya" },
-      { from: "Dev Patel", email: "dev.patel@example.com", subject: "Re: Design review notes", snippet: "Thanks! I moved the review to Thursday at 3 pm so everyone can join.", date: "9:15 AM", unread: true, body: "Thanks! I moved the review to Thursday at 3 pm so everyone can join.\n\nDev" },
-      { from: "Maria Lopez", email: "maria.lopez@example.com", subject: "Lunch on Thursday?", snippet: "There is a new ramen place near the office. 12:30 works for me if you are free.", date: "8:03 AM", starred: true },
+      { from: "Priya Nair", email: "priya.nair@example.com", subject: "Q4 launch checklist", snippet: "Hi Alex, attached is the final checklist for the launch. Could you review the timeline section before Friday?", date: "10:42 AM", unread: !0, body: `Hi Alex,
+
+Attached is the final checklist for the Q4 launch. Could you review the timeline section before Friday? The only open item is the press kit.
+
+Thanks,
+Priya` },
+      { from: "Dev Patel", email: "dev.patel@example.com", subject: "Re: Design review notes", snippet: "Thanks! I moved the review to Thursday at 3 pm so everyone can join.", date: "9:15 AM", unread: !0, body: `Thanks! I moved the review to Thursday at 3 pm so everyone can join.
+
+Dev` },
+      { from: "Maria Lopez", email: "maria.lopez@example.com", subject: "Lunch on Thursday?", snippet: "There is a new ramen place near the office. 12:30 works for me if you are free.", date: "8:03 AM", starred: !0 },
       { from: "Northwind Billing", email: "billing@northwind.example", subject: "Your invoice #4821 is ready", snippet: "Your monthly invoice is now available. Amount due: $240.00. No action is needed if autopay is on.", date: "Nov 30" },
       { from: "Sam Okafor", email: "sam.okafor@example.com", subject: "Offsite photos", snippet: "Uploaded everything to the shared folder. The sunset ones came out great.", date: "Nov 30" },
       { from: "Jordan Lee", email: "jordan.lee@example.com", subject: "Contract draft v2", snippet: "Here is the updated draft with the changes from Monday. Legal signed off on section 4.", date: "Nov 29" },
@@ -1621,9 +1224,7 @@ var ScreenKit = (() => {
     // {body} shows the inline reply box in the open email
     toast: null
     // {text, undo} bottom-left snackbar
-  };
-  var unreadCount = (d) => (d.emails || []).filter((e) => e.unread).length;
-  var BAR = ["fmt", "clip", "link", "smile", "drive", "image", "lock", "pencil", "vdots"];
+  }, unreadCount = (d) => (d.emails || []).filter((e) => e.unread).length, BAR = ["fmt", "clip", "link", "smile", "drive", "image", "lock", "pencil", "vdots"];
   function header(d) {
     return `<header class="gm-top">
     <span class="gm-ib" data-sk="menu">${mi("menu", 24)}</span>
@@ -1635,9 +1236,7 @@ var ScreenKit = (() => {
   </header>`;
   }
   function nav(d) {
-    const n = unreadCount(d);
-    const items = [["inbox", "inbox", "Inbox", n ? n.toLocaleString("en-US") : ""], ["starred", "star", "Starred"], ["snoozed", "clock", "Snoozed"], ["sent", "send", "Sent"], ["drafts", "draft", "Drafts", d.counts?.drafts || ""], ["more", "down", "More"]];
-    const active = d.folder || "inbox";
+    let n = unreadCount(d), items = [["inbox", "inbox", "Inbox", n ? n.toLocaleString("en-US") : ""], ["starred", "star", "Starred"], ["snoozed", "clock", "Snoozed"], ["sent", "send", "Sent"], ["drafts", "draft", "Drafts", d.counts?.drafts || ""], ["more", "down", "More"]], active = d.folder || "inbox";
     return `<nav class="gm-nav">
     <div class="gm-compose" data-sk="compose">${mi("pencil", 24)}<span>Compose</span></div>
     ${items.map(([k, i, label, c]) => `<div class="gm-ni${k === active ? " on" : ""}${k === "inbox" && c ? " b" : ""}" data-sk="nav.${k}">${mi(i, 20)}<span>${label}</span><em>${esc(c ?? "")}</em></div>`).join("")}
@@ -1653,25 +1252,21 @@ var ScreenKit = (() => {
     <span class="gm-date">${esc(e.date || "")}</span></div>`;
   }
   function inbox(d) {
-    const tabs = [["primary", "inbox", "Primary"], ["promotions", "tag", "Promotions", d.counts?.promotions], ["social", "people", "Social", d.counts?.social]];
-    const n = (d.emails || []).length;
+    let tabs = [["primary", "inbox", "Primary"], ["promotions", "tag", "Promotions", d.counts?.promotions], ["social", "people", "Social", d.counts?.social]], n = (d.emails || []).length;
     return `<div class="gm-tool"><span class="gm-ib sm cbx">${mi("box", 20)}${mi("caret", 18)}</span><span class="gm-ib sm" data-sk="refresh">${mi("refresh", 20)}</span><span class="gm-ib sm">${mi("vdots", 20)}</span>
       <span class="gm-sp"></span><span class="gm-pg">1\u2013${Math.min(50, n)} of ${esc(d.total || n)}</span><span class="gm-ib sm dim">${mi("left", 20)}</span><span class="gm-ib sm">${mi("right", 20)}</span></div>
     <div class="gm-tabs">${tabs.map(([k, i, label, c]) => `<div class="gm-tab${(d.tab || "primary") === k ? " on" : ""}" data-sk="tab.${k}">${mi(i, 20)}<span>${label}</span>${c ? `<em class="${k}">${esc(c)}</em>` : ""}</div>`).join("")}</div>
     <div class="gm-list" data-sk="list">${(d.emails || []).map(row).join("")}</div>`;
   }
   function message2(m, me, i) {
-    const fromMe = m.from === "me";
-    const name = fromMe ? me.name : m.from, addr = fromMe ? me.email : m.email;
+    let fromMe = m.from === "me", name = fromMe ? me.name : m.from, addr = fromMe ? me.email : m.email;
     return `<div class="gm-msg" data-sk="message.${i}">${avatar3(name, 40, fromMe ? "#7b61ff" : void 0)}<div class="gm-mb">
     <div class="gm-mh"><b>${esc(name)}</b>${addr ? `<span class="gm-addr">&lt;${esc(addr)}&gt;</span>` : ""}<span class="gm-sp"></span><span class="gm-md">${esc(m.date || "")}</span><span class="gm-ib sm">${mi("star", 20)}</span><span class="gm-ib sm">${mi("smile", 20)}</span><span class="gm-ib sm">${mi("reply", 20)}</span><span class="gm-ib sm">${mi("vdots", 20)}</span></div>
     <div class="gm-to">to ${esc(m.to || "me")} ${mi("caret", 16)}</div>
     <div class="gm-body">${esc(m.body || m.snippet || "").replace(/\n/g, "<br>")}</div></div></div>`;
   }
   function email(d) {
-    const e = (d.emails || [])[d.open] || { subject: "", from: "" };
-    const msgs = [{ from: e.from, email: e.email, date: e.date, body: e.body || e.snippet }, ...e.replies || []];
-    const rp = d.reply;
+    let e = (d.emails || [])[d.open] || { subject: "", from: "" }, msgs = [{ from: e.from, email: e.email, date: e.date, body: e.body || e.snippet }, ...e.replies || []], rp = d.reply;
     return `<div class="gm-tool"><span class="gm-ib sm" data-sk="back">${mi("back", 20)}</span><span class="gm-gap"></span><span class="gm-ib sm">${mi("archive", 20)}</span><span class="gm-ib sm">${mi("report", 20)}</span><span class="gm-ib sm">${mi("trash", 20)}</span><span class="gm-div"></span><span class="gm-ib sm">${mi("mail", 20)}</span><span class="gm-ib sm">${mi("clock", 20)}</span><span class="gm-ib sm">${mi("vdots", 20)}</span>
       <span class="gm-sp"></span><span class="gm-pg">${(d.open || 0) + 1} of ${esc(d.total || (d.emails || []).length)}</span><span class="gm-ib sm">${mi("left", 20)}</span><span class="gm-ib sm">${mi("right", 20)}</span></div>
     <div class="gm-thread" data-sk="thread" data-sk-scroll="bottom">
@@ -1690,11 +1285,11 @@ var ScreenKit = (() => {
     <div class="gm-cbar"><span class="gm-send" data-sk="send"><span>Send</span><i>${mi("caret", 18)}</i></span>${BAR.map((x) => `<span class="gm-ib sm">${mi(x, 20)}</span>`).join("")}<span class="gm-sp"></span><span class="gm-ib sm" data-sk="compose.discard">${mi("trash", 20)}</span></div></div>`;
   }
   function rail() {
-    const app = (bg, glyph) => `<span class="gm-ra" style="background:${bg}">${glyph}</span>`;
+    let app = (bg, glyph) => `<span class="gm-ra" style="background:${bg}">${glyph}</span>`;
     return `<aside class="gm-rail">${app("#1a73e8", "<b>31</b>")}${app("#fbbc04", mi("spark", 14))}${app("#1a73e8", '<i class="gm-chk"></i>')}${app("#1a73e8", mi("people", 14))}<span class="gm-rd"></span><span class="gm-ib sm">${mi("plus", 20)}</span></aside>`;
   }
   function render6(d) {
-    const t = d.toast;
+    let t = d.toast;
     return `<div class="gm">${header(d)}<div class="gm-mid">${nav(d)}<main class="gm-main">${d.view === "email" ? email(d) : inbox(d)}</main>${rail()}</div>
     ${d.compose ? compose(d.compose) : ""}
     ${t ? `<div class="gm-toast" data-sk="toast"><span>${esc(t.text || t)}</span>${t.undo ? "<a>Undo</a><a>View message</a>" : ""}<i>${mi("close", 18)}</i></div>` : ""}</div>`;
@@ -1702,84 +1297,58 @@ var ScreenKit = (() => {
   var actions6 = {
     /** Open an email from the list (marks it read). args: {index} */
     async openEmail(ctx, { index = 0 } = {}) {
-      const d = ctx.data;
-      d.open = index;
-      d.view = "email";
-      d.reply = null;
-      if (d.emails[index]) d.emails[index].unread = false;
-      ctx.rerender();
+      let d = ctx.data;
+      d.open = index, d.view = "email", d.reply = null, d.emails[index] && (d.emails[index].unread = !1), ctx.rerender();
     },
     /** Back to the inbox list. */
     async back(ctx) {
-      const d = ctx.data;
-      d.view = "inbox";
-      d.reply = null;
-      ctx.rerender();
+      let d = ctx.data;
+      d.view = "inbox", d.reply = null, ctx.rerender();
     },
     /** Open the New Message dialog. args: {to, subject, body}; then type into compose.to / compose.subject / compose.body */
     async compose(ctx, { to = "", subject = "", body = "" } = {}) {
-      ctx.data.compose = { to, subject, body };
-      ctx.rerender();
+      ctx.data.compose = { to, subject, body }, ctx.rerender();
     },
     /** Open the inline reply box under the open email; then type into "reply.body". */
     async reply(ctx, { body = "" } = {}) {
-      ctx.data.reply = { body };
-      ctx.rerender();
+      ctx.data.reply = { body }, ctx.rerender();
     },
     /** Send the compose dialog (or the inline reply). Snackbar "Sending…" then "Message sent". args: {hideAfter ms, date} */
     async send(ctx, { hideAfter = 0, date = "now" } = {}) {
-      const d = ctx.data;
+      let d = ctx.data;
       if (d.reply && d.view === "email") {
-        const e = d.emails[d.open];
-        (e.replies ||= []).push({ from: "me", to: e.from, date, body: d.reply.body });
-        d.reply = null;
+        let e = d.emails[d.open];
+        (e.replies ||= []).push({ from: "me", to: e.from, date, body: d.reply.body }), d.reply = null;
       } else if (d.compose) d.compose = null;
       else return;
-      d.toast = { text: "Sending\u2026" };
-      ctx.rerender();
-      await ctx.sleep(700);
-      d.toast = { text: "Message sent", undo: true };
-      ctx.rerender();
-      if (hideAfter) {
-        await ctx.sleep(hideAfter);
-        d.toast = null;
-        ctx.rerender();
-      }
+      d.toast = { text: "Sending\u2026" }, ctx.rerender(), await ctx.sleep(700), d.toast = { text: "Message sent", undo: !0 }, ctx.rerender(), hideAfter && (await ctx.sleep(hideAfter), d.toast = null, ctx.rerender());
     },
     /** A new email arrives at the top of the list (unread, slides in). args: {from, email, subject, snippet, body, date} */
     async receive(ctx, { from = "Priya Nair", email: email2 = "", subject = "", snippet = "", body = "", date = "now" } = {}) {
-      const d = ctx.data;
-      const e = { from, email: email2, subject, snippet: snippet || body, body: body || snippet, date, unread: true, fresh: true };
-      d.emails.unshift(e);
-      if (d.view === "email") d.open = (d.open || 0) + 1;
-      ctx.rerender();
-      await ctx.sleep(900);
-      e.fresh = false;
-      ctx.rerender();
+      let d = ctx.data, e = { from, email: email2, subject, snippet: snippet || body, body: body || snippet, date, unread: !0, fresh: !0 };
+      d.emails.unshift(e), d.view === "email" && (d.open = (d.open || 0) + 1), ctx.rerender(), await ctx.sleep(900), e.fresh = !1, ctx.rerender();
     },
     /** Close the compose dialog / reply box without sending. */
     async discard(ctx) {
-      ctx.data.compose = null;
-      ctx.data.reply = null;
-      ctx.rerender();
+      ctx.data.compose = null, ctx.data.reply = null, ctx.rerender();
     },
     /** Show or hide the snackbar. args: {text} (no text = hide) */
     async toast(ctx, { text = null } = {}) {
-      ctx.data.toast = text ? { text } : null;
-      ctx.rerender();
+      ctx.data.toast = text ? { text } : null, ctx.rerender();
     },
     async set(ctx, args) {
-      Object.assign(ctx.data, args);
-      ctx.rerender();
+      Object.assign(ctx.data, args), ctx.rerender();
     }
-  };
-  var NOTE = "Built from memory of the 2024+ Material 3 Gmail web UI. Needs a real screenshot (reference/gmail/) to be trusted.";
-  var screens6 = {
+  }, NOTE = "Built from memory of the 2024+ Material 3 Gmail web UI. Needs a real screenshot (reference/gmail/) to be trusted.", screens6 = {
     inbox: { status: "inferred", reference: null, note: NOTE, example: {} },
     email: { status: "inferred", reference: null, note: NOTE + " Thread view (subject, sender, body, Reply/Forward).", example: { view: "email", open: 0 } },
     reply: { status: "inferred", reference: null, note: NOTE + " Inline reply box.", example: { view: "email", open: 0, reply: { body: "Looks good, I will send comments by Thursday." } } },
-    compose: { status: "inferred", reference: null, note: NOTE + " New Message dialog, bottom right.", example: { compose: { to: "priya.nair@example.com", subject: "Launch timeline", body: "Hi Priya,\n\nThe timeline looks good to me.\n\nAlex" } } },
-    sent: { status: "inferred", reference: null, note: NOTE + ' "Message sent" snackbar.', example: { toast: { text: "Message sent", undo: true } } }
+    compose: { status: "inferred", reference: null, note: NOTE + " New Message dialog, bottom right.", example: { compose: { to: "priya.nair@example.com", subject: "Launch timeline", body: `Hi Priya,
+
+The timeline looks good to me.
+
+Alex` } } },
+    sent: { status: "inferred", reference: null, note: NOTE + ' "Message sent" snackbar.', example: { toast: { text: "Message sent", undo: !0 } } }
   };
   registerApp("gmail", {
     label: "Gmail",
@@ -1819,44 +1388,24 @@ var ScreenKit = (() => {
     bell: "M12 22c1.1 0 2-.9 2-2h-4c0 1.1.89 2 2 2zm6-6v-5c0-3.07-1.64-5.64-4.5-6.32V4c0-.83-.67-1.5-1.5-1.5s-1.5.67-1.5 1.5v.68C7.63 5.36 6 7.92 6 11v5l-2 2v1h16v-1l-2-2zm-2 1H8v-6c0-2.48 1.51-4.5 4-4.5s4 2.02 4 4.5v6z",
     drag: "M20 9H4v2h16V9zM4 15h16v-2H4v2z",
     spark: "M12 2c.4 5.4 4.6 9.6 10 10-5.4.4-9.6 4.6-10 10-.4-5.4-4.6-9.6-10-10 5.4-.4 9.6-4.6 10-10z"
-  };
-  var mi2 = (n, s = 20, cls = "") => `<svg class="gc-i ${cls}" width="${s}" height="${s}" viewBox="0 0 24 24" fill="currentColor"><path d="${I2[n]}"/></svg>`;
-  var COLORS4 = { tomato: "#d50000", flamingo: "#e67c73", tangerine: "#f4511e", banana: "#f6bf26", sage: "#33b679", basil: "#0b8043", peacock: "#039be5", blueberry: "#3f51b5", lavender: "#7986cb", grape: "#8e24aa", graphite: "#616161" };
-  var col2 = (c) => COLORS4[c] || c || COLORS4.peacock;
-  var light = (c) => ["banana", "#f6bf26"].includes(c);
-  var MONTHS = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"];
-  var DOW = ["SUN", "MON", "TUE", "WED", "THU", "FRI", "SAT"];
-  var DOWL = ["Sunday", "Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"];
-  var day0 = (s) => {
-    const [y, m, d] = String(s).split("-").map(Number);
+  }, mi2 = (n, s = 20, cls = "") => `<svg class="gc-i ${cls}" width="${s}" height="${s}" viewBox="0 0 24 24" fill="currentColor"><path d="${I2[n]}"/></svg>`, COLORS4 = { tomato: "#d50000", flamingo: "#e67c73", tangerine: "#f4511e", banana: "#f6bf26", sage: "#33b679", basil: "#0b8043", peacock: "#039be5", blueberry: "#3f51b5", lavender: "#7986cb", grape: "#8e24aa", graphite: "#616161" }, col2 = (c) => COLORS4[c] || c || COLORS4.peacock, light = (c) => ["banana", "#f6bf26"].includes(c), MONTHS = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"], DOW = ["SUN", "MON", "TUE", "WED", "THU", "FRI", "SAT"], DOWL = ["Sunday", "Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"], day0 = (s) => {
+    let [y, m, d] = String(s).split("-").map(Number);
     return new Date(Date.UTC(y, m - 1, d));
-  };
-  var addDays = (dt, n) => new Date(dt.getTime() + n * 864e5);
-  var mins = (t) => {
-    const [h, m = 0] = String(t).split(":").map(Number);
+  }, addDays = (dt, n) => new Date(dt.getTime() + n * 864e5), mins = (t) => {
+    let [h, m = 0] = String(t).split(":").map(Number);
     return h * 60 + m;
   };
-  function hm(t, ampm = true) {
-    const m = mins(t);
-    let h = Math.floor(m / 60) % 24;
-    const mm = m % 60;
-    const ap = h >= 12 ? "pm" : "am";
-    h = h % 12 || 12;
-    return `${h}${mm ? ":" + String(mm).padStart(2, "0") : ""}${ampm ? ap : ""}`;
+  function hm(t, ampm = !0) {
+    let m = mins(t), h = Math.floor(m / 60) % 24, mm = m % 60, ap = h >= 12 ? "pm" : "am";
+    return h = h % 12 || 12, `${h}${mm ? ":" + String(mm).padStart(2, "0") : ""}${ampm ? ap : ""}`;
   }
   var range = (a, b) => {
-    const sameAp = mins(a) < 720 === mins(b) < 720;
+    let sameAp = mins(a) < 720 == mins(b) < 720;
     return `${hm(a, !sameAp)} \u2013 ${hm(b)}`;
-  };
-  var hmLong = (t) => {
-    const m = mins(t);
-    let h = Math.floor(m / 60) % 24;
-    const ap = h >= 12 ? "pm" : "am";
-    h = h % 12 || 12;
-    return `${h}:${String(m % 60).padStart(2, "0")}${ap}`;
-  };
-  var LOGO2 = (n = 31) => `<svg width="40" height="40" viewBox="0 0 40 40"><rect x="4" y="4" width="32" height="32" rx="3" fill="#fff"/><path d="M28 4h5a3 3 0 0 1 3 3v21h-8z" fill="#1967d2"/><path d="M28 28h8l-8 8z" fill="#ea4335"/><path d="M4 28h24v8H7a3 3 0 0 1-3-3z" fill="#34a853"/><path d="M28 28v8h-0z" fill="#188038"/><path d="M4 7a3 3 0 0 1 3-3h21v4H4z" fill="#4285f4"/><path d="M4 8h4v20H4z" fill="#fbbc04"/><rect x="8" y="8" width="20" height="20" fill="#fff"/><text x="18" y="24" text-anchor="middle" font-family="Inter,Arial" font-weight="600" font-size="12" fill="#1a73e8">${n}</text></svg>`;
-  var defaults7 = {
+  }, hmLong = (t) => {
+    let m = mins(t), h = Math.floor(m / 60) % 24, ap = h >= 12 ? "pm" : "am";
+    return h = h % 12 || 12, `${h}:${String(m % 60).padStart(2, "0")}${ap}`;
+  }, LOGO2 = (n = 31) => `<svg width="40" height="40" viewBox="0 0 40 40"><rect x="4" y="4" width="32" height="32" rx="3" fill="#fff"/><path d="M28 4h5a3 3 0 0 1 3 3v21h-8z" fill="#1967d2"/><path d="M28 28h8l-8 8z" fill="#ea4335"/><path d="M4 28h24v8H7a3 3 0 0 1-3-3z" fill="#34a853"/><path d="M28 28v8h-0z" fill="#188038"/><path d="M4 7a3 3 0 0 1 3-3h21v4H4z" fill="#4285f4"/><path d="M4 8h4v20H4z" fill="#fbbc04"/><rect x="8" y="8" width="20" height="20" fill="#fff"/><text x="18" y="24" text-anchor="middle" font-family="Inter,Arial" font-weight="600" font-size="12" fill="#1a73e8">${n}</text></svg>`, defaults7 = {
     weekStart: "2026-12-06",
     // a Sunday
     today: "2026-12-08",
@@ -1873,21 +1422,21 @@ var ScreenKit = (() => {
     other: [{ name: "Holidays in United Kingdom", color: "#0b8043" }],
     allDay: [{ title: "Release freeze", day: 3, span: 2, color: "basil" }],
     events: [
-      { title: "Weekly planning", day: 1, start: "09:00", end: "10:00", color: "peacock", meet: true, guests: ["Priya Nair", "Dev Patel"] },
+      { title: "Weekly planning", day: 1, start: "09:00", end: "10:00", color: "peacock", meet: !0, guests: ["Priya Nair", "Dev Patel"] },
       { title: "1:1 Dev / Alex", day: 1, start: "14:00", end: "14:30", color: "lavender" },
       { title: "Gym", day: 1, start: "18:00", end: "19:00", color: "sage" },
       { title: "Standup", day: 2, start: "09:30", end: "09:45", color: "peacock" },
-      { title: "Design review", day: 2, start: "11:00", end: "12:00", color: "grape", meet: true, location: "Room 4B", guests: ["Dev Patel", "Priya Nair", "Lena Fischer"], desc: "Walk through the new onboarding screens." },
+      { title: "Design review", day: 2, start: "11:00", end: "12:00", color: "grape", meet: !0, location: "Room 4B", guests: ["Dev Patel", "Priya Nair", "Lena Fischer"], desc: "Walk through the new onboarding screens." },
       { title: "Lunch with Maria", day: 2, start: "12:30", end: "13:30", color: "sage", location: "Ramen Ichi" },
       { title: "Focus time", day: 2, start: "14:00", end: "16:00", color: "graphite" },
       { title: "Standup", day: 3, start: "09:30", end: "09:45", color: "peacock" },
-      { title: "Q4 launch sync", day: 3, start: "10:00", end: "11:00", color: "tomato", meet: true },
+      { title: "Q4 launch sync", day: 3, start: "10:00", end: "11:00", color: "tomato", meet: !0 },
       { title: "Customer call: Northwind", day: 3, start: "15:00", end: "16:00", color: "tangerine" },
       { title: "Standup", day: 4, start: "09:30", end: "09:45", color: "peacock" },
       { title: "Press kit review", day: 4, start: "10:00", end: "11:00", color: "banana" },
       { title: "Hiring sync", day: 4, start: "13:00", end: "13:45", color: "blueberry" },
       { title: "Standup", day: 5, start: "09:30", end: "09:45", color: "peacock" },
-      { title: "Sprint demo", day: 5, start: "15:00", end: "16:00", color: "basil", meet: true },
+      { title: "Sprint demo", day: 5, start: "15:00", end: "16:00", color: "basil", meet: !0 },
       { title: "Team drinks", day: 5, start: "17:00", end: "18:30", color: "flamingo" },
       { title: "Farmers market", day: 6, start: "10:00", end: "11:30", color: "sage" }
     ],
@@ -1897,9 +1446,7 @@ var ScreenKit = (() => {
     // {title, day, start, end, color} quick create dialog
   };
   function header2(d, days) {
-    const a = days[0], b = days[6];
-    const title = d.title || (a.getUTCMonth() === b.getUTCMonth() ? `${MONTHS[a.getUTCMonth()]} ${a.getUTCFullYear()}` : `${MONTHS[a.getUTCMonth()].slice(0, 3)} \u2013 ${MONTHS[b.getUTCMonth()].slice(0, 3)} ${b.getUTCFullYear()}`);
-    const t = day0(d.today);
+    let a = days[0], b = days[6], title = d.title || (a.getUTCMonth() === b.getUTCMonth() ? `${MONTHS[a.getUTCMonth()]} ${a.getUTCFullYear()}` : `${MONTHS[a.getUTCMonth()].slice(0, 3)} \u2013 ${MONTHS[b.getUTCMonth()].slice(0, 3)} ${b.getUTCFullYear()}`), t = day0(d.today);
     return `<header class="gc-top"><span class="gc-ib" data-sk="menu">${mi2("menu", 24)}</span>
     <span class="gc-logo">${LOGO2(t.getUTCDate())}<b>Calendar</b></span>
     <span class="gc-ob" data-sk="today">Today</span><span class="gc-ib sm" data-sk="prev">${mi2("left", 24)}</span><span class="gc-ib sm" data-sk="next">${mi2("right", 24)}</span>
@@ -1910,22 +1457,16 @@ var ScreenKit = (() => {
     <span class="gc-ib">${mi2("apps", 24)}</span><span class="gc-av" style="background:#7b61ff">${esc(initials(d.user?.name || "A").slice(0, 1))}</span></header>`;
   }
   function mini(d, days) {
-    const ref2 = days[3];
-    const y = ref2.getUTCFullYear(), m = ref2.getUTCMonth();
-    const first = new Date(Date.UTC(y, m, 1));
-    const start = addDays(first, -first.getUTCDay());
-    const today = day0(d.today).getTime();
-    let cells = "";
+    let ref2 = days[3], y = ref2.getUTCFullYear(), m = ref2.getUTCMonth(), first = new Date(Date.UTC(y, m, 1)), start = addDays(first, -first.getUTCDay()), today = day0(d.today).getTime(), cells = "";
     for (let i = 0; i < 42; i++) {
-      const dt = addDays(start, i);
-      const cls = [dt.getUTCMonth() !== m ? "o" : "", dt.getTime() === today ? "t" : ""].join(" ");
+      let dt = addDays(start, i), cls = [dt.getUTCMonth() !== m ? "o" : "", dt.getTime() === today ? "t" : ""].join(" ");
       cells += `<span class="${cls}">${dt.getUTCDate()}</span>`;
     }
     return `<div class="gc-mini"><div class="gc-mh"><b>${MONTHS[m]} ${y}</b><span class="gc-ib xs">${mi2("left", 18)}</span><span class="gc-ib xs">${mi2("right", 18)}</span></div>
     <div class="gc-mg">${["S", "M", "T", "W", "T", "F", "S"].map((x) => `<i>${x}</i>`).join("")}${cells}</div></div>`;
   }
   function side(d, days) {
-    const cal = (c) => `<div class="gc-cal"><span class="gc-cb" style="background:${esc(c.color)}"><svg width="14" height="14" viewBox="0 0 24 24"><path fill="#fff" d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z"/></svg></span>${esc(c.name)}</div>`;
+    let cal = (c) => `<div class="gc-cal"><span class="gc-cb" style="background:${esc(c.color)}"><svg width="14" height="14" viewBox="0 0 24 24"><path fill="#fff" d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z"/></svg></span>${esc(c.name)}</div>`;
     return `<aside class="gc-side"><div class="gc-create" data-sk="create"><span class="gc-plus">${mi2("plus", 24)}</span><span>Create</span>${mi2("caret", 20)}</div>
     ${mini(d, days)}
     <div class="gc-people">${mi2("people", 20)}<span>Search for people</span></div>
@@ -1934,54 +1475,34 @@ var ScreenKit = (() => {
     <div class="gc-sh"><span>Other calendars</span><span class="gc-two">${mi2("plus", 20)}${mi2("up", 20)}</span></div>${(d.other || []).map(cal).join("")}</aside>`;
   }
   function layout(events) {
-    const out = events.map(() => ({ c: 0, n: 1 }));
+    let out = events.map(() => ({ c: 0, n: 1 }));
     for (let day = 0; day < 7; day++) {
-      const idx = events.map((e, i) => i).filter((i) => events[i].day === day).sort((a, b) => mins(events[a].start) - mins(events[b].start));
-      let group = [], end = -1;
-      const flush = () => {
-        const cols = [];
-        for (const i of group) {
+      let idx = events.map((e, i) => i).filter((i) => events[i].day === day).sort((a, b) => mins(events[a].start) - mins(events[b].start)), group = [], end = -1, flush = () => {
+        let cols = [];
+        for (let i of group) {
           let c = cols.findIndex((t) => t <= mins(events[i].start));
-          if (c < 0) {
-            c = cols.length;
-            cols.push(0);
-          }
-          cols[c] = mins(events[i].end);
-          out[i].c = c;
+          c < 0 && (c = cols.length, cols.push(0)), cols[c] = mins(events[i].end), out[i].c = c;
         }
-        for (const i of group) out[i].n = cols.length;
+        for (let i of group) out[i].n = cols.length;
         group = [];
       };
-      for (const i of idx) {
-        if (mins(events[i].start) >= end) {
-          flush();
-          end = -1;
-        }
-        group.push(i);
-        end = Math.max(end, mins(events[i].end));
-      }
+      for (let i of idx)
+        mins(events[i].start) >= end && (flush(), end = -1), group.push(i), end = Math.max(end, mins(events[i].end));
       flush();
     }
     return out;
   }
   function block(e, i, pos, h0, N, extra = "") {
-    const s = mins(e.start), en = mins(e.end), dur = en - s;
-    const top2 = (s - h0 * 60) / (N * 60) * 100, h = dur / (N * 60) * 100;
-    const w = 100 / pos.n;
-    const c = col2(e.color);
-    const short = dur < 50;
-    return `<div class="gc-ev${short ? " short" : ""}${light(e.color) ? " lt" : ""}${e.fresh ? " fresh" : ""}${extra}" data-sk="${i === "draft" ? "draft" : `event.${i}`}" style="top:${top2}%;height:calc(${h}% - 2px);left:calc(${pos.c * w}% + ${pos.c ? 0 : 0}px);width:calc(${w}% - ${pos.c === pos.n - 1 ? 12 : 2}px);background:${c}">
+    let s = mins(e.start), en = mins(e.end), dur = en - s, top2 = (s - h0 * 60) / (N * 60) * 100, h = dur / (N * 60) * 100, w = 100 / pos.n, c = col2(e.color), short = dur < 50;
+    return `<div class="gc-ev${short ? " short" : ""}${light(e.color) ? " lt" : ""}${e.fresh ? " fresh" : ""}${extra}" data-sk="${i === "draft" ? "draft" : `event.${i}`}" style="top:${top2}%;height:calc(${h}% - 2px);left:calc(${pos.c * w}% + ${pos.c, 0}px);width:calc(${w}% - ${pos.c === pos.n - 1 ? 12 : 2}px);background:${c}">
     <b>${esc(e.title || "(No title)")}</b>${short ? `<span>, ${hm(e.start)}</span>` : `<span>${range(e.start, e.end)}</span>${e.location && dur >= 60 ? `<span>${esc(e.location)}</span>` : ""}`}</div>`;
   }
   function anchor(day, start, h0, N, H2) {
-    const top2 = Math.max(0, (mins(start) - h0 * 60) / (N * 60) * 100 - 6);
-    const x = day < 4 ? `min(calc(72px + (100% - 72px) * ${(day + 1) / 7} + 8px), calc(100% - 456px))` : `max(8px, calc(72px + (100% - 72px) * ${day / 7} - 456px))`;
-    return `left:${x};top:min(${top2}%, calc(100% - ${H2}px))`;
+    let top2 = Math.max(0, (mins(start) - h0 * 60) / (N * 60) * 100 - 6);
+    return `left:${day < 4 ? `min(calc(72px + (100% - 72px) * ${(day + 1) / 7} + 8px), calc(100% - 456px))` : `max(8px, calc(72px + (100% - 72px) * ${day / 7} - 456px))`};top:min(${top2}%, calc(100% - ${H2}px))`;
   }
   function popover(d, e, h0, N, days) {
-    const dt = days[e.day];
-    const c = col2(e.color);
-    const guests = e.guests || [];
+    let dt = days[e.day], c = col2(e.color), guests = e.guests || [];
     return `<div class="gc-pop" data-sk="popover" style="${anchor(e.day, e.start, h0, N, 330)}">
     <div class="gc-pa"><span class="gc-ib xs">${mi2("pencil", 20)}</span><span class="gc-ib xs">${mi2("trash", 20)}</span><span class="gc-ib xs">${mi2("mail", 20)}</span><span class="gc-ib xs">${mi2("vdots", 20)}</span><span class="gc-ib xs" data-sk="popover.close">${mi2("close", 20)}</span></div>
     <div class="gc-pr"><span class="gc-sq" style="background:${c}"></span><div><h2>${esc(e.title)}</h2><p>${DOWL[e.day]}, ${MONTHS[dt.getUTCMonth()]} ${dt.getUTCDate()} \u22C5 ${range(e.start, e.end)}</p></div></div>
@@ -1993,7 +1514,7 @@ var ScreenKit = (() => {
     <div class="gc-pr"><span class="gc-pi">${mi2("event", 20)}</span><div><span>${esc(d.user?.name || "Alex Morgan")}</span></div></div></div>`;
   }
   function dialog(d, f, h0, N, days) {
-    const dt = days[f.day] || days[0];
+    let dt = days[f.day] || days[0];
     return `<div class="gc-dlg" data-sk="dialog" style="${anchor(f.day, f.start, h0, N, 470)}">
     <div class="gc-dh">${mi2("drag", 20)}<span class="gc-sp"></span><span class="gc-ib xs" data-sk="dialog.close">${mi2("close", 20)}</span></div>
     <div class="gc-dt"><div class="gc-tin" data-sk="title" data-sk-bind="draft.title" data-placeholder="Add title">${esc(f.title || "")}</div></div>
@@ -2007,26 +1528,10 @@ var ScreenKit = (() => {
     <div class="gc-df"><span class="gc-tb">More options</span><span class="gc-save" data-sk="save">Save</span></div></div>`;
   }
   function render7(d) {
-    const start = day0(d.weekStart);
-    const days = [...Array(7)].map((_, i) => addDays(start, i));
-    const today = day0(d.today).getTime();
-    const [h0, h1] = d.hours || [8, 19];
-    const N = h1 - h0;
-    const events = d.events || [];
-    const pos = layout(events);
-    const heads = days.map((dt, i) => `<div class="gc-dh0${dt.getTime() === today ? " today" : ""}" data-sk="dayhead.${i}"><small>${DOW[i]}</small><b>${dt.getUTCDate()}</b></div>`).join("");
-    const allday = (d.allDay || []).map((a) => `<div class="gc-ad" style="left:calc(${a.day / 7 * 100}% + 1px);width:calc(${(a.span || 1) / 7 * 100}% - 10px);background:${col2(a.color)}">${esc(a.title)}</div>`).join("");
-    const labels = [...Array(N)].map((_, i) => `<span style="top:${i / N * 100}%">${i ? `${(h0 + i) % 12 || 12} ${h0 + i >= 12 ? "PM" : "AM"}` : ""}</span>`).join("");
-    const nowM = d.now ? mins(d.now) : -1;
-    const cols = days.map((dt, di) => {
-      const slots = [...Array(N)].map((_, i) => `<div class="gc-slot" data-sk="slot.${di}.${h0 + i}"></div>`).join("");
-      const evs = events.map((e, i) => e.day === di ? block(e, i, pos[i], h0, N, d.open === i ? " sel" : "") : "").join("");
-      const ghost = d.draft && d.draft.day === di ? block({ ...d.draft, title: d.draft.title || "(No title)" }, "draft", { c: 0, n: 1 }, h0, N, " ghost") : "";
-      const now2 = dt.getTime() === today && nowM >= h0 * 60 && nowM <= h1 * 60 ? `<div class="gc-now" style="top:${(nowM - h0 * 60) / (N * 60) * 100}%"></div>` : "";
+    let start = day0(d.weekStart), days = [...Array(7)].map((_, i) => addDays(start, i)), today = day0(d.today).getTime(), [h0, h1] = d.hours || [8, 19], N = h1 - h0, events = d.events || [], pos = layout(events), heads = days.map((dt, i) => `<div class="gc-dh0${dt.getTime() === today ? " today" : ""}" data-sk="dayhead.${i}"><small>${DOW[i]}</small><b>${dt.getUTCDate()}</b></div>`).join(""), allday = (d.allDay || []).map((a) => `<div class="gc-ad" style="left:calc(${a.day / 7 * 100}% + 1px);width:calc(${(a.span || 1) / 7 * 100}% - 10px);background:${col2(a.color)}">${esc(a.title)}</div>`).join(""), labels = [...Array(N)].map((_, i) => `<span style="top:${i / N * 100}%">${i ? `${(h0 + i) % 12 || 12} ${h0 + i >= 12 ? "PM" : "AM"}` : ""}</span>`).join(""), nowM = d.now ? mins(d.now) : -1, cols = days.map((dt, di) => {
+      let slots = [...Array(N)].map((_, i) => `<div class="gc-slot" data-sk="slot.${di}.${h0 + i}"></div>`).join(""), evs = events.map((e, i) => e.day === di ? block(e, i, pos[i], h0, N, d.open === i ? " sel" : "") : "").join(""), ghost = d.draft && d.draft.day === di ? block({ ...d.draft, title: d.draft.title || "(No title)" }, "draft", { c: 0, n: 1 }, h0, N, " ghost") : "", now2 = dt.getTime() === today && nowM >= h0 * 60 && nowM <= h1 * 60 ? `<div class="gc-now" style="top:${(nowM - h0 * 60) / (N * 60) * 100}%"></div>` : "";
       return `<div class="gc-col" data-sk="day.${di}">${slots}${evs}${ghost}${now2}</div>`;
-    }).join("");
-    const open = d.open != null && events[d.open] ? popover(d, events[d.open], h0, N, days) : "";
-    const dlg = d.draft ? dialog(d, d.draft, h0, N, days) : "";
+    }).join(""), open = d.open != null && events[d.open] ? popover(d, events[d.open], h0, N, days) : "", dlg = d.draft ? dialog(d, d.draft, h0, N, days) : "";
     return `<div class="gc">${header2(d, days)}<div class="gc-mid">${side(d, days)}
     <main class="gc-main"><div class="gc-heads"><div class="gc-gut0"></div>${heads}</div>
       <div class="gc-allrow"><div class="gc-tz">${esc(d.tz)}</div><div class="gc-alls">${allday}</div></div>
@@ -2036,24 +1541,15 @@ var ScreenKit = (() => {
   var actions7 = {
     /** Add an event (block animates in). args: {title, day 0-6, start "HH:MM", end, color, location, meet, guests}. With no title, saves the open quick-create draft. */
     async createEvent(ctx, args = {}) {
-      const d = ctx.data;
-      const src = args.title != null ? { day: 2, start: "14:00", end: "15:00", color: "peacock", ...args } : d.draft;
+      let d = ctx.data, src = args.title != null ? { day: 2, start: "14:00", end: "15:00", color: "peacock", ...args } : d.draft;
       if (!src) return;
-      const e = { ...src, title: src.title || "(No title)", fresh: true };
-      d.events.push(e);
-      d.draft = null;
-      d.open = null;
-      ctx.rerender();
-      await ctx.sleep(800);
-      e.fresh = false;
-      ctx.rerender();
+      let e = { ...src, title: src.title || "(No title)", fresh: !0 };
+      d.events.push(e), d.draft = null, d.open = null, ctx.rerender(), await ctx.sleep(800), e.fresh = !1, ctx.rerender();
     },
     /** Open the quick-create dialog at a slot (ghost block appears). args: {day, start, end, title, color}; then type into "title". */
     async newEvent(ctx, { day = 2, start = "14:00", end, title = "", color = "peacock" } = {}) {
-      const e = end || `${String(Math.floor(mins(start) / 60) + 1).padStart(2, "0")}:${String(mins(start) % 60).padStart(2, "0")}`;
-      ctx.data.draft = { day, start, end: e, title, color };
-      ctx.data.open = null;
-      ctx.rerender();
+      let e = end || `${String(Math.floor(mins(start) / 60) + 1).padStart(2, "0")}:${String(mins(start) % 60).padStart(2, "0")}`;
+      ctx.data.draft = { day, start, end: e, title, color }, ctx.data.open = null, ctx.rerender();
     },
     /** Save the quick-create dialog. */
     async save(ctx, args) {
@@ -2061,23 +1557,16 @@ var ScreenKit = (() => {
     },
     /** Show the event details popover. args: {index} */
     async openEvent(ctx, { index = 0 } = {}) {
-      ctx.data.open = index;
-      ctx.data.draft = null;
-      ctx.rerender();
+      ctx.data.open = index, ctx.data.draft = null, ctx.rerender();
     },
     /** Close popover / dialog. */
     async close(ctx) {
-      ctx.data.open = null;
-      ctx.data.draft = null;
-      ctx.rerender();
+      ctx.data.open = null, ctx.data.draft = null, ctx.rerender();
     },
     async set(ctx, args) {
-      Object.assign(ctx.data, args);
-      ctx.rerender();
+      Object.assign(ctx.data, args), ctx.rerender();
     }
-  };
-  var NOTE2 = "Built from memory of the 2024+ Material 3 Google Calendar web UI. Needs a real screenshot (reference/google-calendar/) to be trusted.";
-  var screens7 = {
+  }, NOTE2 = "Built from memory of the 2024+ Material 3 Google Calendar web UI. Needs a real screenshot (reference/google-calendar/) to be trusted.", screens7 = {
     week: { status: "inferred", reference: null, note: NOTE2, example: {} },
     event: { status: "inferred", reference: null, note: NOTE2 + " Event details popover.", example: { open: 4 } },
     create: { status: "inferred", reference: null, note: NOTE2 + " Quick create dialog with ghost block.", example: { draft: { title: "Launch retro", day: 4, start: "15:00", end: "16:00", color: "peacock" } } }
@@ -2130,16 +1619,7 @@ var ScreenKit = (() => {
     left: "M15.41 7.41L14 6l-6 6 6 6 1.41-1.41L10.83 12z",
     right: "M10 6L8.59 7.41 13.17 12l-4.58 4.59L10 18l6-6z",
     people: "M16.5 13c-1.2 0-3.07.34-4.5 1-1.43-.67-3.3-1-4.5-1C5.33 13 1 14.08 1 16.25V19h22v-2.75c0-2.17-4.33-3.25-6.5-3.25zm-4 4.5h-10v-1.25c0-.54 2.56-1.75 5-1.75s5 1.21 5 1.75v1.25zm9 0H14v-1.25c0-.46-.2-.86-.52-1.22.88-.3 1.96-.53 3.02-.53 2.44 0 5 1.21 5 1.75v1.25zM7.5 12c1.93 0 3.5-1.57 3.5-3.5S9.43 5 7.5 5 4 6.57 4 8.5 5.57 12 7.5 12zm0-5.5c1.1 0 2 .9 2 2s-.9 2-2 2-2-.9-2-2 .9-2 2-2zm9 5.5c1.93 0 3.5-1.57 3.5-3.5S18.43 5 16.5 5 13 6.57 13 8.5s1.57 3.5 3.5 3.5zm0-5.5c1.1 0 2 .9 2 2s-.9 2-2 2-2-.9-2-2 .9-2 2-2z"
-  };
-  var mi3 = (n, s = 20, cls = "") => `<svg class="gs-i ${cls}" width="${s}" height="${s}" viewBox="0 0 24 24" fill="currentColor"><path d="${I3[n]}"/></svg>`;
-  var ICON = `<svg width="28" height="38" viewBox="0 0 28 38"><path d="M2.5 0H18l10 10v25.5a2.5 2.5 0 0 1-2.5 2.5h-23A2.5 2.5 0 0 1 0 35.5v-33A2.5 2.5 0 0 1 2.5 0z" fill="#0f9d58"/><path d="M18 0l10 10h-7.5A2.5 2.5 0 0 1 18 7.5z" fill="#87ceac"/><path d="M6 17h16v12H6zm2 2v2h5v-2zm7 0v2h5v-2zm-7 4v2h5v-2zm7 0v2h5v-2z" fill="#f1f1f1" fill-rule="evenodd"/></svg>`;
-  var COLS = "ABCDEFGHIJKLMNOPQRSTUVWXYZ".split("");
-  var RH = 21;
-  var HW = 46;
-  var DW = 100;
-  var tint = (t) => esc(t).replace(/([A-Z]+\d+(?::[A-Z]+\d+)?)/g, '<span class="gs-ref">$1</span>');
-  var MENUS = ["File", "Edit", "View", "Insert", "Format", "Data", "Tools", "Extensions", "Help"];
-  var defaults8 = {
+  }, mi3 = (n, s = 20, cls = "") => `<svg class="gs-i ${cls}" width="${s}" height="${s}" viewBox="0 0 24 24" fill="currentColor"><path d="${I3[n]}"/></svg>`, ICON = '<svg width="28" height="38" viewBox="0 0 28 38"><path d="M2.5 0H18l10 10v25.5a2.5 2.5 0 0 1-2.5 2.5h-23A2.5 2.5 0 0 1 0 35.5v-33A2.5 2.5 0 0 1 2.5 0z" fill="#0f9d58"/><path d="M18 0l10 10h-7.5A2.5 2.5 0 0 1 18 7.5z" fill="#87ceac"/><path d="M6 17h16v12H6zm2 2v2h5v-2zm7 0v2h5v-2zm-7 4v2h5v-2zm7 0v2h5v-2z" fill="#f1f1f1" fill-rule="evenodd"/></svg>', COLS = "ABCDEFGHIJKLMNOPQRSTUVWXYZ".split(""), RH = 21, HW = 46, DW = 100, tint = (t) => esc(t).replace(/([A-Z]+\d+(?::[A-Z]+\d+)?)/g, '<span class="gs-ref">$1</span>'), MENUS = ["File", "Edit", "View", "Insert", "Format", "Data", "Tools", "Extensions", "Help"], defaults8 = {
     title: "Q4 Budget",
     cells: {
       A1: "Category",
@@ -2181,64 +1661,51 @@ var ScreenKit = (() => {
     rowCount: 40,
     users: [{ name: "Priya Nair", color: "#e8710a" }],
     user: { name: "Alex Morgan" }
-  };
-  var parse = (ref2) => {
-    const m = /^([A-Z]+)(\d+)$/.exec(String(ref2).toUpperCase());
+  }, parse = (ref2) => {
+    let m = /^([A-Z]+)(\d+)$/.exec(String(ref2).toUpperCase());
     return m ? { c: COLS.indexOf(m[1]), r: Number(m[2]) } : null;
-  };
-  var ref = (c, r) => `${COLS[c]}${r}`;
+  }, ref = (c, r) => `${COLS[c]}${r}`;
   function cellsOf(d) {
     if (!d.rows) return d.cells || {};
-    const out = {};
-    d.rows.forEach((row2, r) => row2.forEach((v, c) => {
-      if (v !== "" && v != null) out[ref(c, r + 1)] = v;
-    }));
-    return out;
+    let out = {};
+    return d.rows.forEach((row2, r) => row2.forEach((v, c) => {
+      v !== "" && v != null && (out[ref(c, r + 1)] = v);
+    })), out;
   }
   function expand(a, b) {
-    const p = parse(a), q = parse(b);
+    let p = parse(a), q = parse(b);
     if (!p || !q) return [];
-    const out = [];
+    let out = [];
     for (let r = Math.min(p.r, q.r); r <= Math.max(p.r, q.r); r++) for (let c = Math.min(p.c, q.c); c <= Math.max(p.c, q.c); c++) out.push(ref(c, r));
     return out;
   }
   function evaluate(raw, cells, depth = 0) {
-    if (typeof raw !== "string" || raw[0] !== "=") return raw;
+    if (typeof raw != "string" || raw[0] !== "=") return raw;
     if (depth > 20) return "#REF!";
-    const val = (r) => {
-      const v = evaluate(cells[r], cells, depth + 1);
-      const n = typeof v === "number" ? v : parseFloat(v);
+    let val = (r) => {
+      let v = evaluate(cells[r], cells, depth + 1), n = typeof v == "number" ? v : parseFloat(v);
       return Number.isFinite(n) ? n : 0;
-    };
-    const nums = (args) => args.split(",").flatMap((a) => {
+    }, nums = (args) => args.split(",").flatMap((a) => {
       a = a.trim();
-      const m = /^([A-Z]+\d+):([A-Z]+\d+)$/.exec(a);
+      let m = /^([A-Z]+\d+):([A-Z]+\d+)$/.exec(a);
       if (m) return expand(m[1], m[2]).filter((r) => cells[r] !== void 0 && cells[r] !== "").map(val);
       if (/^[A-Z]+\d+$/.test(a)) return [val(a)];
-      const n = parseFloat(a);
+      let n = parseFloat(a);
       return Number.isFinite(n) ? [n] : [];
-    });
-    const FN = { SUM: (a) => a.reduce((x, y) => x + y, 0), AVERAGE: (a) => a.length ? a.reduce((x, y) => x + y, 0) / a.length : 0, MIN: (a) => Math.min(...a), MAX: (a) => Math.max(...a), COUNT: (a) => a.length };
-    let ex = raw.slice(1).toUpperCase();
-    ex = ex.replace(/\b(SUM|AVERAGE|MIN|MAX|COUNT)\(([^()]*)\)/g, (_, f, args) => String(FN[f](nums(args))));
-    ex = ex.replace(/\b([A-Z]+\d+)\b/g, (r) => String(val(r)));
-    if (!/^[\d+\-*/(). eE]+$/.test(ex)) return "#ERROR!";
+    }), FN = { SUM: (a) => a.reduce((x, y) => x + y, 0), AVERAGE: (a) => a.length ? a.reduce((x, y) => x + y, 0) / a.length : 0, MIN: (a) => Math.min(...a), MAX: (a) => Math.max(...a), COUNT: (a) => a.length }, ex = raw.slice(1).toUpperCase();
+    if (ex = ex.replace(/\b(SUM|AVERAGE|MIN|MAX|COUNT)\(([^()]*)\)/g, (_, f, args) => String(FN[f](nums(args)))), ex = ex.replace(/\b([A-Z]+\d+)\b/g, (r) => String(val(r))), !/^[\d+\-*/(). eE]+$/.test(ex)) return "#ERROR!";
     try {
-      const v = Function(`"use strict";return (${ex})`)();
+      let v = Function(`"use strict";return (${ex})`)();
       return Number.isFinite(v) ? Math.round(v * 1e10) / 1e10 : "#DIV/0!";
     } catch {
       return "#ERROR!";
     }
   }
   function show(v, f) {
-    if (typeof v !== "number") return esc(v ?? "");
-    if (f === "currency") return (v < 0 ? "-$" : "$") + Math.abs(v).toLocaleString("en-US", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
-    if (f === "percent") return (v * 100).toFixed(2) + "%";
-    if (f === "number") return v.toLocaleString("en-US", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
-    return String(v);
+    return typeof v != "number" ? esc(v ?? "") : f === "currency" ? (v < 0 ? "-$" : "$") + Math.abs(v).toLocaleString("en-US", { minimumFractionDigits: 2, maximumFractionDigits: 2 }) : f === "percent" ? (v * 100).toFixed(2) + "%" : f === "number" ? v.toLocaleString("en-US", { minimumFractionDigits: 2, maximumFractionDigits: 2 }) : String(v);
   }
   function top(d) {
-    const users = (d.users || []).map((u) => `<span class="gs-av" style="background:${esc(u.color)};box-shadow:0 0 0 2px ${esc(u.color)}">${esc(initials(u.name).slice(0, 1))}</span>`).join("");
+    let users = (d.users || []).map((u) => `<span class="gs-av" style="background:${esc(u.color)};box-shadow:0 0 0 2px ${esc(u.color)}">${esc(initials(u.name).slice(0, 1))}</span>`).join("");
     return `<header class="gs-top"><span class="gs-logo">${ICON}</span>
     <div class="gs-tt"><div class="gs-t1"><span class="gs-title" data-sk="title">${esc(d.title)}</span>${mi3("star", 20)}${mi3("folder", 20)}${mi3("cloud", 20)}</div>
       <div class="gs-menus">${MENUS.map((m) => `<span data-sk="menu.${m.toLowerCase()}">${m}</span>`).join("")}</div></div>
@@ -2246,7 +1713,7 @@ var ScreenKit = (() => {
     <span class="gs-share" data-sk="share">${mi3("lock", 18)}<span>Share</span></span><span class="gs-ib gs-gem">${mi3("spark", 22)}</span><span class="gs-av me">${esc(initials(d.user?.name || "A").slice(0, 1))}</span></header>`;
   }
   function toolbar() {
-    const b = (n) => `<span class="gs-tb">${mi3(n, 20)}</span>`, sep = '<span class="gs-sep"></span>';
+    let b = (n) => `<span class="gs-tb">${mi3(n, 20)}</span>`, sep = '<span class="gs-sep"></span>';
     return `<div class="gs-tools"><span class="gs-menuq">${mi3("search", 20)}<span>Menus</span></span>${b("undo")}${b("redo")}${b("print")}${b("paint")}<span class="gs-dd">100%${mi3("caret", 18)}</span>${sep}
     <span class="gs-tx">$</span><span class="gs-tx">%</span><span class="gs-tx sm">.0<sub>\u2190</sub></span><span class="gs-tx sm">.00<sub>\u2192</sub></span><span class="gs-dd">123${mi3("caret", 18)}</span>${sep}
     <span class="gs-dd wide">Defaults (Ari\u2026${mi3("caret", 18)}</span>${sep}<span class="gs-tb">${mi3("minus", 18)}</span><span class="gs-size">10</span><span class="gs-tb">${mi3("plus", 18)}</span>${sep}
@@ -2254,44 +1721,20 @@ var ScreenKit = (() => {
     <span class="gs-sp"></span>${b("up")}</div>`;
   }
   function render8(d) {
-    const cells = cellsOf(d);
-    const fmts = d.rows ? d.rowFormats || {} : d.formats || {};
-    const bold = new Set(d.rows ? (d.rows[0] || []).map((_, c) => ref(c, 1)) : d.bold || []);
-    const fills = d.rows ? {} : d.fills || {};
-    const widths = COLS.map((c) => (d.colWidths || {})[c] || DW);
-    const xs = widths.reduce((a, w) => (a.push(a[a.length - 1] + w), a), [0]);
-    const N = d.rowCount || 40;
-    const sel = parse(d.selected) || { c: 0, r: 1 };
-    const editing = d.edit != null;
-    const raw = cells[d.selected];
-    const fx = editing ? d.edit : raw ?? "";
-    const rng2 = d.range || editing && /([A-Z]+\d+):([A-Z]+\d+)/.exec(String(d.edit).toUpperCase())?.[0] || null;
-    const colHead = COLS.map((c, i) => `<div class="gs-ch${i === sel.c ? " on" : ""}" style="left:${HW + xs[i]}px;width:${widths[i]}px" data-sk="col.${c}">${c}</div>`).join("");
-    const rowHead = [...Array(N)].map((_, r) => `<div class="gs-rh${r + 1 === sel.r ? " on" : ""}" style="top:${r * RH}px" data-sk="row.${r + 1}">${r + 1}</div>`).join("");
-    let body = "";
+    let cells = cellsOf(d), fmts = d.rows ? d.rowFormats || {} : d.formats || {}, bold = new Set(d.rows ? (d.rows[0] || []).map((_, c) => ref(c, 1)) : d.bold || []), fills = d.rows ? {} : d.fills || {}, widths = COLS.map((c) => (d.colWidths || {})[c] || DW), xs = widths.reduce((a, w) => (a.push(a[a.length - 1] + w), a), [0]), N = d.rowCount || 40, sel = parse(d.selected) || { c: 0, r: 1 }, editing = d.edit != null, raw = cells[d.selected], fx = editing ? d.edit : raw ?? "", rng2 = d.range || editing && /([A-Z]+\d+):([A-Z]+\d+)/.exec(String(d.edit).toUpperCase())?.[0] || null, colHead = COLS.map((c, i) => `<div class="gs-ch${i === sel.c ? " on" : ""}" style="left:${HW + xs[i]}px;width:${widths[i]}px" data-sk="col.${c}">${c}</div>`).join(""), rowHead = [...Array(N)].map((_, r) => `<div class="gs-rh${r + 1 === sel.r ? " on" : ""}" style="top:${r * RH}px" data-sk="row.${r + 1}">${r + 1}</div>`).join(""), body = "";
     for (let r = 1; r <= N; r++) for (let c = 0; c < COLS.length; c++) {
-      const k = ref(c, r);
-      const v = cells[k];
-      const has = v !== void 0 && v !== "";
-      const val = has ? evaluate(v, cells) : "";
-      const num = typeof val === "number";
-      const f = fmts[k] || fmts[COLS[c]];
-      const style = `left:${xs[c]}px;top:${(r - 1) * RH}px;width:${widths[c]}px${fills[k] ? `;background:${esc(fills[k])}` : ""}`;
+      let k = ref(c, r), v = cells[k], has = v !== void 0 && v !== "", val = has ? evaluate(v, cells) : "", num = typeof val == "number", f = fmts[k] || fmts[COLS[c]], style = `left:${xs[c]}px;top:${(r - 1) * RH}px;width:${widths[c]}px${fills[k] ? `;background:${esc(fills[k])}` : ""}`;
       body += `<div class="gs-c${num ? " n" : ""}${bold.has(k) ? " b" : ""}${String(val).startsWith("#") ? " err" : ""}" style="${style}" data-sk="cell.${k}">${has ? num ? show(val, r === 1 ? null : f) : esc(val) : ""}</div>`;
     }
     let rangeBox = "";
     if (rng2) {
-      const [a, b] = rng2.split(":").map(parse);
+      let [a, b] = rng2.split(":").map(parse);
       if (a && b) {
-        const c0 = Math.min(a.c, b.c), c1 = Math.max(a.c, b.c), r0 = Math.min(a.r, b.r), r1 = Math.max(a.r, b.r);
+        let c0 = Math.min(a.c, b.c), c1 = Math.max(a.c, b.c), r0 = Math.min(a.r, b.r), r1 = Math.max(a.r, b.r);
         rangeBox = `<div class="gs-range${editing ? " f" : ""}" style="left:${xs[c0]}px;top:${(r0 - 1) * RH}px;width:${xs[c1 + 1] - xs[c0]}px;height:${(r1 - r0 + 1) * RH}px"></div>`;
       }
     }
-    const sx = xs[sel.c], sy = (sel.r - 1) * RH, sw = widths[sel.c];
-    const selBox = `<div class="gs-sel${editing ? " ed" : ""}" style="left:${sx}px;top:${sy}px;width:${sw}px;height:${RH}px">${editing ? "" : "<i></i>"}</div>`;
-    const editor = editing ? `<div class="gs-editor" style="left:${sx}px;top:${sy}px;min-width:${sw}px" data-sk="editor" data-sk-bind="edit" data-placeholder="">${String(d.edit).startsWith("=") ? tint(d.edit) : esc(d.edit)}</div>` : "";
-    const hint = editing && /^=\s*SUM\(/i.test(d.edit || "") ? `<div class="gs-hint" style="left:${sx}px;top:${sy + RH + 6}px"><b>SUM</b>(value1, [value2, \u2026])</div>` : "";
-    const sheets = (d.sheets || ["Sheet1"]).map((s, i) => `<span class="gs-sheet${i === (d.activeSheet || 0) ? " on" : ""}" data-sk="sheet.${i}">${esc(s)}${mi3("caret", 18)}</span>`).join("");
+    let sx = xs[sel.c], sy = (sel.r - 1) * RH, sw = widths[sel.c], selBox = `<div class="gs-sel${editing ? " ed" : ""}" style="left:${sx}px;top:${sy}px;width:${sw}px;height:${RH}px">${editing ? "" : "<i></i>"}</div>`, editor = editing ? `<div class="gs-editor" style="left:${sx}px;top:${sy}px;min-width:${sw}px" data-sk="editor" data-sk-bind="edit" data-placeholder="">${String(d.edit).startsWith("=") ? tint(d.edit) : esc(d.edit)}</div>` : "", hint = editing && /^=\s*SUM\(/i.test(d.edit || "") ? `<div class="gs-hint" style="left:${sx}px;top:${sy + RH + 6}px"><b>SUM</b>(value1, [value2, \u2026])</div>` : "", sheets = (d.sheets || ["Sheet1"]).map((s, i) => `<span class="gs-sheet${i === (d.activeSheet || 0) ? " on" : ""}" data-sk="sheet.${i}">${esc(s)}${mi3("caret", 18)}</span>`).join("");
     return `<div class="gs">${top(d)}${toolbar()}
     <div class="gs-fbar"><span class="gs-name" data-sk="namebox">${esc(d.selected || "")}${mi3("caret", 18)}</span><span class="gs-fx">fx</span>
       <div class="gs-formula" data-sk="formula" data-sk-bind="edit" data-placeholder="">${editing && String(fx).startsWith("=") ? tint(fx) : esc(fx)}</div></div>
@@ -2301,64 +1744,38 @@ var ScreenKit = (() => {
       <aside class="gs-rail"><span class="gs-ra" style="background:#1a73e8"><b>31</b></span><span class="gs-ra" style="background:#fbbc04">${mi3("spark", 14)}</span><span class="gs-ra" style="background:#1a73e8"><i class="gs-chk"></i></span><span class="gs-ra" style="background:#1a73e8">${mi3("people", 14)}</span><span class="gs-rd"></span>${mi3("plus", 20)}</aside></div>
     <footer class="gs-foot"><span class="gs-ib sm" data-sk="addsheet">${mi3("plus", 20)}</span><span class="gs-ib sm">${mi3("menu", 20)}</span>${sheets}<span class="gs-sp"></span><span class="gs-explore">${mi3("spark", 18)}</span><span class="gs-ib sm">${mi3("right", 20)}</span></footer></div>`;
   }
-  var ensureCells = (d) => {
-    if (d.rows) {
-      d.formats = d.rowFormats || {};
-      d.bold = (d.rows[0] || []).map((_, c) => ref(c, 1));
-      d.fills = {};
-      d.cells = cellsOf(d);
-      d.rows = null;
-    }
-    d.cells ||= {};
-    return d.cells;
-  };
-  var actions8 = {
+  var ensureCells = (d) => (d.rows && (d.formats = d.rowFormats || {}, d.bold = (d.rows[0] || []).map((_, c) => ref(c, 1)), d.fills = {}, d.cells = cellsOf(d), d.rows = null), d.cells ||= {}, d.cells), actions8 = {
     /** Select a cell (ends editing). args: {cell} */
     async select(ctx, { cell = "A1" } = {}) {
-      const d = ctx.data;
-      d.selected = cell.toUpperCase();
-      d.edit = null;
-      ctx.rerender();
+      let d = ctx.data;
+      d.selected = cell.toUpperCase(), d.edit = null, ctx.rerender();
     },
     /** Start editing the selected cell (or {cell}); then type into "editor" or "formula". args: {cell, text} */
     async edit(ctx, { cell, text = "" } = {}) {
-      const d = ctx.data;
-      if (cell) d.selected = cell.toUpperCase();
-      d.edit = text;
-      ctx.rerender();
+      let d = ctx.data;
+      cell && (d.selected = cell.toUpperCase()), d.edit = text, ctx.rerender();
     },
     /** Write the edit buffer into the selected cell (formulas like =SUM(B2:B5) are evaluated). args: {move: down|right|none} */
     async commit(ctx, { move = "down" } = {}) {
-      const d = ctx.data;
+      let d = ctx.data;
       if (d.edit == null) return;
-      const cells = ensureCells(d);
-      const t = String(d.edit);
-      const n = Number(t.replace(/[$,]/g, ""));
-      cells[d.selected] = t.trim() !== "" && !t.startsWith("=") && Number.isFinite(n) ? n : t;
-      d.edit = null;
-      d.range = null;
-      const p = parse(d.selected);
-      if (p && move === "down") d.selected = ref(p.c, p.r + 1);
-      else if (p && move === "right" && p.c < COLS.length - 1) d.selected = ref(p.c + 1, p.r);
-      ctx.rerender();
+      let cells = ensureCells(d), t = String(d.edit), n = Number(t.replace(/[$,]/g, ""));
+      cells[d.selected] = t.trim() !== "" && !t.startsWith("=") && Number.isFinite(n) ? n : t, d.edit = null, d.range = null;
+      let p = parse(d.selected);
+      p && move === "down" ? d.selected = ref(p.c, p.r + 1) : p && move === "right" && p.c < COLS.length - 1 && (d.selected = ref(p.c + 1, p.r)), ctx.rerender();
     },
     /** Cancel editing. */
     async cancel(ctx) {
-      ctx.data.edit = null;
-      ctx.rerender();
+      ctx.data.edit = null, ctx.rerender();
     },
     /** Highlight a range. args: {range: "B2:B5"} (null clears) */
     async range(ctx, { range: range2 = null } = {}) {
-      ctx.data.range = range2;
-      ctx.rerender();
+      ctx.data.range = range2, ctx.rerender();
     },
     async set(ctx, args) {
-      Object.assign(ctx.data, args);
-      ctx.rerender();
+      Object.assign(ctx.data, args), ctx.rerender();
     }
-  };
-  var NOTE3 = "Built from memory of the 2024+ Material 3 Google Sheets web UI. Needs a real screenshot (reference/google-sheets/) to be trusted.";
-  var screens8 = {
+  }, NOTE3 = "Built from memory of the 2024+ Material 3 Google Sheets web UI. Needs a real screenshot (reference/google-sheets/) to be trusted.", screens8 = {
     sheet: { status: "inferred", reference: null, note: NOTE3, example: {} },
     editing: { status: "inferred", reference: null, note: NOTE3 + " Cell editor + formula bar while typing a formula.", example: { selected: "B6", edit: "=SUM(B2:B5)" } }
   };
@@ -2411,12 +1828,7 @@ var ScreenKit = (() => {
     tabs: "M3 13h2v-2H3v2zm0 4h2v-2H3v2zm0-8h2V7H3v2zm4 4h14v-2H7v2zm0 4h14v-2H7v2zM7 7v2h14V7H7z",
     spark: "M12 2c.4 5.4 4.6 9.6 10 10-5.4.4-9.6 4.6-10 10-.4-5.4-4.6-9.6-10-10 5.4-.4 9.6-4.6 10-10z",
     people: "M16.5 13c-1.2 0-3.07.34-4.5 1-1.43-.67-3.3-1-4.5-1C5.33 13 1 14.08 1 16.25V19h22v-2.75c0-2.17-4.33-3.25-6.5-3.25zm-4 4.5h-10v-1.25c0-.54 2.56-1.75 5-1.75s5 1.21 5 1.75v1.25zm9 0H14v-1.25c0-.46-.2-.86-.52-1.22.88-.3 1.96-.53 3.02-.53 2.44 0 5 1.21 5 1.75v1.25zM7.5 12c1.93 0 3.5-1.57 3.5-3.5S9.43 5 7.5 5 4 6.57 4 8.5 5.57 12 7.5 12zm0-5.5c1.1 0 2 .9 2 2s-.9 2-2 2-2-.9-2-2 .9-2 2-2zm9 5.5c1.93 0 3.5-1.57 3.5-3.5S18.43 5 16.5 5 13 6.57 13 8.5s1.57 3.5 3.5 3.5zm0-5.5c1.1 0 2 .9 2 2s-.9 2-2 2-2-.9-2-2 .9-2 2-2z"
-  };
-  var mi4 = (n, s = 20, cls = "") => `<svg class="gd-i ${cls}" width="${s}" height="${s}" viewBox="0 0 24 24" fill="currentColor"><path d="${I4[n]}"/></svg>`;
-  var ICON2 = `<svg width="28" height="38" viewBox="0 0 28 38"><path d="M2.5 0H18l10 10v25.5a2.5 2.5 0 0 1-2.5 2.5h-23A2.5 2.5 0 0 1 0 35.5v-33A2.5 2.5 0 0 1 2.5 0z" fill="#4285f4"/><path d="M18 0l10 10h-7.5A2.5 2.5 0 0 1 18 7.5z" fill="#a1c2fa"/><path d="M7 17h14v2H7zm0 4h14v2H7zm0 4h14v2H7zm0 4h10v2H7z" fill="#f1f1f1"/></svg>`;
-  var MENUS2 = ["File", "Edit", "View", "Insert", "Format", "Tools", "Extensions", "Help"];
-  var STYLE = { title: "Title", h1: "Heading 1", h2: "Heading 2", h3: "Heading 3", p: "Normal text", li: "Normal text" };
-  var defaults9 = {
+  }, mi4 = (n, s = 20, cls = "") => `<svg class="gd-i ${cls}" width="${s}" height="${s}" viewBox="0 0 24 24" fill="currentColor"><path d="${I4[n]}"/></svg>`, ICON2 = '<svg width="28" height="38" viewBox="0 0 28 38"><path d="M2.5 0H18l10 10v25.5a2.5 2.5 0 0 1-2.5 2.5h-23A2.5 2.5 0 0 1 0 35.5v-33A2.5 2.5 0 0 1 2.5 0z" fill="#4285f4"/><path d="M18 0l10 10h-7.5A2.5 2.5 0 0 1 18 7.5z" fill="#a1c2fa"/><path d="M7 17h14v2H7zm0 4h14v2H7zm0 4h14v2H7zm0 4h10v2H7z" fill="#f1f1f1"/></svg>', MENUS2 = ["File", "Edit", "View", "Insert", "Format", "Tools", "Extensions", "Help"], STYLE = { title: "Title", h1: "Heading 1", h2: "Heading 2", h3: "Heading 3", p: "Normal text", li: "Normal text" }, defaults9 = {
     title: "Project brief",
     blocks: [
       { type: "h1", text: "Q4 launch: project brief" },
@@ -2431,7 +1843,7 @@ var ScreenKit = (() => {
     // text being typed at the end of the document (target "body")
     draftType: "p",
     // style of the draft paragraph: p | h1 | h2 | h3 | li | title
-    caret: true,
+    caret: !0,
     // blinking caret at the end of the draft
     collaborators: [{ name: "Priya Nair", color: "#e8710a" }, { name: "Dev Patel", color: "#188038" }],
     cursors: [],
@@ -2440,7 +1852,7 @@ var ScreenKit = (() => {
     zoom: "100%"
   };
   function header3(d) {
-    const users = (d.collaborators || []).map((u, i) => `<span class="gd-av" data-sk="collab.${i}" style="background:${esc(u.color)};box-shadow:0 0 0 2px #f9fbfd,0 0 0 4px ${esc(u.color)}">${esc(initials(u.name).slice(0, 1))}</span>`).join("");
+    let users = (d.collaborators || []).map((u, i) => `<span class="gd-av" data-sk="collab.${i}" style="background:${esc(u.color)};box-shadow:0 0 0 2px #f9fbfd,0 0 0 4px ${esc(u.color)}">${esc(initials(u.name).slice(0, 1))}</span>`).join("");
     return `<header class="gd-top"><span class="gd-logo">${ICON2}</span>
     <div class="gd-tt"><div class="gd-t1"><span class="gd-name" data-sk="title">${esc(d.title)}</span>${mi4("star", 20)}${mi4("folder", 20)}${mi4("cloud", 20)}</div>
       <div class="gd-menus">${MENUS2.map((m) => `<span data-sk="menu.${m.toLowerCase()}">${m}</span>`).join("")}</div></div>
@@ -2448,7 +1860,7 @@ var ScreenKit = (() => {
     <span class="gd-share" data-sk="share">${mi4("lock", 18)}<span>Share</span></span><span class="gd-ib gd-gem">${mi4("spark", 22)}</span><span class="gd-me">${esc(initials(d.user?.name || "A").slice(0, 1))}</span></header>`;
   }
   function toolbar2(d) {
-    const b = (n) => `<span class="gd-tb">${mi4(n, 20)}</span>`, sep = '<span class="gd-sep"></span>';
+    let b = (n) => `<span class="gd-tb">${mi4(n, 20)}</span>`, sep = '<span class="gd-sep"></span>';
     return `<div class="gd-tools"><span class="gd-menuq">${mi4("search", 20)}<span>Menus</span></span>${b("undo")}${b("redo")}${b("print")}${b("spell")}${b("paint")}<span class="gd-dd">${esc(d.zoom)}${mi4("caret", 18)}</span>${sep}
     <span class="gd-dd w1" data-sk="style">${STYLE[d.draftType] || "Normal text"}${mi4("caret", 18)}</span>${sep}<span class="gd-dd w2">Arial${mi4("caret", 18)}</span>${sep}
     <span class="gd-tb">${mi4("minus", 18)}</span><span class="gd-size">11</span><span class="gd-tb">${mi4("plus", 18)}</span>${sep}
@@ -2458,24 +1870,18 @@ var ScreenKit = (() => {
   function ruler() {
     let ticks = "";
     for (let i = 0; i <= 68; i++) {
-      const x = i * 12;
-      const inch = i % 8 === 0, half = i % 4 === 0;
-      if (inch && i > 0 && i < 68) ticks += `<text x="${x}" y="15" text-anchor="middle">${i / 8}</text>`;
-      else ticks += `<line x1="${x}" x2="${x}" y1="${half ? 9 : 11}" y2="${half ? 15 : 13}"/>`;
+      let x = i * 12, inch = i % 8 === 0, half = i % 4 === 0;
+      inch && i > 0 && i < 68 ? ticks += `<text x="${x}" y="15" text-anchor="middle">${i / 8}</text>` : ticks += `<line x1="${x}" x2="${x}" y1="${half ? 9 : 11}" y2="${half ? 15 : 13}"/>`;
     }
     return `<div class="gd-ruler"><svg width="816" height="22" viewBox="0 0 816 22"><rect x="0" y="3" width="96" height="16" fill="#e8eaed"/><rect x="720" y="3" width="96" height="16" fill="#e8eaed"/><rect x="96" y="3" width="624" height="16" fill="#fff"/><g transform="translate(96 0)" stroke="#80868b" fill="#5f6368" font-size="9" font-family="Inter,Arial">${ticks}</g>
     <path d="M90 3h12l-6 6z" fill="#1a73e8"/><rect x="90" y="0" width="12" height="3" fill="#1a73e8"/><path d="M714 3h12l-6 6z" fill="#1a73e8"/></svg></div>`;
   }
   function blockHtml(b, i, cursors) {
-    const tag = { title: "div", h1: "h1", h2: "h2", h3: "h3", p: "p", li: "div" }[b.type] || "p";
-    const cur = cursors.filter((c) => c.block === i).map((c) => `<span class="gd-rc" style="--c:${esc(c.color)}"><em>${esc(c.name)}</em></span>`).join("");
+    let tag = { title: "div", h1: "h1", h2: "h2", h3: "h3", p: "p", li: "div" }[b.type] || "p", cur = cursors.filter((c) => c.block === i).map((c) => `<span class="gd-rc" style="--c:${esc(c.color)}"><em>${esc(c.name)}</em></span>`).join("");
     return `<${tag} class="gd-b gd-${esc(b.type)}${b.fresh ? " fresh" : ""}" data-sk="block.${i}">${esc(b.text)}${cur}</${tag}>`;
   }
   function render9(d) {
-    const blocks = d.blocks || [];
-    const empty = !blocks.length;
-    const dt = d.draftType || "p";
-    const body = `<div class="gd-b gd-${esc(dt)} gd-draft${d.caret !== false ? " gd-caret" : ""}" data-sk="body" data-sk-bind="draft" data-placeholder="${empty ? "Type @ to insert" : ""}">${esc(d.draft || "")}</div>`;
+    let blocks = d.blocks || [], empty = !blocks.length, dt = d.draftType || "p", body = `<div class="gd-b gd-${esc(dt)} gd-draft${d.caret !== !1 ? " gd-caret" : ""}" data-sk="body" data-sk-bind="draft" data-placeholder="${empty ? "Type @ to insert" : ""}">${esc(d.draft || "")}</div>`;
     return `<div class="gd">${header3(d)}${toolbar2(d)}
     <div class="gd-rulerrow"><span class="gd-outline" data-sk="outline">${mi4("tabs", 20)}</span>${ruler()}</div>
     <div class="gd-canvas" data-sk="page"><div class="gd-page">${blocks.map((b, i) => blockHtml(b, i, d.cursors || [])).join("")}${body}</div></div></div>`;
@@ -2483,44 +1889,30 @@ var ScreenKit = (() => {
   var actions9 = {
     /** Append a block. args: {type: h1|h2|h3|p|li|title, text} */
     async addBlock(ctx, { type = "p", text = "" } = {}) {
-      const b = { type, text, fresh: true };
-      ctx.data.blocks.push(b);
-      ctx.rerender();
-      await ctx.sleep(500);
-      b.fresh = false;
+      let b = { type, text, fresh: !0 };
+      ctx.data.blocks.push(b), ctx.rerender(), await ctx.sleep(500), b.fresh = !1;
     },
     /** Press Enter: the typed draft becomes a block of draftType; args: {next} sets the style of the new empty draft. */
     async enter(ctx, { next } = {}) {
-      const d = ctx.data;
-      if (d.draft) d.blocks.push({ type: d.draftType || "p", text: d.draft });
-      d.draft = "";
-      if (next) d.draftType = next;
-      ctx.rerender();
+      let d = ctx.data;
+      d.draft && d.blocks.push({ type: d.draftType || "p", text: d.draft }), d.draft = "", next && (d.draftType = next), ctx.rerender();
     },
     /** Stream text into the document word by word (e.g. an AI writing). args: {text, type, wps} */
     async write(ctx, { text = "", type = "p", wps = 10 } = {}) {
-      const d = ctx.data;
-      const b = { type, text: "" };
+      let d = ctx.data, b = { type, text: "" };
       d.blocks.push(b);
-      for (const w of text.split(/(?<=\s)/)) {
-        b.text += w;
-        ctx.rerender();
-        await ctx.sleep(1e3 / wps);
-      }
+      for (let w of text.split(/(?<=\s)/))
+        b.text += w, ctx.rerender(), await ctx.sleep(1e3 / wps);
       ctx.rerender();
     },
     /** Change the style of the paragraph being typed. args: {type} */
     async style(ctx, { type = "p" } = {}) {
-      ctx.data.draftType = type;
-      ctx.rerender();
+      ctx.data.draftType = type, ctx.rerender();
     },
     async set(ctx, args) {
-      Object.assign(ctx.data, args);
-      ctx.rerender();
+      Object.assign(ctx.data, args), ctx.rerender();
     }
-  };
-  var NOTE4 = "Built from memory of the 2024+ Material 3 Google Docs web UI. Needs a real screenshot (reference/google-docs/) to be trusted.";
-  var screens9 = {
+  }, NOTE4 = "Built from memory of the 2024+ Material 3 Google Docs web UI. Needs a real screenshot (reference/google-docs/) to be trusted.", screens9 = {
     document: { status: "inferred", reference: null, note: NOTE4, example: { cursors: [{ name: "Priya Nair", color: "#e8710a", block: 1 }] } },
     blank: { status: "inferred", reference: null, note: NOTE4 + ' Empty document with the "Type @ to insert" hint.', example: { title: "Untitled document", blocks: [], collaborators: [] } }
   };
@@ -2536,8 +1928,7 @@ var ScreenKit = (() => {
   });
 
   // src/platforms/x-web.js
-  var S2 = (d, { s = 20, w = 1.8, fill = false, cls = "" } = {}) => `<svg class="xw-i ${cls}" width="${s}" height="${s}" viewBox="0 0 24 24" fill="${fill ? "currentColor" : "none"}" stroke="currentColor" stroke-width="${w}" stroke-linecap="round" stroke-linejoin="round">${d}</svg>`;
-  var D = {
+  var S2 = (d, { s = 20, w = 1.8, fill = !1, cls = "" } = {}) => `<svg class="xw-i ${cls}" width="${s}" height="${s}" viewBox="0 0 24 24" fill="${fill ? "currentColor" : "none"}" stroke="currentColor" stroke-width="${w}" stroke-linecap="round" stroke-linejoin="round">${d}</svg>`, D = {
     home: '<path d="M3.5 10.2L12 3.2l8.5 7V20.5h-5.6v-6.2H9.1v6.2H3.5z"/>',
     explore: '<circle cx="10.6" cy="10.6" r="6.6"/><path d="M15.6 15.6L20.8 20.8"/>',
     bell: '<path d="M5.8 16.8V11a6.2 6.2 0 0 1 12.4 0v5.8l1.8 1.9H4z"/><path d="M9.6 21h4.8"/>',
@@ -2564,41 +1955,29 @@ var ScreenKit = (() => {
     cal: '<rect x="3.4" y="4.8" width="17.2" height="15.6" rx="2.4"/><path d="M3.4 9.4h17.2M8 3v3.4M16 3v3.4"/>',
     link: '<path d="M10 14a4 4 0 0 0 5.7 0l3.2-3.2a4 4 0 0 0-5.7-5.7l-1.2 1.2M14 10a4 4 0 0 0-5.7 0l-3.2 3.2a4 4 0 0 0 5.7 5.7l1.2-1.2"/>',
     edit2: '<path d="M4 20h4L19 9l-4-4L4 16z"/><path d="M13.5 6.5l4 4"/>'
-  };
-  var icon = (k, o) => S2(D[k], o);
-  var XGLYPH = (s = 30) => `<svg class="xw-logo" width="${s}" height="${s}" viewBox="0 0 24 24"><path d="M2.6 2.8h6.3l12.5 18.4h-6.3z" fill="currentColor"/><path d="M5.3 4.3h2.9l10.5 15.4h-2.9z" fill="var(--bg)"/><path d="M20.4 2.8L13.7 10.4M10.4 13.9L3.4 21.2" stroke="currentColor" stroke-width="2" stroke-linecap="square"/></svg>`;
-  var ROSETTE = (() => {
-    const pts = [];
+  }, icon = (k, o) => S2(D[k], o), XGLYPH = (s = 30) => `<svg class="xw-logo" width="${s}" height="${s}" viewBox="0 0 24 24"><path d="M2.6 2.8h6.3l12.5 18.4h-6.3z" fill="currentColor"/><path d="M5.3 4.3h2.9l10.5 15.4h-2.9z" fill="var(--bg)"/><path d="M20.4 2.8L13.7 10.4M10.4 13.9L3.4 21.2" stroke="currentColor" stroke-width="2" stroke-linecap="square"/></svg>`, ROSETTE = (() => {
+    let pts = [];
     for (let i = 0; i < 16; i++) {
-      const a = i / 16 * Math.PI * 2 - Math.PI / 2, r = i % 2 ? 9.1 : 10.6;
+      let a = i / 16 * Math.PI * 2 - Math.PI / 2, r = i % 2 ? 9.1 : 10.6;
       pts.push(`${(12 + r * Math.cos(a)).toFixed(2)},${(12 + r * Math.sin(a)).toFixed(2)}`);
     }
     return pts.join(" ");
-  })();
-  var badge = (kind) => `<svg class="xw-badge ${kind === "gold" ? "gold" : kind === "gray" ? "gray" : ""}" viewBox="0 0 24 24"><polygon points="${ROSETTE}" fill="currentColor" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"/><path d="M7.6 12.3l3 3 5.9-6.2" fill="none" stroke="var(--badge-check)" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
-  var COLORS5 = ["#1d9bf0", "#7856ff", "#f91880", "#00ba7c", "#ff7a00", "#e0245e", "#17bf63"];
-  var hash2 = (s) => [...String(s)].reduce((a, c) => a * 31 + c.charCodeAt(0) >>> 0, 7);
-  var avatar4 = (p, size = 40, cls = "") => p?.avatar ? `<span class="xw-av ${cls}${p?.org ? " org" : ""}" style="width:${size}px;height:${size}px"><img src="${esc(p.avatar)}" alt=""></span>` : `<span class="xw-av ${cls}${p?.org ? " org" : ""}" style="width:${size}px;height:${size}px;font-size:${Math.round(size * 0.4)}px;background:${esc(p?.color || COLORS5[hash2(p?.handle || p?.name) % COLORS5.length])}">${esc(initials(p?.name))}</span>`;
+  })(), badge = (kind) => `<svg class="xw-badge ${kind === "gold" ? "gold" : kind === "gray" ? "gray" : ""}" viewBox="0 0 24 24"><polygon points="${ROSETTE}" fill="currentColor" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"/><path d="M7.6 12.3l3 3 5.9-6.2" fill="none" stroke="var(--badge-check)" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"/></svg>`, COLORS5 = ["#1d9bf0", "#7856ff", "#f91880", "#00ba7c", "#ff7a00", "#e0245e", "#17bf63"], hash2 = (s) => [...String(s)].reduce((a, c) => a * 31 + c.charCodeAt(0) >>> 0, 7), avatar4 = (p, size = 40, cls = "") => p?.avatar ? `<span class="xw-av ${cls}${p?.org ? " org" : ""}" style="width:${size}px;height:${size}px"><img src="${esc(p.avatar)}" alt=""></span>` : `<span class="xw-av ${cls}${p?.org ? " org" : ""}" style="width:${size}px;height:${size}px;font-size:${Math.round(size * 0.4)}px;background:${esc(p?.color || COLORS5[hash2(p?.handle || p?.name) % COLORS5.length])}">${esc(initials(p?.name))}</span>`;
   function abbr(n) {
     if (n == null || n === 0 || n === "") return "";
-    if (typeof n === "string") return n;
-    const f = (v, s) => (Math.floor(v * 10) / 10).toString().replace(/\.0$/, "") + s;
-    if (n >= 1e6) return f(n / 1e6, "M");
-    if (n >= 1e3) return n >= 1e5 ? Math.floor(n / 1e3) + "K" : f(n / 1e3, "K");
-    return String(n);
+    if (typeof n == "string") return n;
+    let f = (v, s) => (Math.floor(v * 10) / 10).toString().replace(/\.0$/, "") + s;
+    return n >= 1e6 ? f(n / 1e6, "M") : n >= 1e3 ? n >= 1e5 ? Math.floor(n / 1e3) + "K" : f(n / 1e3, "K") : String(n);
   }
-  var full = (n) => typeof n === "number" ? n.toLocaleString("en-US") : esc(n ?? "");
-  var fmt = (t) => esc(t).replace(/(https?:\/\/[^\s<]+|\b(?:[a-z0-9-]+\.)+(?:com|dev|io|ai|app|org|net|co)(?:\/[^\s<]*)?|[#@][A-Za-z0-9_]+)/gi, '<span class="xw-a">$1</span>').replace(/\n/g, "<br>");
+  var full = (n) => typeof n == "number" ? n.toLocaleString("en-US") : esc(n ?? ""), fmt = (t) => esc(t).replace(/(https?:\/\/[^\s<]+|\b(?:[a-z0-9-]+\.)+(?:com|dev|io|ai|app|org|net|co)(?:\/[^\s<]*)?|[#@][A-Za-z0-9_]+)/gi, '<span class="xw-a">$1</span>').replace(/\n/g, "<br>");
   function media(img, key) {
     if (!img) return "";
-    if (typeof img === "string") return `<div class="xw-media" data-sk="${key}.media"><img src="${esc(img)}" alt=""></div>`;
-    const o = img === true ? {} : img;
-    const [a, b] = o.colors || ["#1d9bf0", "#7856ff"];
+    if (typeof img == "string") return `<div class="xw-media" data-sk="${key}.media"><img src="${esc(img)}" alt=""></div>`;
+    let o = img === !0 ? {} : img, [a, b] = o.colors || ["#1d9bf0", "#7856ff"];
     return `<div class="xw-media ph" data-sk="${key}.media" style="aspect-ratio:${esc(o.ratio || "16/9")};background:radial-gradient(80% 120% at 85% 10%,rgba(255,255,255,.28),transparent 60%),linear-gradient(135deg,${esc(a)},${esc(b)})">${o.label ? `<span>${esc(o.label)}</span>` : ""}</div>`;
   }
-  function actionRow(p, key, big = false) {
-    const n = (v) => `<span class="n">${abbr(v)}</span>`;
-    const s = big ? 22.5 : 18.75;
+  function actionRow(p, key, big = !1) {
+    let n = (v) => `<span class="n">${abbr(v)}</span>`, s = big ? 22.5 : 18.75;
     return `<div class="xw-acts${big ? " big" : ""}">
     <span class="xw-act reply" data-sk="${key}.reply">${icon("reply", { s })}${n(p.replies)}</span>
     <span class="xw-act rt${p.reposted ? " on" : ""}${p.pop === "repost" ? " pop" : ""}" data-sk="${key}.repost">${icon("repost", { s })}${n(p.reposts)}</span>
@@ -2620,11 +1999,8 @@ var ScreenKit = (() => {
   }
   var NAV2 = [["home", "home", "Home"], ["explore", "explore", "Explore"], ["notifications", "bell", "Notifications"], ["messages", "mail", "Messages"], ["grok", "grok", "Grok"], ["bookmarks", "bookmark", "Bookmarks"], ["communities", "people", "Communities"], ["premium", "x", "Premium"], ["profile", "person", "Profile"], ["more", "more", "More"]];
   function leftNav(d) {
-    const active = d.nav || (d.screen === "profile" ? d.profile?.handle === d.me.handle || !d.profile ? "profile" : "" : "home");
-    const items = NAV2.map(([k, ik, label]) => {
-      const on = active === k;
-      const badgeN = k === "notifications" ? d.unread?.notifications : k === "messages" ? d.unread?.messages : 0;
-      const ico = ik === "x" ? `<span class="xw-xi">${XGLYPH(23)}</span>` : icon(ik, { s: 26.25, w: on ? 2.3 : 1.75, fill: on && ["home", "bookmarks", "notifications", "profile"].includes(k) });
+    let active = d.nav || (d.screen === "profile" ? d.profile?.handle === d.me.handle || !d.profile ? "profile" : "" : "home"), items = NAV2.map(([k, ik, label]) => {
+      let on = active === k, badgeN = k === "notifications" ? d.unread?.notifications : k === "messages" ? d.unread?.messages : 0, ico = ik === "x" ? `<span class="xw-xi">${XGLYPH(23)}</span>` : icon(ik, { s: 26.25, w: on ? 2.3 : 1.75, fill: on && ["home", "bookmarks", "notifications", "profile"].includes(k) });
       return `<div class="xw-nav${on ? " on" : ""}" data-sk="nav.${k}"><span class="xw-nico">${ico}${badgeN ? `<em>${badgeN}</em>` : ""}</span><span class="xw-nl">${label}</span></div>`;
     }).join("");
     return `<header class="xw-left"><div class="xw-lin">
@@ -2635,18 +2011,17 @@ var ScreenKit = (() => {
   </div></header>`;
   }
   function rightCol(d) {
-    const trends = (d.trends || []).map((t, i) => `<div class="xw-trend" data-sk="trend.${i}"><div><small>${esc(t.context || "Trending")}</small><b>${esc(t.name)}</b>${t.posts ? `<small>${esc(t.posts)} posts</small>` : ""}</div><span class="xw-mut">${icon("dots", { s: 18.75 })}</span></div>`).join("");
-    const follow = (d.follow || []).map((u, i) => `<div class="xw-wtf" data-sk="follow.${i}.user">${avatar4(u, 40)}<div class="nm"><b><span>${esc(u.name)}</span>${u.verified ? badge(u.verified) : ""}</b><span>@${esc(u.handle)}</span></div><span class="xw-fbtn${u.following ? " ing" : ""}" data-sk="follow.${i}">${u.following ? "Following" : "Follow"}</span></div>`).join("");
+    let trends = (d.trends || []).map((t, i) => `<div class="xw-trend" data-sk="trend.${i}"><div><small>${esc(t.context || "Trending")}</small><b>${esc(t.name)}</b>${t.posts ? `<small>${esc(t.posts)} posts</small>` : ""}</div><span class="xw-mut">${icon("dots", { s: 18.75 })}</span></div>`).join(""), follow = (d.follow || []).map((u, i) => `<div class="xw-wtf" data-sk="follow.${i}.user">${avatar4(u, 40)}<div class="nm"><b><span>${esc(u.name)}</span>${u.verified ? badge(u.verified) : ""}</b><span>@${esc(u.handle)}</span></div><span class="xw-fbtn${u.following ? " ing" : ""}" data-sk="follow.${i}">${u.following ? "Following" : "Follow"}</span></div>`).join("");
     return `<aside class="xw-right"><div class="xw-rin2">
     <div class="xw-search" data-sk="search">${icon("search", { s: 18, w: 2 })}<span class="q" data-sk="search.input" data-sk-bind="query" data-placeholder="Search">${esc(d.query || "")}</span></div>
-    ${d.premiumCard === false ? "" : `<section class="xw-card xw-prem"><h2>Subscribe to Premium</h2><p>Subscribe to unlock new features and if eligible, receive a share of revenue.</p><span class="xw-sub" data-sk="premium.subscribe">Subscribe</span></section>`}
+    ${d.premiumCard === !1 ? "" : '<section class="xw-card xw-prem"><h2>Subscribe to Premium</h2><p>Subscribe to unlock new features and if eligible, receive a share of revenue.</p><span class="xw-sub" data-sk="premium.subscribe">Subscribe</span></section>'}
     ${trends ? `<section class="xw-card"><h2>What\u2019s happening</h2>${trends}<div class="xw-more" data-sk="trends.more">Show more</div></section>` : ""}
     ${follow ? `<section class="xw-card"><h2>Who to follow</h2>${follow}<div class="xw-more" data-sk="follow.more">Show more</div></section>` : ""}
     <div class="xw-foot">Terms of Service <i>|</i> Privacy Policy <i>|</i> Cookie Policy <i>|</i> Accessibility <i>|</i> Ads info <i>|</i> More \xB7\xB7\xB7 <span>\xA9 2026 X Corp.</span></div>
   </div></aside>`;
   }
   function compose2(d) {
-    const empty = !d.draft;
+    let empty = !d.draft;
     return `<div class="xw-compose">${avatar4(d.me, 40)}<div class="xw-cmain">
     <div class="xw-cin" data-sk="compose" data-sk-bind="draft" data-placeholder="${esc(d.placeholder)}">${esc(d.draft)}</div>
     ${empty ? "" : `<div class="xw-everyone">${icon("explore", { s: 16, w: 2.2 })}<span>Everyone can reply</span></div>`}
@@ -2655,32 +2030,27 @@ var ScreenKit = (() => {
   </div></div>`;
   }
   function home(d) {
-    const pend = d.pending?.length ? `<div class="xw-showmore" data-sk="showPosts">Show ${d.pending.length} post${d.pending.length > 1 ? "s" : ""}</div>` : "";
+    let pend = d.pending?.length ? `<div class="xw-showmore" data-sk="showPosts">Show ${d.pending.length} post${d.pending.length > 1 ? "s" : ""}</div>` : "";
     return `<div class="xw-sticky"><div class="xw-tabs"><span class="${d.tab !== "following" ? "on" : ""}" data-sk="tab.foryou"><i>For you</i></span><span class="${d.tab === "following" ? "on" : ""}" data-sk="tab.following"><i>Following</i></span></div></div>
     ${compose2(d)}${pend}<div class="xw-feed" data-sk="timeline">${d.posts.map((p, i) => postRow(p, i)).join("")}</div>`;
   }
   function detail(d) {
-    const i = d.open ?? 0, p = d.posts[i];
+    let i = d.open ?? 0, p = d.posts[i];
     if (!p) return home(d);
-    const replies = (p.comments || []).map((r, j) => postRow(r, j, `reply.${j}`)).join("");
-    const views = abbr(p.views);
+    let replies = (p.comments || []).map((r, j) => postRow(r, j, `reply.${j}`)).join(""), views = abbr(p.views);
     return `<div class="xw-sticky"><div class="xw-bar"><span class="xw-backb" data-sk="back">${icon("back", { s: 20, w: 2 })}</span><b class="ttl">Post</b><span class="xw-rbtn" data-sk="post.replyTop">Reply</span></div></div>
     <article class="xw-detail" data-sk="detail">
       <div class="xw-dh">${avatar4(p, 40)}<div class="nm" data-sk="post.${i}.author"><b><span>${esc(p.name)}</span>${p.verified ? badge(p.verified) : ""}</b><span>@${esc(p.handle)}</span></div><span class="xw-pmore">${icon("grok", { s: 20, w: 1.7 })}${icon("dots", { s: 20 })}</span></div>
       ${p.text ? `<div class="xw-dtxt">${fmt(p.text)}</div>` : ""}
       ${media(p.image, `post.${i}`)}
       <div class="xw-dtime"><span>${esc(p.date || "9:41 AM \xB7 Dec 1, 2026")}</span>${views ? ` \xB7 <b>${views}</b> Views` : ""}</div>
-      ${actionRow(p, `post.${i}`, true)}
+      ${actionRow(p, `post.${i}`, !0)}
     </article>
     <div class="xw-rbox">${avatar4(d.me, 40)}<div class="xw-rin" data-sk="replyBox" data-sk-bind="replyDraft" data-placeholder="Post your reply">${esc(d.replyDraft || "")}</div><span class="xw-pbtn${d.replyDraft ? "" : " off"}" data-sk="replyBox.submit">Reply</span></div>
     <div class="xw-feed" data-sk="replies">${replies}</div>`;
   }
   function profile(d) {
-    const u = { ...d.me, ...d.profile || {} };
-    const own = u.handle === d.me.handle;
-    const posts = d.posts.map((p, i) => [p, i]).filter(([p]) => p.handle === u.handle);
-    const tabs = ["Posts", "Replies", "Highlights", "Articles", "Media", "Likes"];
-    const bg = typeof u.banner === "string" ? `center/cover url('${esc(u.banner)}')` : `linear-gradient(120deg,${esc((u.banner || [])[0] || "#1d9bf0")},${esc((u.banner || [])[1] || "#7856ff")})`;
+    let u = { ...d.me, ...d.profile || {} }, own = u.handle === d.me.handle, posts = d.posts.map((p, i) => [p, i]).filter(([p]) => p.handle === u.handle), tabs = ["Posts", "Replies", "Highlights", "Articles", "Media", "Likes"], bg = typeof u.banner == "string" ? `center/cover url('${esc(u.banner)}')` : `linear-gradient(120deg,${esc((u.banner || [])[0] || "#1d9bf0")},${esc((u.banner || [])[1] || "#7856ff")})`;
     return `<div class="xw-sticky"><div class="xw-bar"><span class="xw-backb" data-sk="back">${icon("back", { s: 20, w: 2 })}</span><div class="pt"><b><span>${esc(u.name)}</span>${u.verified ? badge(u.verified) : ""}</b><small>${full(u.postsCount ?? posts.length)} posts</small></div></div></div>
     <div class="xw-banner" style="background:${bg}"></div>
     <div class="xw-prof">
@@ -2720,7 +2090,9 @@ var ScreenKit = (() => {
         color: "#f91880",
         time: "2h",
         date: "7:18 AM \xB7 Dec 1, 2026",
-        text: "Shipped a tiny CLI that turns meeting notes into tickets.\n\n40 lines of Python, zero dependencies. Write-up here: priyabuilds.dev/notes-cli #buildinpublic",
+        text: `Shipped a tiny CLI that turns meeting notes into tickets.
+
+40 lines of Python, zero dependencies. Write-up here: priyabuilds.dev/notes-cli #buildinpublic`,
         replies: 48,
         reposts: 112,
         likes: 864,
@@ -2738,7 +2110,7 @@ var ScreenKit = (() => {
         name: "Lumen Labs",
         handle: "lumenlabs",
         verified: "gold",
-        org: true,
+        org: !0,
         color: "#14171a",
         time: "4h",
         date: "5:02 AM \xB7 Dec 1, 2026",
@@ -2785,7 +2157,7 @@ var ScreenKit = (() => {
     ],
     follow: [
       { name: "Babish", handle: "babishshr", color: "#ff7a00" },
-      { name: "Proshore", handle: "proshore", verified: "gold", org: true, color: "#1d9bf0" },
+      { name: "Proshore", handle: "proshore", verified: "gold", org: !0, color: "#1d9bf0" },
       { name: "Jonas Weber", handle: "jonasweber", color: "#7856ff" }
     ],
     profile: null,
@@ -2793,7 +2165,7 @@ var ScreenKit = (() => {
     toast: null
   };
   function render10(d) {
-    const center = d.screen === "post" ? detail(d) : d.screen === "profile" ? profile(d) : home(d);
+    let center = d.screen === "post" ? detail(d) : d.screen === "profile" ? profile(d) : home(d);
     return `<div class="xw ${d.theme === "light" ? "light" : ""}"><div class="xw-page" data-sk="page"><div class="xw-cols">
     ${leftNav(d)}<main class="xw-center" data-sk="center">${center}</main>${rightCol(d)}
   </div></div>${d.toast ? `<div class="xw-toast" data-sk="toast"><span>${esc(d.toast)}</span><b>View</b></div>` : ""}</div>`;
@@ -2804,7 +2176,7 @@ var ScreenKit = (() => {
       el = ctx.find("page");
     } catch {
     }
-    const y = top2 ?? el?.scrollTop ?? 0;
+    let y = top2 ?? el?.scrollTop ?? 0;
     ctx.rerender();
     try {
       ctx.find("page").scrollTop = y;
@@ -2813,49 +2185,25 @@ var ScreenKit = (() => {
   }
   var postAt = (d, { index = 0, reply } = {}) => reply != null ? (d.posts[d.open ?? 0]?.comments || [])[reply] : d.posts[index];
   async function toggle(ctx, args, flag, count, kind) {
-    const p = postAt(ctx.data, args);
+    let p = postAt(ctx.data, args);
     if (!p) throw new Error(`x-web: no post at ${args.reply != null ? `reply ${args.reply}` : `index ${args.index ?? 0}`}`);
-    const on = args.on ?? !p[flag];
-    if (on === !!p[flag]) return;
-    p[flag] = on;
-    if (typeof p[count] === "number" || p[count] == null) p[count] = (p[count] || 0) + (on ? 1 : -1);
-    p.pop = on ? kind : null;
-    rr(ctx);
-    await ctx.sleep(500);
-    p.pop = null;
-    rr(ctx);
+    let on = args.on ?? !p[flag];
+    on !== !!p[flag] && (p[flag] = on, (typeof p[count] == "number" || p[count] == null) && (p[count] = (p[count] || 0) + (on ? 1 : -1)), p.pop = on ? kind : null, rr(ctx), await ctx.sleep(500), p.pop = null, rr(ctx));
   }
-  var mine = (d, text, extra = {}) => ({ name: d.me.name, handle: d.me.handle, verified: d.me.verified, color: d.me.color, avatar: d.me.avatar, time: d.newPostTime, date: d.newPostDate, text, replies: 0, reposts: 0, likes: 0, views: 0, ...extra });
-  var actions10 = {
+  var mine = (d, text, extra = {}) => ({ name: d.me.name, handle: d.me.handle, verified: d.me.verified, color: d.me.color, avatar: d.me.avatar, time: d.newPostTime, date: d.newPostDate, text, replies: 0, reposts: 0, likes: 0, views: 0, ...extra }), actions10 = {
     /** Post the compose draft: it slides in at the top of the timeline (blue highlight), with a "Your post was sent." toast. args: {toastMs=2600, image, time} */
     async post(ctx, { toastMs = 2600, image, time } = {}) {
-      const d = ctx.data;
+      let d = ctx.data;
       if (!d.draft) return;
-      const p = mine(d, d.draft, { flash: true, image, ...time ? { time } : {} });
-      d.draft = "";
-      d.screen = "home";
-      d.posts.unshift(p);
-      d.toast = "Your post was sent.";
-      rr(ctx);
-      await ctx.sleep(1500);
-      p.flash = false;
-      rr(ctx);
-      await ctx.sleep(Math.max(0, toastMs - 1500));
-      d.toast = null;
-      rr(ctx);
+      let p = mine(d, d.draft, { flash: !0, image, ...time ? { time } : {} });
+      d.draft = "", d.screen = "home", d.posts.unshift(p), d.toast = "Your post was sent.", rr(ctx), await ctx.sleep(1500), p.flash = !1, rr(ctx), await ctx.sleep(Math.max(0, toastMs - 1500)), d.toast = null, rr(ctx);
     },
     /** Reply to the open post with replyDraft (post screen). New reply goes to the top of the replies. */
     async reply(ctx) {
-      const d = ctx.data, p = d.posts[d.open ?? 0];
+      let d = ctx.data, p = d.posts[d.open ?? 0];
       if (!p || !d.replyDraft) return;
-      const r = mine(d, d.replyDraft, { flash: true });
-      (p.comments ||= []).unshift(r);
-      p.replies = (p.replies || 0) + 1;
-      d.replyDraft = "";
-      rr(ctx);
-      await ctx.sleep(1500);
-      r.flash = false;
-      rr(ctx);
+      let r = mine(d, d.replyDraft, { flash: !0 });
+      (p.comments ||= []).unshift(r), p.replies = (p.replies || 0) + 1, d.replyDraft = "", rr(ctx), await ctx.sleep(1500), r.flash = !1, rr(ctx);
     },
     /** Like / unlike. args: {index} (timeline or open post) or {reply} (reply on the post screen), {on} to force. Heart turns pink with a pop, count +1. */
     async like(ctx, args = {}) {
@@ -2871,85 +2219,55 @@ var ScreenKit = (() => {
     },
     /** Open a post's page. args: {index} */
     async openPost(ctx, { index = 0 } = {}) {
-      const d = ctx.data;
-      let y = 0;
+      let d = ctx.data, y = 0;
       try {
         y = ctx.find("page").scrollTop;
       } catch {
       }
-      d._homeY = y;
-      d.screen = "post";
-      d.open = index;
-      rr(ctx, 0);
+      d._homeY = y, d.screen = "post", d.open = index, rr(ctx, 0);
     },
     /** Back to the timeline (restores its scroll position). */
     async back(ctx) {
-      const d = ctx.data;
-      const y = d._homeY || 0;
-      d.screen = "home";
-      rr(ctx, y);
+      let d = ctx.data, y = d._homeY || 0;
+      d.screen = "home", rr(ctx, y);
     },
     /** Open a profile. args: {handle} (default: me) plus any profile fields (bio, followers, ...). */
     async profile(ctx, { handle, ...rest } = {}) {
-      const d = ctx.data;
-      const h = handle || d.me.handle;
-      const src = h === d.me.handle ? d.me : d.posts.find((p) => p.handle === h) || (d.follow || []).find((u) => u.handle === h) || { handle: h, name: h };
+      let d = ctx.data, h = handle || d.me.handle, src = h === d.me.handle ? d.me : d.posts.find((p) => p.handle === h) || (d.follow || []).find((u) => u.handle === h) || { handle: h, name: h };
       d._homeY = d.screen === "home" ? (() => {
         try {
           return ctx.find("page").scrollTop;
         } catch {
           return 0;
         }
-      })() : d._homeY;
-      d.profile = { name: src.name, handle: h, verified: src.verified, color: src.color, avatar: src.avatar, org: src.org, ...d.profile?.handle === h ? d.profile : {}, ...rest };
-      d.screen = "profile";
-      rr(ctx, 0);
+      })() : d._homeY, d.profile = { name: src.name, handle: h, verified: src.verified, color: src.color, avatar: src.avatar, org: src.org, ...d.profile?.handle === h ? d.profile : {}, ...rest }, d.screen = "profile", rr(ctx, 0);
     },
     /** Incoming post: a "Show 1 post" row appears under the composer, then (auto) the post drops into the timeline.
      *  args: {author:{name,handle,verified,color}, text, image, time, showMs=1500, auto=true} */
-    async newPost(ctx, { author = {}, text = "", showMs = 1500, auto = true, ...rest } = {}) {
-      const d = ctx.data;
-      (d.pending ||= []).push({ name: "Dev Patel", handle: "devpatel", color: "#00ba7c", time: "1s", replies: 0, reposts: 0, likes: 0, views: 0, ...author, text, ...rest });
-      rr(ctx);
-      if (auto) {
-        await ctx.sleep(showMs);
-        await actions10.showPosts(ctx);
-      }
+    async newPost(ctx, { author = {}, text = "", showMs = 1500, auto = !0, ...rest } = {}) {
+      let d = ctx.data;
+      (d.pending ||= []).push({ name: "Dev Patel", handle: "devpatel", color: "#00ba7c", time: "1s", replies: 0, reposts: 0, likes: 0, views: 0, ...author, text, ...rest }), rr(ctx), auto && (await ctx.sleep(showMs), await actions10.showPosts(ctx));
     },
     /** Reveal pending posts (the "Show N posts" row) at the top of the timeline. */
     async showPosts(ctx) {
-      const d = ctx.data;
-      const ps = (d.pending || []).map((p) => ({ ...p, flash: true }));
-      if (!ps.length) return;
-      d.pending = [];
-      d.posts.unshift(...ps.reverse());
-      rr(ctx);
-      await ctx.sleep(1500);
-      ps.forEach((p) => {
-        p.flash = false;
-      });
-      rr(ctx);
+      let d = ctx.data, ps = (d.pending || []).map((p) => ({ ...p, flash: !0 }));
+      ps.length && (d.pending = [], d.posts.unshift(...ps.reverse()), rr(ctx), await ctx.sleep(1500), ps.forEach((p) => {
+        p.flash = !1;
+      }), rr(ctx));
     },
     /** Follow toggle in "Who to follow". args: {index} */
     async follow(ctx, { index = 0 } = {}) {
-      const u = (ctx.data.follow || [])[index];
-      if (u) {
-        u.following = !u.following;
-        rr(ctx);
-      }
+      let u = (ctx.data.follow || [])[index];
+      u && (u.following = !u.following, rr(ctx));
     },
     /** Switch For you / Following. args: {tab:"foryou"|"following"} */
     async tab(ctx, { tab = "following" } = {}) {
-      ctx.data.tab = tab;
-      rr(ctx);
+      ctx.data.tab = tab, rr(ctx);
     },
     async set(ctx, args) {
-      Object.assign(ctx.data, args);
-      rr(ctx);
+      Object.assign(ctx.data, args), rr(ctx);
     }
-  };
-  var NOTE5 = "Built from memory of x.com (2025-26) plus measurements of an older single-post replica. Needs a screenshot of x.com (dark and light) before it is trusted.";
-  var screens10 = {
+  }, NOTE5 = "Built from memory of x.com (2025-26) plus measurements of an older single-post replica. Needs a screenshot of x.com (dark and light) before it is trusted.", screens10 = {
     home: { status: "inferred", reference: "reference/x-web/README.md", note: `Home timeline: left nav, For you / Following, composer, posts, right column. ${NOTE5}`, example: {} },
     "home-light": { status: "inferred", reference: "reference/x-web/README.md", note: `Light theme, composer with a draft and a "Show 1 post" row. ${NOTE5}`, example: { theme: "light", draft: "Trying the light theme for once", pending: [{ name: "Mara Okafor", handle: "maraokafor", text: "New post" }] } },
     post: { status: "inferred", reference: "reference/x-web/README.md", note: `Single post page: big text, "h:mm AM \xB7 Mon D, YYYY \xB7 N Views", action bar with counts, reply box, replies. ${NOTE5}`, example: { screen: "post", open: 0 } },
@@ -2985,39 +2303,25 @@ var ScreenKit = (() => {
     people: '<circle cx="9" cy="8" r="3.3"/><path d="M2.8 19.5a6.2 6.2 0 0 1 12.4 0"/><circle cx="17" cy="9" r="2.6"/><path d="M16.5 14a5 5 0 0 1 5 5"/>',
     chats: '<path d="M12 3.5c-4.8 0-8.5 3.4-8.5 7.6 0 2.2 1 4.2 2.7 5.6l-.8 3.8 4.1-2a9.6 9.6 0 0 0 2.5.3c4.8 0 8.5-3.4 8.5-7.7S16.8 3.5 12 3.5z"/>',
     gear: '<circle cx="12" cy="12" r="3"/><path d="M12 2.8l1.6 2.3 2.7-.6.6 2.7 2.4 1.4-1.2 2.5 1.2 2.5-2.4 1.4-.6 2.7-2.7-.6L12 21.2l-1.6-2.3-2.7.6-.6-2.7-2.4-1.4 1.2-2.5-1.2-2.5 2.4-1.4.6-2.7 2.7.6z"/>'
-  };
-  var ic2 = (n, s = 24, w = 2, cls = "") => `<svg class="ih-g ${cls}" width="${s}" height="${s}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="${w}" stroke-linecap="round" stroke-linejoin="round">${G[n] || ""}</svg>`;
-  var PLANE = '<svg width="19" height="19" viewBox="0 0 24 24" fill="currentColor"><path d="M3.4 20.4l17.4-7.5a1 1 0 0 0 0-1.8L3.4 3.6a.9.9 0 0 0-1.2 1.1L4.6 11l9 1-9 1-2.4 6.3a.9.9 0 0 0 1.2 1.1z"/></svg>';
-  var kb = (d, dark) => d.keyboard ? `<div class="ih-kb">${keyboard({ dark })}</div>` : "";
-  var lines = (t) => esc(t).replace(/\n/g, "<br>");
-  var COLORS6 = ["#25d366", "#53bdeb", "#ffb02e", "#ff6f61", "#a78bfa", "#06cf9c", "#f472b6", "#fb923c"];
-  var hue = (name) => COLORS6[[...String(name)].reduce((a, c) => a + c.charCodeAt(0), 0) % COLORS6.length];
-  var av = (cls, name, size, color, extra = "") => `<span class="${cls}" style="width:${size}px;height:${size}px;font-size:${Math.round(size * 0.42)}px;${color ? `background:${color};` : ""}${extra}">${esc(initials(name))}</span>`;
-  var chatActions = {
+  }, ic2 = (n, s = 24, w = 2, cls = "") => `<svg class="ih-g ${cls}" width="${s}" height="${s}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="${w}" stroke-linecap="round" stroke-linejoin="round">${G[n] || ""}</svg>`, PLANE = '<svg width="19" height="19" viewBox="0 0 24 24" fill="currentColor"><path d="M3.4 20.4l17.4-7.5a1 1 0 0 0 0-1.8L3.4 3.6a.9.9 0 0 0-1.2 1.1L4.6 11l9 1-9 1-2.4 6.3a.9.9 0 0 0 1.2 1.1z"/></svg>', kb = (d, dark) => d.keyboard ? `<div class="ih-kb">${keyboard({ dark })}</div>` : "", lines = (t) => esc(t).replace(/\n/g, "<br>"), COLORS6 = ["#25d366", "#53bdeb", "#ffb02e", "#ff6f61", "#a78bfa", "#06cf9c", "#f472b6", "#fb923c"], hue = (name) => COLORS6[[...String(name)].reduce((a, c) => a + c.charCodeAt(0), 0) % COLORS6.length], av = (cls, name, size, color, extra = "") => `<span class="${cls}" style="width:${size}px;height:${size}px;font-size:${Math.round(size * 0.42)}px;${color ? `background:${color};` : ""}${extra}">${esc(initials(name))}</span>`, chatActions = {
     /** Tap the field: keyboard up. */
     async focus(ctx) {
-      ctx.data.keyboard = true;
-      ctx.rerender();
+      ctx.data.keyboard = !0, ctx.rerender();
     },
     /** Keyboard down. */
     async blur(ctx) {
-      ctx.data.keyboard = false;
-      ctx.rerender();
+      ctx.data.keyboard = !1, ctx.rerender();
     },
-    async typing(ctx, { on = true } = {}) {
-      ctx.data.typing = on;
-      ctx.rerender();
+    async typing(ctx, { on = !0 } = {}) {
+      ctx.data.typing = on, ctx.rerender();
     },
     async screen(ctx, { screen }) {
-      ctx.data.screen = screen;
-      ctx.rerender();
+      ctx.data.screen = screen, ctx.rerender();
     },
     async set(ctx, args) {
-      Object.assign(ctx.data, args);
-      ctx.rerender();
+      Object.assign(ctx.data, args), ctx.rerender();
     }
-  };
-  var homeDefaults = {
+  }, homeDefaults = {
     wallpaper: "",
     // image path/URL; empty = built-in gradient
     apps: ["facetime", "calendar", "photos", "camera", "mail", "notes", "reminders", "clock", "weather", "maps", "appstore", "settings", "whatsapp", "signal", "claude", "gmail"],
@@ -3038,32 +2342,25 @@ var ScreenKit = (() => {
     // app name drawn dimmed (tap feedback)
   };
   function homeIcon(d, name, inDock) {
-    const badge2 = d.badges?.[name];
+    let badge2 = d.badges?.[name];
     return `<div class="ih-app${d.pressed === name ? " down" : ""}" data-sk="app.${esc(name)}"><span class="ih-ic">${appIcon2(name, { size: 62, weekday: d.weekday, date: d.date, image: d.icons?.[name] })}${badge2 ? `<em class="ih-badge">${esc(badge2)}</em>` : ""}</span>${inDock ? "" : `<span class="ih-lb">${esc(d.labels?.[name] || APP_LABELS[name] || name)}</span>`}</div>`;
   }
   function homeRender(d) {
-    const wp = d.wallpaper ? `background:#000 url("${esc(d.wallpaper)}") center/cover` : "";
-    const pager = d.pager === "search" ? `<div class="ih-search" data-sk="search">${ic2("search", 13, 2.4)}<span>Search</span></div>` : `<div class="ih-dots" data-sk="dots">${Array.from({ length: d.pages }, (_, i) => `<i class="${i === d.page ? "on" : ""}"></i>`).join("")}</div>`;
+    let wp = d.wallpaper ? `background:#000 url("${esc(d.wallpaper)}") center/cover` : "", pager = d.pager === "search" ? `<div class="ih-search" data-sk="search">${ic2("search", 13, 2.4)}<span>Search</span></div>` : `<div class="ih-dots" data-sk="dots">${Array.from({ length: d.pages }, (_, i) => `<i class="${i === d.page ? "on" : ""}"></i>`).join("")}</div>`;
     return `<div class="ih" style="${wp}"><div class="ih-grid">${d.apps.map((a) => homeIcon(d, a)).join("")}</div>${pager}
-    <div class="ih-dock" data-sk="dock">${d.dock.map((a) => homeIcon(d, a, true)).join("")}</div></div>`;
+    <div class="ih-dock" data-sk="dock">${d.dock.map((a) => homeIcon(d, a, !0)).join("")}</div></div>`;
   }
   var homeActions = {
     /** Tap feedback on an icon. args: {app} */
     async press(ctx, { app }) {
-      ctx.data.pressed = app;
-      ctx.rerender();
-      await ctx.sleep(180);
-      ctx.data.pressed = null;
-      ctx.rerender();
+      ctx.data.pressed = app, ctx.rerender(), await ctx.sleep(180), ctx.data.pressed = null, ctx.rerender();
     },
     /** Set a red badge. args: {app, count} (0 removes it) */
     async badge(ctx, { app, count }) {
-      ctx.data.badges = { ...ctx.data.badges, [app]: count };
-      ctx.rerender();
+      ctx.data.badges = { ...ctx.data.badges, [app]: count }, ctx.rerender();
     },
     async set(ctx, args) {
-      Object.assign(ctx.data, args);
-      ctx.rerender();
+      Object.assign(ctx.data, args), ctx.rerender();
     }
   };
   registerApp("ios-home", {
@@ -3078,16 +2375,15 @@ var ScreenKit = (() => {
       "home-search": { status: "inferred", reference: null, note: 'Same with the iOS 17+ "Search" pill instead of page dots.', example: { pager: "search" } }
     }
   });
-  var WTICK = (state) => `<svg class="wi-tick ${state}" viewBox="0 0 16 11" width="16" height="11">${state === "sent" ? '<path d="M11.1.7L4.9 7.1 2.8 5.4l-.9 1 3 2.4 7.1-7.2z"/>' : '<path d="M11.1.7L4.9 7.1 2.8 5.4l-.9 1 3 2.4 7.1-7.2zM15.1.7L8.9 7.1l-.6-.5-.8.9 1.4 1.2 7.1-7.2z"/>'}</svg>`;
-  var waDefaults = {
+  var WTICK = (state) => `<svg class="wi-tick ${state}" viewBox="0 0 16 11" width="16" height="11">${state === "sent" ? '<path d="M11.1.7L4.9 7.1 2.8 5.4l-.9 1 3 2.4 7.1-7.2z"/>' : '<path d="M11.1.7L4.9 7.1 2.8 5.4l-.9 1 3 2.4 7.1-7.2zM15.1.7L8.9 7.1l-.6-.5-.8.9 1.4 1.2 7.1-7.2z"/>'}</svg>`, waDefaults = {
     theme: "dark",
     screen: "chat",
     // chat | chats
     contact: { name: "Sherpa", status: "online", color: "#25d366" },
     messages: [],
     draft: "",
-    typing: false,
-    keyboard: false,
+    typing: !1,
+    keyboard: !1,
     day: "",
     clock: "9:41",
     backCount: 0,
@@ -3102,15 +2398,11 @@ var ScreenKit = (() => {
     filter: "All"
   };
   function waBubble(m, i, all) {
-    const me = m.from === "me";
-    const prev = all[i - 1];
-    const first = !prev || prev.from !== m.from;
+    let me = m.from === "me", prev = all[i - 1], first = !prev || prev.from !== m.from;
     return `<div class="wi-b ${me ? "out" : "in"}${first ? " first" : ""}" data-sk="msg.${i}"><span class="tx">${lines(m.text)}</span><span class="mt">${esc(m.time || "")}${me ? WTICK(m.ticks || "read") : ""}</span></div>`;
   }
   function waChat(d) {
-    const c = d.contact;
-    const dark = d.theme !== "light";
-    const send = `<span class="wi-send" data-sk="send"><i class="e">${ic2("mic", 21, 2)}</i><i class="f">${PLANE}</i></span>`;
+    let c = d.contact, dark = d.theme !== "light", send = `<span class="wi-send" data-sk="send"><i class="e">${ic2("mic", 21, 2)}</i><i class="f">${PLANE}</i></span>`;
     return `<div class="wi-head"><span class="wi-back" data-sk="back">${ic2("back", 24, 2.6)}${d.backCount ? `<b>${esc(d.backCount)}</b>` : ""}</span>
       <span class="wi-who" data-sk="header">${av("wi-av", c.name, 36, c.color || hue(c.name))}<span class="nm"><b>${esc(c.name)}</b><small data-sk="status">${d.typing ? "typing\u2026" : esc(c.status || "")}</small></span></span>
       <span class="wi-hi" data-sk="video">${ic2("video", 27, 1.8)}</span><span class="wi-hi" data-sk="call">${ic2("phone", 23, 1.8)}</span></div>
@@ -3122,11 +2414,7 @@ var ScreenKit = (() => {
     return `<div class="wi-row" data-sk="chat.${i}">${av("wi-av", c.name, 52, c.color || hue(c.name))}<div class="wi-rt"><div class="r1"><b>${esc(c.name)}</b><span class="${c.unread ? "g" : ""}">${esc(c.time || "")}</span></div><div class="r2"><span>${c.ticks ? WTICK(c.ticks) : ""}${esc(c.last || "")}</span>${c.unread ? `<em>${esc(c.unread)}</em>` : ""}</div></div></div>`;
   }
   function waChats(d) {
-    const last = d.messages[d.messages.length - 1];
-    const c = d.contact;
-    const top2 = last || d.typing ? [{ name: c.name, color: c.color, last: d.typing ? "typing\u2026" : last.text, time: last?.time || d.clock, ticks: !d.typing && last?.from === "me" ? last.ticks || "read" : null, unread: 0 }] : [];
-    const rows = [...top2, ...d.chats];
-    const tabs = [["updates", "status", "Updates"], ["calls", "phone", "Calls"], ["communities", "people", "Communities"], ["chats", "chats", "Chats"], ["settings", "gear", "Settings"]];
+    let last = d.messages[d.messages.length - 1], c = d.contact, rows = [...last || d.typing ? [{ name: c.name, color: c.color, last: d.typing ? "typing\u2026" : last.text, time: last?.time || d.clock, ticks: !d.typing && last?.from === "me" ? last.ticks || "read" : null, unread: 0 }] : [], ...d.chats], tabs = [["updates", "status", "Updates"], ["calls", "phone", "Calls"], ["communities", "people", "Communities"], ["chats", "chats", "Chats"], ["settings", "gear", "Settings"]];
     return `<div class="wi-lhead"><span class="wi-circ" data-sk="more">${ic2("dots", 20, 2)}</span><span class="sp"></span><span class="wi-circ" data-sk="camera">${ic2("camera", 20, 1.8)}</span><span class="wi-circ g" data-sk="new">${ic2("plus", 18, 2.6)}</span></div>
     <div class="wi-list" data-sk="list"><h1>Chats</h1><div class="wi-search" data-sk="search">${ic2("search", 17, 2.2)}<span>Ask Meta AI or Search</span></div>
       <div class="wi-chips">${["All", "Unread", "Favourites", "Groups"].map((f) => `<span class="${d.filter === f ? "on" : ""}" data-sk="filter.${f.toLowerCase()}">${f}</span>`).join("")}<span class="pl">${ic2("plus", 14, 2.4)}</span></div>
@@ -3140,36 +2428,21 @@ var ScreenKit = (() => {
   var waActions = {
     ...chatActions,
     /** Send the draft (or args.text). Ticks go sent → delivered → read. args: {read=true} */
-    async send(ctx, { read = true, text } = {}) {
-      const d = ctx.data;
-      const t = text || d.draft;
+    async send(ctx, { read = !0, text } = {}) {
+      let d = ctx.data, t = text || d.draft;
       if (!t) return;
-      const m = { from: "me", text: t, time: d.clock, ticks: "sent" };
-      d.messages.push(m);
-      d.draft = "";
-      ctx.rerender();
-      await ctx.sleep(500);
-      m.ticks = "delivered";
-      ctx.rerender();
-      if (read) {
-        await ctx.sleep(700);
-        m.ticks = "read";
-        ctx.rerender();
-      }
+      let m = { from: "me", text: t, time: d.clock, ticks: "sent" };
+      d.messages.push(m), d.draft = "", ctx.rerender(), await ctx.sleep(500), m.ticks = "delivered", ctx.rerender(), read && (await ctx.sleep(700), m.ticks = "read", ctx.rerender());
     },
     /** Incoming message with "typing…" in the header first. args: {text, typingMs=1200, time} */
     async receive(ctx, { text, typingMs = 1200, time }) {
-      const d = ctx.data;
-      d.typing = true;
-      ctx.rerender();
-      await ctx.sleep(typingMs);
-      d.typing = false;
-      d.messages.push({ from: "them", text, time: time || d.clock });
-      ctx.rerender();
+      let d = ctx.data;
+      d.typing = !0, ctx.rerender(), await ctx.sleep(typingMs), d.typing = !1, d.messages.push({ from: "them", text, time: time || d.clock }), ctx.rerender();
     }
-  };
-  var waExample = { messages: [
-    { from: "them", text: "Script v3 is ready for your approval.\n1. Approve v3, or what should change?\n2. Keep row 8, or cut it?", time: "20:15" },
+  }, waExample = { messages: [
+    { from: "them", text: `Script v3 is ready for your approval.
+1. Approve v3, or what should change?
+2. Keep row 8, or cut it?`, time: "20:15" },
     { from: "me", text: "Approve v3", time: "20:20", ticks: "read" }
   ] };
   registerApp("whatsapp-ios", {
@@ -3182,32 +2455,25 @@ var ScreenKit = (() => {
     screens: {
       chat: { status: "partial", reference: "reference/ios/README.md", note: "Dark chat copied from an open-mock screenshot (header, bubble and bar colours sampled). Real WhatsApp iOS shows camera + mic outside the field when empty; send a real screenshot to make it exact.", example: waExample },
       "chat-light": { status: "inferred", reference: null, note: "Light theme colours from WhatsApp web/desktop light; iOS layout as dark. Needs a screenshot.", example: { theme: "light", ...waExample } },
-      "chat-keyboard": { status: "inferred", reference: null, note: "Chat with the iOS keyboard up and a draft. Keyboard drawn from memory.", example: { ...waExample, keyboard: true, draft: "Keep row 8" } },
+      "chat-keyboard": { status: "inferred", reference: null, note: "Chat with the iOS keyboard up and a draft. Keyboard drawn from memory.", example: { ...waExample, keyboard: !0, draft: "Keep row 8" } },
       chats: { status: "inferred", reference: null, note: "Chats list (2024+ iOS layout: large title, search, filter chips, tab bar) from memory. Needs a screenshot.", example: { screen: "chats", ...waExample } }
     }
   });
-  var SCHECK = (s) => s === "read" ? '<svg class="si-st" width="17" height="11" viewBox="0 0 17 11"><circle cx="5.5" cy="5.5" r="5" fill="currentColor"/><circle cx="11.5" cy="5.5" r="5" fill="currentColor" stroke="var(--obg)" stroke-width="1"/><path d="M8.8 5.6l1.9 1.9 3.3-3.4" fill="none" stroke="var(--obg)" stroke-width="1.3"/></svg>' : s === "delivered" ? '<svg class="si-st" width="17" height="11" viewBox="0 0 17 11" fill="none" stroke="currentColor" stroke-width="1.1"><circle cx="5.5" cy="5.5" r="4.6"/><circle cx="11.5" cy="5.5" r="4.6" fill="var(--obg)"/><path d="M9.2 5.6l1.6 1.6 2.8-2.9"/></svg>' : '<svg class="si-st" width="11" height="11" viewBox="0 0 11 11" fill="none" stroke="currentColor" stroke-width="1.1"><circle cx="5.5" cy="5.5" r="4.6"/><path d="M3.3 5.6l1.6 1.6 2.8-2.9"/></svg>';
-  var sgDefaults = {
+  var SCHECK = (s) => s === "read" ? '<svg class="si-st" width="17" height="11" viewBox="0 0 17 11"><circle cx="5.5" cy="5.5" r="5" fill="currentColor"/><circle cx="11.5" cy="5.5" r="5" fill="currentColor" stroke="var(--obg)" stroke-width="1"/><path d="M8.8 5.6l1.9 1.9 3.3-3.4" fill="none" stroke="var(--obg)" stroke-width="1.3"/></svg>' : s === "delivered" ? '<svg class="si-st" width="17" height="11" viewBox="0 0 17 11" fill="none" stroke="currentColor" stroke-width="1.1"><circle cx="5.5" cy="5.5" r="4.6"/><circle cx="11.5" cy="5.5" r="4.6" fill="var(--obg)"/><path d="M9.2 5.6l1.6 1.6 2.8-2.9"/></svg>' : '<svg class="si-st" width="11" height="11" viewBox="0 0 11 11" fill="none" stroke="currentColor" stroke-width="1.1"><circle cx="5.5" cy="5.5" r="4.6"/><path d="M3.3 5.6l1.6 1.6 2.8-2.9"/></svg>', sgDefaults = {
     theme: "light",
     contact: { name: "Priya Nair", color: "" },
     messages: [],
     draft: "",
-    typing: false,
-    keyboard: false,
+    typing: !1,
+    keyboard: !1,
     day: "Today",
     clock: "9:41"
   };
   function sgRender(d) {
-    const c = d.contact;
-    const dark = d.theme === "dark";
-    const msgs = d.messages.map((m, i) => {
-      const me = m.from === "me";
-      const nx = d.messages[i + 1];
-      const pv = d.messages[i - 1];
-      const cls = `${me ? "out" : "in"}${pv && pv.from === m.from ? " cont" : ""}${nx && nx.from === m.from ? " more" : ""}`;
-      return `<div class="si-b ${cls}" data-sk="msg.${i}"><span class="tx">${lines(m.text)}</span><span class="mt">${esc(m.time || "")}${me ? SCHECK(m.ticks || "read") : ""}</span></div>`;
-    }).join("");
-    const right = `<span class="si-e"><span class="si-ib" data-sk="camera">${ic2("camera", 25, 1.7)}</span><span class="si-ib" data-sk="mic">${ic2("mic", 24, 1.8)}</span></span><span class="si-sendb" data-sk="send">${ic2("up", 19, 2.6)}</span>`;
+    let c = d.contact, dark = d.theme === "dark", msgs = d.messages.map((m, i) => {
+      let me = m.from === "me", nx = d.messages[i + 1], pv = d.messages[i - 1];
+      return `<div class="si-b ${`${me ? "out" : "in"}${pv && pv.from === m.from ? " cont" : ""}${nx && nx.from === m.from ? " more" : ""}`}" data-sk="msg.${i}"><span class="tx">${lines(m.text)}</span><span class="mt">${esc(m.time || "")}${me ? SCHECK(m.ticks || "read") : ""}</span></div>`;
+    }).join(""), right = `<span class="si-e"><span class="si-ib" data-sk="camera">${ic2("camera", 25, 1.7)}</span><span class="si-ib" data-sk="mic">${ic2("mic", 24, 1.8)}</span></span><span class="si-sendb" data-sk="send">${ic2("up", 19, 2.6)}</span>`;
     return `<div class="si ${dark ? "dark" : ""}">
     <div class="si-head"><span class="si-back" data-sk="back">${ic2("back", 24, 2.6)}</span>
       <span class="si-who" data-sk="header">${av("si-av", c.name, 32, c.color || "")}<b>${esc(c.name)}</b></span>
@@ -3219,35 +2485,18 @@ var ScreenKit = (() => {
   var sgActions = {
     ...chatActions,
     /** Send the draft (or args.text). Status sent → delivered → read. args: {read=true} */
-    async send(ctx, { read = true, text } = {}) {
-      const d = ctx.data;
-      const t = text || d.draft;
+    async send(ctx, { read = !0, text } = {}) {
+      let d = ctx.data, t = text || d.draft;
       if (!t) return;
-      const m = { from: "me", text: t, time: d.clock, ticks: "sent" };
-      d.messages.push(m);
-      d.draft = "";
-      ctx.rerender();
-      await ctx.sleep(500);
-      m.ticks = "delivered";
-      ctx.rerender();
-      if (read) {
-        await ctx.sleep(800);
-        m.ticks = "read";
-        ctx.rerender();
-      }
+      let m = { from: "me", text: t, time: d.clock, ticks: "sent" };
+      d.messages.push(m), d.draft = "", ctx.rerender(), await ctx.sleep(500), m.ticks = "delivered", ctx.rerender(), read && (await ctx.sleep(800), m.ticks = "read", ctx.rerender());
     },
     /** Incoming message with a typing bubble first. args: {text, typingMs=1200, time} */
     async receive(ctx, { text, typingMs = 1200, time }) {
-      const d = ctx.data;
-      d.typing = true;
-      ctx.rerender();
-      await ctx.sleep(typingMs);
-      d.typing = false;
-      d.messages.push({ from: "them", text, time: time || d.clock });
-      ctx.rerender();
+      let d = ctx.data;
+      d.typing = !0, ctx.rerender(), await ctx.sleep(typingMs), d.typing = !1, d.messages.push({ from: "them", text, time: time || d.clock }), ctx.rerender();
     }
-  };
-  var sgExample = { messages: [
+  }, sgExample = { messages: [
     { from: "them", text: "Are we still on for the review at 3?", time: "9:32" },
     { from: "me", text: "Yes! I'll bring the new draft.", time: "9:35", ticks: "read" },
     { from: "me", text: "Sending it over now", time: "9:35", ticks: "read" }
@@ -3264,8 +2513,7 @@ var ScreenKit = (() => {
       "chat-dark": { status: "inferred", reference: null, note: "Dark theme, from memory. Needs a screenshot.", example: { theme: "dark", ...sgExample } }
     }
   });
-  var SPARK = (s, color = "#d97757", cls = "") => `<svg class="ci-spark ${cls}" width="${s}" height="${s}" viewBox="0 0 60 60">${spark(color, 22, 30, 30, 5.2)}</svg>`;
-  var clDefaults = {
+  var SPARK = (s, color = "#d97757", cls = "") => `<svg class="ci-spark ${cls}" width="${s}" height="${s}" viewBox="0 0 60 60">${spark(color, 22, 30, 30, 5.2)}</svg>`, clDefaults = {
     theme: "light",
     title: "",
     user: { name: "Alex" },
@@ -3273,17 +2521,13 @@ var ScreenKit = (() => {
     // greeting: empty = "How can I help you this morning, <name>?"
     messages: [],
     draft: "",
-    thinking: false,
-    streaming: false,
-    keyboard: false,
+    thinking: !1,
+    streaming: !1,
+    keyboard: !1,
     model: "Opus 4.5"
   };
   function clRender(d) {
-    const dark = d.theme === "dark";
-    const empty = !d.messages.length;
-    const msgs = d.messages.map((m, i) => m.role === "user" ? `<div class="ci-user" data-sk="msg.${i}">${lines(m.text)}</div>` : `<div class="ci-ai" data-sk="msg.${i}">${md(m.text)}${!m.streaming ? `<div class="ci-acts">${ic2("copy", 18, 1.6)}${ic2("thumb", 18, 1.6)}${ic2("thumbd", 18, 1.6)}${ic2("retry", 18, 1.6)}</div>` : ""}</div>`).join("");
-    const body = empty ? `<div class="ci-empty" data-sk="greeting">${SPARK(44)}<h1>${esc(d.greeting || (d.user?.name ? `How can I help you this morning, ${d.user.name}?` : "How can I help you today?"))}</h1></div>` : `<div class="ci-msgs" data-sk="messages" data-sk-scroll="bottom">${msgs}${d.thinking || d.streaming ? `<div class="ci-think">${SPARK(26, "#d97757", "spin")}</div>` : ""}</div>`;
-    const act = d.thinking || d.streaming ? '<span class="ci-go stop" data-sk="send"><i></i></span>' : `<span class="ci-e"><span class="ci-mic" data-sk="mic">${ic2("mic", 20, 1.8)}</span><span class="ci-go voice" data-sk="voice">${ic2("wave", 18, 2.2)}</span></span><span class="ci-go ci-f" data-sk="send">${ic2("up", 18, 2.6)}</span>`;
+    let dark = d.theme === "dark", empty = !d.messages.length, msgs = d.messages.map((m, i) => m.role === "user" ? `<div class="ci-user" data-sk="msg.${i}">${lines(m.text)}</div>` : `<div class="ci-ai" data-sk="msg.${i}">${md(m.text)}${m.streaming ? "" : `<div class="ci-acts">${ic2("copy", 18, 1.6)}${ic2("thumb", 18, 1.6)}${ic2("thumbd", 18, 1.6)}${ic2("retry", 18, 1.6)}</div>`}</div>`).join(""), body = empty ? `<div class="ci-empty" data-sk="greeting">${SPARK(44)}<h1>${esc(d.greeting || (d.user?.name ? `How can I help you this morning, ${d.user.name}?` : "How can I help you today?"))}</h1></div>` : `<div class="ci-msgs" data-sk="messages" data-sk-scroll="bottom">${msgs}${d.thinking || d.streaming ? `<div class="ci-think">${SPARK(26, "#d97757", "spin")}</div>` : ""}</div>`, act = d.thinking || d.streaming ? '<span class="ci-go stop" data-sk="send"><i></i></span>' : `<span class="ci-e"><span class="ci-mic" data-sk="mic">${ic2("mic", 20, 1.8)}</span><span class="ci-go voice" data-sk="voice">${ic2("wave", 18, 2.2)}</span></span><span class="ci-go ci-f" data-sk="send">${ic2("up", 18, 2.6)}</span>`;
     return `<div class="ci ${dark ? "dark" : ""}">
     <div class="ci-top"><span class="ci-tb" data-sk="menu">${ic2("menu", 24, 2)}</span><span class="ci-ttl" data-sk="title">${esc(d.title || "")}${d.title ? ic2("chevd", 12, 2.4) : ""}</span><span class="ci-tb" data-sk="new">${ic2("compose", 23, 1.8)}</span></div>
     ${body}
@@ -3294,47 +2538,40 @@ var ScreenKit = (() => {
     ...chatActions,
     /** Your draft (or args.text) becomes a user message; Claude starts "thinking"; keyboard goes down. */
     async send(ctx, { text } = {}) {
-      const d = ctx.data;
-      const t = text || d.draft;
-      if (!t) return;
-      d.messages.push({ role: "user", text: t });
-      d.draft = "";
-      d.thinking = true;
-      d.keyboard = false;
-      ctx.rerender();
+      let d = ctx.data, t = text || d.draft;
+      t && (d.messages.push({ role: "user", text: t }), d.draft = "", d.thinking = !0, d.keyboard = !1, ctx.rerender());
     },
     /** Stream an assistant reply word by word. args: {text, wps=14, title} */
     async reply(ctx, { text = "", wps = 14, title }) {
-      const d = ctx.data;
-      if (title) d.title = title;
-      d.thinking = false;
-      const msg = { role: "assistant", text: "", streaming: true };
-      d.messages.push(msg);
-      d.streaming = true;
-      const words = text.split(/(\s+)/);
-      for (let i = 0; i < words.length; i++) {
-        msg.text += words[i];
-        if (!ctx.instant && i % 2 === 0) {
-          ctx.rerender();
-          await ctx.sleep(1e3 / wps);
-        }
-      }
-      msg.streaming = false;
-      d.streaming = false;
-      ctx.rerender();
+      let d = ctx.data;
+      title && (d.title = title), d.thinking = !1;
+      let msg = { role: "assistant", text: "", streaming: !0 };
+      d.messages.push(msg), d.streaming = !0;
+      let words = text.split(/(\s+)/);
+      for (let i = 0; i < words.length; i++)
+        msg.text += words[i], !ctx.instant && i % 2 === 0 && (ctx.rerender(), await ctx.sleep(1e3 / wps));
+      msg.streaming = !1, d.streaming = !1, ctx.rerender();
     },
-    async thinking(ctx, { on = true } = {}) {
-      ctx.data.thinking = on;
-      ctx.rerender();
+    async thinking(ctx, { on = !0 } = {}) {
+      ctx.data.thinking = on, ctx.rerender();
     },
     async newChat(ctx) {
-      Object.assign(ctx.data, { messages: [], title: "", draft: "", thinking: false, streaming: false });
-      ctx.rerender();
+      Object.assign(ctx.data, { messages: [], title: "", draft: "", thinking: !1, streaming: !1 }), ctx.rerender();
     }
-  };
-  var clExample = { title: "Weekend trip ideas", messages: [
+  }, clExample = { title: "Weekend trip ideas", messages: [
     { role: "user", text: "Plan a relaxed weekend in Lisbon for two." },
-    { role: "assistant", text: "Here's an easy-going plan:\n\n**Saturday**\n\n- Morning in Alfama, ride tram 28\n- Sunset at a miradouro\n\n**Sunday**\n\n- Bel\xE9m pastries, then the riverside walk to LX Factory\n\nWant restaurant picks too?" }
+    { role: "assistant", text: `Here's an easy-going plan:
+
+**Saturday**
+
+- Morning in Alfama, ride tram 28
+- Sunset at a miradouro
+
+**Sunday**
+
+- Bel\xE9m pastries, then the riverside walk to LX Factory
+
+Want restaurant picks too?` }
   ] };
   registerApp("claude-ios", {
     label: "Claude",
@@ -3354,8 +2591,8 @@ var ScreenKit = (() => {
     contact: { name: "Priya Nair" },
     messages: [],
     draft: "",
-    typing: false,
-    keyboard: false,
+    typing: !1,
+    keyboard: !1,
     service: "iMessage",
     stamp: "Today 9:41",
     clock: "9:41",
@@ -3364,20 +2601,10 @@ var ScreenKit = (() => {
     // under your last message: Delivered | Read 9:41 | ''
   };
   function imRender(d) {
-    const c = d.contact;
-    const dark = d.theme === "dark";
-    const n = d.messages.length;
-    const msgs = d.messages.map((m, i) => {
-      const me = m.from === "me";
-      const nx = d.messages[i + 1];
-      const pv = d.messages[i - 1];
-      const tail = !nx || nx.from !== m.from;
-      const cls = `${me ? "out" : "in"}${tail ? " tail" : ""}${pv && pv.from !== m.from ? " gap" : ""}`;
-      const rc = me && i === n - 1 && d.receipt ? `<div class="im-rc" data-sk="receipt">${esc(d.receipt)}</div>` : "";
+    let c = d.contact, dark = d.theme === "dark", n = d.messages.length, msgs = d.messages.map((m, i) => {
+      let me = m.from === "me", nx = d.messages[i + 1], pv = d.messages[i - 1], tail = !nx || nx.from !== m.from, cls = `${me ? "out" : "in"}${tail ? " tail" : ""}${pv && pv.from !== m.from ? " gap" : ""}`, rc = me && i === n - 1 && d.receipt ? `<div class="im-rc" data-sk="receipt">${esc(d.receipt)}</div>` : "";
       return `<div class="im-b ${cls}" data-sk="msg.${i}">${lines(m.text)}</div>${rc}`;
-    }).join("");
-    const [s1, ...s2] = String(d.stamp || "").split(" ");
-    const right = `<span class="im-mic" data-sk="mic">${ic2("mic", 21, 1.8)}</span><span class="im-go" data-sk="send">${ic2("up", 17, 2.8)}</span>`;
+    }).join(""), [s1, ...s2] = String(d.stamp || "").split(" "), right = `<span class="im-mic" data-sk="mic">${ic2("mic", 21, 1.8)}</span><span class="im-go" data-sk="send">${ic2("up", 17, 2.8)}</span>`;
     return `<div class="im ${dark ? "dark" : ""}">
     <div class="im-head"><span class="im-back" data-sk="back">${ic2("back", 25, 2.6)}${d.backCount ? `<b>${esc(d.backCount)}</b>` : ""}</span>
       <span class="im-who" data-sk="header">${av("im-av", c.name, 54, c.color || "")}<span class="nm">${esc(c.name)}${ic2("chevr", 9, 3)}</span></span>
@@ -3389,35 +2616,16 @@ var ScreenKit = (() => {
   var imActions = {
     ...chatActions,
     /** Send the draft (or args.text). Receipt shows "Delivered", then "Read <clock>" if read:true. */
-    async send(ctx, { read = false, text } = {}) {
-      const d = ctx.data;
-      const t = text || d.draft;
-      if (!t) return;
-      d.receipt = "";
-      d.messages.push({ from: "me", text: t });
-      d.draft = "";
-      ctx.rerender();
-      await ctx.sleep(450);
-      d.receipt = "Delivered";
-      ctx.rerender();
-      if (read) {
-        await ctx.sleep(900);
-        d.receipt = `Read ${d.clock}`;
-        ctx.rerender();
-      }
+    async send(ctx, { read = !1, text } = {}) {
+      let d = ctx.data, t = text || d.draft;
+      t && (d.receipt = "", d.messages.push({ from: "me", text: t }), d.draft = "", ctx.rerender(), await ctx.sleep(450), d.receipt = "Delivered", ctx.rerender(), read && (await ctx.sleep(900), d.receipt = `Read ${d.clock}`, ctx.rerender()));
     },
     /** Incoming message with a typing bubble first. args: {text, typingMs=1200} */
     async receive(ctx, { text, typingMs = 1200 }) {
-      const d = ctx.data;
-      d.typing = true;
-      ctx.rerender();
-      await ctx.sleep(typingMs);
-      d.typing = false;
-      d.messages.push({ from: "them", text });
-      ctx.rerender();
+      let d = ctx.data;
+      d.typing = !0, ctx.rerender(), await ctx.sleep(typingMs), d.typing = !1, d.messages.push({ from: "them", text }), ctx.rerender();
     }
-  };
-  var imExample = { messages: [
+  }, imExample = { messages: [
     { from: "them", text: "Are you coming to the farmers market tomorrow?" },
     { from: "them", text: "They have the good peaches again" },
     { from: "me", text: "Yes! What time?" },
@@ -3433,13 +2641,13 @@ var ScreenKit = (() => {
     actions: imActions,
     screens: {
       chat: { status: "inferred", reference: null, note: "iOS 18 Messages conversation from memory (centered avatar header, blue/grey bubbles with tails, Delivered receipt, + and iMessage pill). Needs a screenshot.", example: imExample },
-      "chat-keyboard": { status: "inferred", reference: null, note: "With keyboard and a draft. From memory.", example: { ...imExample, keyboard: true, draft: "On my way" } }
+      "chat-keyboard": { status: "inferred", reference: null, note: "With keyboard and a draft. From memory.", example: { ...imExample, keyboard: !0, draft: "On my way" } }
     }
   });
 
   // src/screenkit.js
   async function loadFlow(path) {
-    const r = await fetch(path, { cache: "no-store" });
+    let r = await fetch(path, { cache: "no-store" });
     if (!r.ok) throw new Error(`Cannot load ${path} (${r.status})`);
     return r.json();
   }
@@ -3447,41 +2655,20 @@ var ScreenKit = (() => {
   // src/hyperframes.js
   function rebase(flow, base = "") {
     if (!base) return structuredClone(flow);
-    const walk = (v) => {
-      if (typeof v === "string") return v.startsWith("assets/") ? base + v : v;
-      if (Array.isArray(v)) return v.map(walk);
-      if (v && typeof v === "object") return Object.fromEntries(Object.entries(v).map(([k, x]) => [k, walk(x)]));
-      return v;
-    };
-    const out = walk(flow);
-    out.background ??= walk(DEFAULT_BG);
-    return out;
+    let walk = (v) => typeof v == "string" ? v.startsWith("assets/") ? base + v : v : Array.isArray(v) ? v.map(walk) : v && typeof v == "object" ? Object.fromEntries(Object.entries(v).map(([k, x]) => [k, walk(x)])) : v, out = walk(flow);
+    return out.background ??= walk(DEFAULT_BG), out;
   }
   async function screenkitTimeline(el, flow, { gsap, id, start = 0, base = "" } = {}) {
     if (!gsap) throw new Error("screenkitTimeline: pass { gsap }");
-    if (el.__skStage) el.__skStage.run++;
-    const stage = new Stage(el);
-    stage.setFlow(rebase(flow, base));
-    el.__skStage = stage;
-    const timing = await stage.timing();
-    const duration = timing.duration;
-    let cur = 0;
-    const target2 = { get t() {
+    el.__skStage && el.__skStage.run++;
+    let stage = new Stage(el);
+    stage.setFlow(rebase(flow, base)), el.__skStage = stage;
+    let timing = await stage.timing(), duration = timing.duration, cur = 0, target2 = { get t() {
       return cur;
     }, set t(v) {
-      cur = v;
-      stage.seek(Math.max(0, Math.min(v, duration)));
-    } };
-    const tl = gsap.timeline({ paused: true });
-    tl.fromTo(target2, { t: 0 }, { t: duration, duration, ease: "none", immediateRender: false }, start);
-    window.addEventListener("hf-seek", (e) => e.detail?.waitUntil?.(Promise.resolve().then(() => stage._seeking)));
-    await document.fonts.ready;
-    await stage.seek(0);
-    if (id) {
-      window.__timelines = window.__timelines || {};
-      window.__timelines[id] = tl;
-    }
-    return { tl, stage, duration, steps: timing.steps };
+      cur = v, stage.seek(Math.max(0, Math.min(v, duration)));
+    } }, tl = gsap.timeline({ paused: !0 });
+    return tl.fromTo(target2, { t: 0 }, { t: duration, duration, ease: "none", immediateRender: !1 }, start), window.addEventListener("hf-seek", (e) => e.detail?.waitUntil?.(Promise.resolve().then(() => stage._seeking))), await document.fonts.ready, await stage.seek(0), id && (window.__timelines = window.__timelines || {}, window.__timelines[id] = tl), { tl, stage, duration, steps: timing.steps };
   }
   return __toCommonJS(bundle_exports);
 })();
