@@ -1,0 +1,28 @@
+{
+  "title": "Chrome: scroll a PDF and highlight a passage",
+  "cursor": { "x": 1400, "y": 700 },
+  "windows": [
+    {
+      "id": "web", "app": "chrome", "x": 160, "y": 60, "w": 1600, "h": 900,
+      "data": {
+        "tabs": [ { "title": "field-study.pdf", "color": "#d93025" } ],
+        "url": "file:///Users/you/Downloads/field-study.pdf",
+        "page": { "image": [ "assets/docs/sample-page-1.svg", "assets/docs/sample-page-2.svg" ] }
+      }
+    }
+  ],
+  "flow": [
+    { "wait": 700 },
+    { "move": "web:page", "at": [0.5, 0.6], "ms": 500 },
+    { "scroll": "web:page", "by": 520, "ms": 900, "after": 300 },
+    { "scroll": "web:page", "by": 520, "ms": 900, "after": 400 },
+    { "do": "web.highlight", "args": { "ms": 420, "lines": [
+      { "page": 1, "x": 0.095, "y": 0.2131, "w": 0.765, "h": 0.0227 },
+      { "page": 1, "x": 0.095, "y": 0.2358, "w": 0.69, "h": 0.0227 },
+      { "page": 1, "x": 0.095, "y": 0.2585, "w": 0.75, "h": 0.0227 },
+      { "page": 1, "x": 0.095, "y": 0.2813, "w": 0.495, "h": 0.0227 }
+    ] }, "after": 300 },
+    { "camera": { "target": "web:hl.1", "scale": 1.6, "ms": 900 }, "after": 1800 },
+    { "camera": "reset", "after": 600 }
+  ]
+}
