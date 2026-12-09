@@ -8,6 +8,10 @@
     "title": "Chrome (WhatsApp Web) in front of the Claude desktop app"
   },
   {
+    "file": "flows/chrome-pdf-highlight.json",
+    "title": "Chrome: scroll a PDF and highlight a passage"
+  },
+  {
     "file": "flows/whatsapp-chat.json",
     "title": "WhatsApp desktop: get a message, reply"
   },

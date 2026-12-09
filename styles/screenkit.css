@@ -236,3 +236,9 @@
 /* ---------- studio / gallery chrome ---------- */
 .badge{display:inline-block;font:600 11px Inter;padding:2px 8px;border-radius:10px;text-transform:uppercase;letter-spacing:.04em}
 .badge.matched{background:#d1fadf;color:#05603a}.badge.partial{background:#fef0c7;color:#93370d}.badge.inferred{background:#fee4e2;color:#912018}
+.cr-pg{position:relative}.cr-pg img{width:100%;display:block}
+.cr-doc{background:#e8eaed;padding:24px 0}
+.cr-doc .cr-pg{width:min(820px,86%);margin:0 auto 16px;box-shadow:0 1px 3px rgba(0,0,0,.18),0 2px 8px rgba(0,0,0,.08)}
+.cr-hl{position:absolute;background:rgba(255,213,0,.45);mix-blend-mode:multiply;border-radius:2px}
+.cr-hl.anim{animation:cr-hl var(--d) ease-out both}
+@keyframes cr-hl{from{clip-path:inset(0 100% 0 0)}to{clip-path:inset(0)}}

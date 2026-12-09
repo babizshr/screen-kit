@@ -70,7 +70,7 @@ Steps run one after another. Every step can also carry `do`, `set` and `after` (
 |---|---|
 | `claude-desktop` | `send` (draft → your message), `reply {text, wps, done}` (streams), `tool {text, add, del}`, `working {on, label}`, `screen {screen}`, `newTask {..form}`, `saveTask`, `cancelTask`, `set {...}` |
 | `whatsapp-desktop` | `send {read}` (ticks: sent → delivered → read), `receive {text, typingMs, time}`, `typing {on}`, `set {...}` |
-| `chrome` | `navigate {url, title, page, favicon, color, loadMs}`, `newTab {title}`, `tab {index}`, `set {...}` |
+| `chrome` | `navigate {url, title, page, favicon, color, loadMs}`, `newTab {title}`, `tab {index}`, `highlight {page, x, y, w, h, color, ms}` or `highlight {lines:[...]}`, `set {...}` |
 | `signal-desktop` | `send`, `receive {text, typingMs}`, `typing`, `set` |
 | `iterm` | `run {output, delayMs, mode}`, `print {lines}`, `clear`; Claude Code mode: `send`, `think`, `tool {name, arg, result}`, `reply {text, wps}` |
 | `gmail` | `openEmail {index}`, `back`, `compose {to, subject, body}`, `reply {body}`, `send`, `receive {from, subject, snippet}`, `discard`, `toast` |
@@ -88,7 +88,11 @@ All apps also have `set {...}`. For a web app inside Chrome, `"do": "web.send"` 
 
 `"os": {"type": "ios", "time": "9:41", "align": "center" | "left" | "right", "scale": 1.1}` draws an iPhone. Each window is a full-screen app (no x/y/w/h needed). The status bar colour follows the app. The pointer becomes a fingertip. `notify` shows an iOS banner (`"icon": "whatsapp"` etc.). Switch apps with `open` / `focus`; show the keyboard with the app's `focus` action.
 
-Chrome `page`: `{"image": "assets/page.png"}` (a real page screenshot, scrollable via `scroll`), `{"html": "..."}`, or `{"app": "whatsapp-desktop", "data": {"theme": "light"}}` (a ScreenKit app as the web version).
+Chrome `page`: `{"image": "assets/page.png"}` (a real page screenshot, scrollable via `scroll`), `{"image": ["p1.png", "p2.png"]}` (a PDF or document: pages stacked on a grey backdrop), `{"html": "..."}`, or `{"app": "whatsapp-desktop", "data": {"theme": "light"}}` (a ScreenKit app as the web version).
+
+### PDF / document with highlights
+
+Export the PDF pages to images (`pdftoppm -png -r 100 file.pdf page`, cleaned of real data), list them in `page.image`, scroll with `{"scroll": "web:page", "by": 500}`, then mark a passage with `{"do": "web.highlight", "args": {"lines": [{"page": 1, "x": 0.1, "y": 0.21, "w": 0.76, "h": 0.023}]}}`. `x, y, w, h` are fractions of the page image (one rect per text line). Each highlight is a target `web:hl.N` for `camera`. Highlights can also start in `page.highlights`. Example: `flows/chrome-pdf-highlight.json`.
 
 ## Tips
 
