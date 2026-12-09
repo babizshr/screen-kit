@@ -511,10 +511,10 @@ var ScreenKit = (() => {
     /** Run the whole flow on the virtual clock. Returns {duration (s), steps:[{i, start, end}] (s)}. Cached. */
     timing() {
       return this._timingP ??= this.locked(async () => {
-        let steps = this.flow.flow || [], marks = [];
+        let steps = this.flow.flow || [], marks2 = [];
         return await this.virtual(1 / 0, (i) => {
-          marks.length && (marks[marks.length - 1].end = this.vc.now / 1e3), marks.push({ i, start: this.vc.now / 1e3 });
-        }), this._done = void 0, this.timingResult(steps, marks);
+          marks2.length && (marks2[marks2.length - 1].end = this.vc.now / 1e3), marks2.push({ i, start: this.vc.now / 1e3 });
+        }), this._done = void 0, this.timingResult(steps, marks2);
       });
     }
     /** Run fn after every earlier timing/seek job (one virtual clock at a time). */
@@ -523,9 +523,9 @@ var ScreenKit = (() => {
       return this._lock = p.catch(() => {
       }), p;
     }
-    timingResult(steps, marks) {
+    timingResult(steps, marks2) {
       let duration = this.lastVirtualNow / 1e3;
-      return marks.length && (marks[marks.length - 1].end = duration), this._timing = { duration, steps: marks.map((m) => ({ ...m, step: steps[m.i] })) };
+      return marks2.length && (marks2[marks2.length - 1].end = duration), this._timing = { duration, steps: marks2.map((m) => ({ ...m, step: steps[m.i] })) };
     }
     /** Draw the exact frame at t seconds. Calls made while a seek runs are coalesced (the last t wins). */
     seek(t) {
@@ -795,13 +795,16 @@ var ScreenKit = (() => {
     url: "",
     bookmarks: !1,
     page: { color: "#ffffff" },
-    // {image:"assets/..png", scrollY} | {html:"..."} | {app:"whatsapp-desktop", data:{...}} | {color}
+    // {image:"assets/..png"} | {image:[page1, page2...], highlights} | {html:"..."} | {app:"whatsapp-desktop", data:{...}} | {color}
     profile: "A"
   };
   function favicon(t) {
     if (t.favicon) return `<img src="${esc(t.favicon)}" width="16" height="16" alt="">`;
     let ch = (t.title || "?").trim()[0] || "?";
     return `<span class="cr-fav" style="background:${esc(t.color || "#8ab4f8")}">${esc(ch.toUpperCase())}</span>`;
+  }
+  function marks(p, pg) {
+    return (p.highlights || []).map((h, n) => (h.page ?? 0) !== pg ? "" : `<i class="cr-hl${h.anim ? " anim" : ""}" data-sk="hl.${n}" style="left:${h.x * 100}%;top:${h.y * 100}%;width:${h.w * 100}%;height:${h.h * 100}%;--d:${h.anim || 0}ms${h.color ? `;background:${esc(h.color)}` : ""}"></i>`).join("");
   }
   function page(p, ctx) {
     if (!p) return "";
@@ -811,7 +814,7 @@ var ScreenKit = (() => {
       let data = p.data;
       return `<div class="cr-app" data-sk-root="page.data">${a.render(data, { ...ctx, embedded: !0 })}</div>`;
     }
-    return p.image ? `<div class="cr-scroll" data-sk="page"><img src="${esc(p.image)}" alt="" style="width:100%;display:block"></div>` : p.html ? `<div class="cr-scroll cr-html" data-sk="page">${p.html}</div>` : `<div class="cr-scroll" data-sk="page" style="background:${esc(p.color || "#fff")}"></div>`;
+    return p.image ? `<div class="cr-scroll${Array.isArray(p.image) ? " cr-doc" : ""}" data-sk="page">${[].concat(p.image).map((src, i) => `<div class="cr-pg"><img src="${esc(src)}" alt="">${marks(p, i)}</div>`).join("")}</div>` : p.html ? `<div class="cr-scroll cr-html" data-sk="page">${p.html}</div>` : `<div class="cr-scroll" data-sk="page" style="background:${esc(p.color || "#fff")}"></div>`;
   }
   function render3(d, ctx) {
     let tabs = d.tabs.map((t, i) => `<div class="cr-tab${i === d.active ? " on" : ""}" data-sk="tab.${i}">${favicon(t)}<span class="cr-tt">${esc(t.title)}</span>${ic("x", { s: 12, w: 1.6 })}</div>`).join(""), url = d.url.replace(/^https?:\/\//, "");
@@ -838,11 +841,21 @@ var ScreenKit = (() => {
     async tab(ctx, { index }) {
       ctx.data.active = index, ctx.rerender();
     },
+    /** Highlight text on an image/PDF page (marker sweep). args: {page, x, y, w, h, color, ms}, or {lines:[{page,x,y,w,h}...]} for a multi-line passage */
+    async highlight(ctx, { lines: lines2, ms = 450, ...one }) {
+      let p = ctx.data.page;
+      p.highlights ||= [];
+      for (let h of lines2 || [one]) {
+        let hl = { ...h, anim: ctx.instant ? 0 : ms };
+        p.highlights.push(hl), ctx.rerender(), await ctx.sleep(ms), hl.anim = 0;
+      }
+    },
     async set(ctx, args) {
       Object.assign(ctx.data, args), ctx.rerender();
     }
   }, screens3 = {
-    window: { status: "inferred", reference: null, note: 'Chrome 2024+ "refresh" look from memory. Send a screenshot of your Chrome (light and dark) to make it exact.', example: { tabs: [{ title: "Claude", color: "#d97757" }, { title: "Inbox (3)", color: "#ea4335" }], url: "https://claude.ai/new", page: { html: '<div style="padding:80px;font:600 40px Inter;color:#222">Any page: image, HTML or a ScreenKit app</div>' } } }
+    window: { status: "inferred", reference: null, note: 'Chrome 2024+ "refresh" look from memory. Send a screenshot of your Chrome (light and dark) to make it exact.', example: { tabs: [{ title: "Claude", color: "#d97757" }, { title: "Inbox (3)", color: "#ea4335" }], url: "https://claude.ai/new", page: { html: '<div style="padding:80px;font:600 40px Inter;color:#222">Any page: image, HTML or a ScreenKit app</div>' } } },
+    document: { status: "inferred", reference: null, note: "A PDF or image open in a tab: page images (export PDF pages to PNG/SVG) on a grey backdrop, scrollable, with marker highlights (<code>highlight</code>). Generic viewer, not Chrome's PDF toolbar.", example: { tabs: [{ title: "field-study.pdf", color: "#d93025" }], url: "file:///Users/you/Downloads/field-study.pdf", page: { image: ["assets/docs/sample-page-1.svg", "assets/docs/sample-page-2.svg"], highlights: [{ page: 0, x: 0.095, y: 0.2831, w: 0.745, h: 0.0227 }, { page: 0, x: 0.095, y: 0.3059, w: 0.33, h: 0.0227 }] } } }
   };
   registerApp("chrome", {
     label: "Google Chrome",
