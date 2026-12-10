@@ -11,6 +11,7 @@ import './platforms/google-sheets.js';
 import './platforms/google-docs.js';
 import './platforms/x-web.js';
 import './platforms/ios-apps.js';
+import './platforms/social-wall.js';
 export * as macos from './platforms/macos.js';
 export * as ios from './platforms/ios.js';
 

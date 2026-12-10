@@ -67,6 +67,7 @@ Regenerate them with `tools/snapshot.sh flows/<flow>.json 999 docs/screenshots/<
 | | zsh shell | inferred |
 | Google Chrome (`chrome`) | tabs + any page: screenshot, HTML or a web app below | inferred |
 | | PDF / document pages, scroll + highlighted passage | inferred |
+| Social wall (`social-wall`) | X, Facebook, LinkedIn posts + YouTube, Instagram, TikTok comments stamped on the wallpaper, auto-arranged by count | partial |
 
 **Web apps** (shown inside Chrome, or on their own)
 
