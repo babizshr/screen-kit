@@ -1,0 +1,14 @@
+{
+  "title": "Social posts stamped on the desktop, one by one",
+  "os": { "dock": { "apps": ["finder", "chrome", "claude", "whatsapp"] } },
+  "cursor": { "hidden": true },
+  "windows": [
+    { "id": "wall", "app": "social-wall", "x": 0, "y": 0, "w": 1920, "h": 1080, "data": { "shown": 0 } }
+  ],
+  "flow": [
+    { "wait": 600 },
+    { "do": "wall.stamp", "args": { "count": 9, "ms": 420, "gapMs": 300 }, "after": 900 },
+    { "camera": { "target": "wall:post.1", "scale": 1.5, "ms": 900 }, "after": 1600 },
+    { "camera": "reset", "after": 600 }
+  ]
+}

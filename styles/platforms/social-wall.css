@@ -1,0 +1,98 @@
+/* ---------- Social wall (social-wall): post cards stamped on the wallpaper. Prefixes sw- (wall), fb- (Facebook card). ---------- */
+.sw{position:relative;width:100%;height:100%;background:transparent;pointer-events:none}
+.sw-slot{position:absolute;left:0;top:0;transform:rotate(var(--r,0deg));transform-origin:50% 50%}
+.sw-slot.off{visibility:hidden}
+.sw-slot.pop{animation:sw-stamp var(--d) cubic-bezier(.3,1.5,.5,1) both}
+@keyframes sw-stamp{from{opacity:0;transform:rotate(var(--r,0deg)) scale(1.35)}to{opacity:1;transform:rotate(var(--r,0deg)) scale(1)}}
+.sw-card{width:600px;transform-origin:0 0;border-radius:16px;overflow:hidden;box-shadow:0 22px 60px rgba(0,0,0,.45),0 6px 16px rgba(0,0,0,.3)}
+.sw-x{container:none;overflow:visible}
+.sw-x .xw-post{border:1px solid var(--line);border-radius:16px}
+.sw-missing{padding:24px;background:#fff;color:#900;font:600 16px Inter,sans-serif}
+
+/* Facebook post card, dark (measured from reference/_local/social/facebook-post-dark) */
+.fb-card{background:#1c1c1d;color:#e2e5e9;font:15px/20px -apple-system,system-ui,Inter,"Segoe UI",Helvetica,Arial,sans-serif;padding:12px 16px 14px}
+.fb-head{display:flex;align-items:flex-start;gap:8px}
+.fb-av{width:40px;height:40px;border-radius:50%;flex:none;display:flex;align-items:center;justify-content:center;color:#fff;font-size:15px;font-weight:600;object-fit:cover}
+.fb-who{flex:1;min-width:0;padding-top:2px}
+.fb-name{display:flex;align-items:center;gap:5px;font-weight:600}
+.fb-check{width:14px;height:14px;flex:none}
+.fb-time{display:flex;align-items:center;gap:4px;margin-top:2px;color:#b0b3b8;font-size:13px;line-height:16px}
+.fb-time svg,.fb-acts svg,.fb-dots svg{display:block;flex:none}
+.fb-dots{color:#b0b3b8;padding-top:6px}
+.fb-txt{margin-top:10px}
+.fb-txt p{margin:0 0 8px}
+.fb-txt p:last-child{margin:0}
+.fb-more{font-weight:600}
+.fb-acts{display:flex;align-items:center;gap:24px;margin-top:12px;height:20px;color:#b0b3b8}
+.fb-acts>span{display:flex;align-items:center;gap:6px}
+.fb-react{margin-left:auto}
+.fb-react svg+svg{margin-left:-4px;border-radius:50%;box-shadow:0 0 0 2px #1c1c1d}
+.fb-view{margin-top:20px;color:#b0b3b8;font-weight:600}
+
+/* LinkedIn post card, light (measured from reference/_local/social/linkedin-post-light) */
+.li-card{background:#fff;color:#191919;font:14px/20px -apple-system,system-ui,Inter,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;padding:7px 14px 10px 12px}
+.li-card svg{display:block;flex:none}
+.li-head{display:flex;align-items:flex-start;gap:8px}
+.li-av{border-radius:50%;flex:none;display:flex;align-items:center;justify-content:center;color:#fff;font-weight:600;object-fit:cover}
+.li-who{flex:1;min-width:0}
+.li-name{display:flex;align-items:center;gap:4px;font-size:16px;line-height:20px;margin-top:2px}
+.li-name b{font-weight:600}
+.li-name svg{color:#666}
+.li-mut{color:#666;font-size:14px}
+.li-sub{color:#666;font-size:12px;line-height:16px}
+.li-time{display:flex;align-items:center;gap:4px}
+.li-follow{color:#0a66c2;font-size:16px;font-weight:600;line-height:20px;margin-top:12px;white-space:nowrap}
+.li-txt{margin-top:8px;white-space:pre-line}
+.li-acts{display:flex;align-items:center;gap:14px;margin-top:20px;height:24px;color:#404040}
+.li-acts>span{display:flex;align-items:center;gap:4px}
+.li-acts .li-av{margin-left:8px}
+.li-caret{margin-left:-8px;width:0;height:0;border:4px solid transparent;border-top:5px solid #404040;border-bottom:0}
+.li-react{margin-left:auto;display:flex}
+.li-react i{width:16px;height:16px;border-radius:50%;box-shadow:0 0 0 1.5px #fff}
+.li-react i+i{margin-left:-4px}
+
+/* Comment cards. Avatars: */
+.yt-av,.ig-av,.tt-av{border-radius:50%;flex:none;display:flex;align-items:center;justify-content:center;color:#fff;font-weight:600;object-fit:cover}
+.yt-card svg,.ig-card svg,.tt-card svg{display:block;flex:none}
+
+/* YouTube comments, dark (2025 mobile screenshot; px = pt) */
+.yt-card{background:#0f0f0f;color:#f1f1f1;font:14px/20px Roboto,-apple-system,system-ui,Inter,Arial,sans-serif;padding:14px 12px 16px}
+.yt-head{font-size:20px;line-height:28px;font-weight:700;margin:0 0 14px}
+.yt-c{position:relative;display:flex;gap:12px;padding:6px 0 10px}
+.yt-c.thread::before{content:"";position:absolute;left:11.5px;top:36px;bottom:24px;width:12px;border:1.5px solid #3f3f3f;border-top:0;border-right:0;border-radius:0 0 0 12px}
+.yt-main{flex:1;min-width:0}
+.yt-meta{display:flex;align-items:center;color:#aaa;font-size:12px;line-height:18px}
+.yt-dots{margin-left:auto;color:#f1f1f1}
+.yt-txt{margin-top:2px}
+.yt-acts{display:flex;align-items:center;gap:22px;margin-top:12px;font-size:12px;color:#f1f1f1}
+.yt-acts span{display:flex;align-items:center;gap:6px}
+.yt-rep{display:flex;align-items:center;gap:4px;margin-top:20px;font-weight:600}
+
+/* Instagram comments, light (Meta 2026 press image; 1 px = 1 pt) */
+.ig-card{background:#fff;color:#000;font:14px/18px -apple-system,system-ui,Inter,"Segoe UI",Roboto,sans-serif;padding:0 0 6px}
+.ig-head{position:relative;text-align:center;font-weight:700;font-size:16px;line-height:20px;padding:30px 0 12px;border-bottom:1px solid #dbdbdb}
+.ig-head i{position:absolute;left:50%;top:12px;width:32px;height:2px;margin-left:-16px;border-radius:2px;background:#737373}
+.ig-c{display:flex;gap:8px;padding:12px 22px 12px 12px}
+.ig-main{flex:1;min-width:0}
+.ig-meta{font-size:13px;line-height:18px}
+.ig-meta b{font-weight:600}.ig-meta span{color:#737373;font-size:12px}
+.ig-txt{margin-top:4px}
+.ig-reply{margin-top:6px;color:#737373;font-size:12px;font-weight:600;line-height:16px}
+.ig-view{display:flex;align-items:center;gap:8px;margin-top:20px;color:#737373;font-size:12px;font-weight:600}
+.ig-view i{width:24px;height:1px;background:#c7c7c7}
+.ig-like{display:flex;flex-direction:column;align-items:center;gap:4px;padding-top:14px;color:#737373;font-size:12px;line-height:14px}
+
+/* TikTok comments, light (TikTok 2026 press image; small, sizes approximate) */
+.tt-card{background:#fff;color:#161823;font:15px/20px -apple-system,system-ui,Inter,"Segoe UI",Roboto,sans-serif;padding:0 12px 12px}
+.tt-head{position:relative;display:flex;align-items:center;justify-content:center;gap:4px;height:46px;font-size:13px;font-weight:600}
+.tt-head span{position:absolute;right:4px;top:14px}
+.tt-c{display:flex;gap:10px;padding:8px 0}
+.tt-c.reply{padding-left:42px}
+.tt-main{flex:1;min-width:0}
+.tt-name{color:#8a8b91;font-size:13px;line-height:18px}
+.tt-name em{font-style:normal;color:#00b3c4}
+.tt-txt{font-weight:500;margin-top:2px}
+.tt-meta{display:flex;align-items:center;gap:14px;margin-top:4px;color:#8a8b91;font-size:13px;line-height:18px}
+.tt-meta b{font-weight:600}
+.tt-r{margin-left:auto;display:flex;align-items:center;gap:4px;font-size:12px}
+.tt-view{display:flex;align-items:center;gap:4px;margin:6px 0 0 84px;color:#8a8b91;font-size:13px;font-weight:600}

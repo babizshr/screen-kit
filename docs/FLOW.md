@@ -78,6 +78,7 @@ Steps run one after another. Every step can also carry `do`, `set` and `after` (
 | `google-sheets` | `select {cell}`, `edit {cell, text}`, `commit {move}`, `cancel`, `range {range}` |
 | `google-docs` | `addBlock {type, text}`, `write {text, type, wps}`, `enter`, `style {type}` |
 | `x-web` | `post`, `like {index}`, `repost`, `bookmark`, `openPost {index}`, `back`, `newPost {author, text}`, `reply`, `profile`, `follow`, `tab` |
+| `social-wall` | `stamp {count, ms, gapMs}` (reveal the next card), `set {...}`. Cards in `posts[]` by `platform`: `x`, `facebook`, `linkedin` (posts) and `youtube`, `instagram`, `tiktok` (`comments:[...]`); see `defaults` in `src/platforms/social-wall.js` |
 | `ios-home` | `press {app}`, `badge {app, count}` |
 | `whatsapp-ios`, `signal-ios`, `imessage` | `send`, `receive {text, typingMs}`, `typing`, `focus` (keyboard up), `blur`, `screen` |
 | `claude-ios` | `send`, `reply {text, wps}`, `thinking`, `newChat`, `focus`, `blur` |

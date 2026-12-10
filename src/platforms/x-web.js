@@ -80,7 +80,7 @@ function actionRow(p, key, big = false) {
   </div>`;
 }
 
-function postRow(p, i, key = `post.${i}`) {
+export function postRow(p, i, key = `post.${i}`) {
   return `<article class="xw-post${p.flash ? ' flash' : ''}" data-sk="${key}">
     ${p.repostedBy ? `<div class="xw-ctx">${icon('repost', { s: 14, w: 2.2 })}<span>${esc(p.repostedBy)} reposted</span></div>` : ''}
     <div class="xw-prow">${avatar(p, 40)}<div class="xw-pmain">
